@@ -636,14 +636,31 @@ body main>section,body main>section.section,body main>section.section.alt,body m
 /* Realistic smartphone image, scoped to the cases and calculator block. */
 .roi-v2-extra{grid-column:1/-1}.roi-v2-extra[hidden]{display:none!important}.roi-v2-extra label{display:flex;flex-direction:column;gap:5px;color:#d7dfe9;font-size:.78rem;font-weight:700}.roi-v2-extra input{width:100%;min-height:43px;padding:9px 11px;border:1px solid #40516a;border-radius:10px;background:#09121e;color:#fff;font:inherit;font-size:16px}.roi-v2-phone-wrap{display:flex;justify-content:center;align-items:center;min-width:0;padding:0 8px}.roi-v2-phone{position:relative;width:min(100%,340px);margin:auto;filter:drop-shadow(0 18px 26px rgba(0,0,0,.38))}.roi-v2-phone>img{display:block;width:100%;height:auto}.roi-v2-phone-screen{position:absolute;left:23%;right:23%;top:8%;bottom:9%;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;padding:9% 7% 7%;border-radius:25px;background:linear-gradient(165deg,rgba(7,16,29,.87),rgba(5,12,22,.95));color:#f7f8fc}.roi-v2-phone-kicker{margin-bottom:auto;color:#d3b36b;font-size:clamp(6px,1.05vw,9px);font-weight:800;letter-spacing:.08em}.roi-v2-phone-screen .roi-v2-result-label{font-size:clamp(6px,1.03vw,9px);line-height:1.25;color:#91dbb1}.roi-v2-phone-screen>strong{display:block;margin:7px 0;color:white;font-size:clamp(14px,2.1vw,23px);line-height:1.05;overflow-wrap:anywhere}.roi-v2-phone-screen>p{margin:0;color:#d1e3db;font-size:clamp(7px,1.2vw,11px);line-height:1.45}.roi-v2-phone-divider{width:100%;margin:8% 0 5%;border-top:1px solid rgba(255,255,255,.22)}.roi-v2-phone-screen>small{margin-top:5%;color:#a2e2bf;font-size:clamp(5px,.92vw,8px);font-weight:800;letter-spacing:.06em}.roi-v2-phone-screen>b:not(.roi-v2-result-label){margin-top:2px;color:white;font-size:clamp(7px,1.1vw,10px);line-height:1.35}.roi-v2-phone-screen>em{margin-top:auto;color:#aebbc9;font-size:clamp(5px,.8vw,7px);line-height:1.35;font-style:normal}.roi-v2-grid{grid-template-columns:minmax(0,1fr) minmax(240px,.8fr)}
 @media(max-width:760px){.roi-v2-extra{grid-column:auto}.roi-v2-grid{grid-template-columns:1fr}.roi-v2-phone{width:min(100%,330px)}.roi-v2-phone-screen .roi-v2-result-label{font-size:9px}.roi-v2-phone-screen>strong{font-size:21px}.roi-v2-phone-screen>p{font-size:10px}.roi-v2-phone-screen>small{font-size:8px}.roi-v2-phone-screen>b:not(.roi-v2-result-label){font-size:10px}.roi-v2-phone-screen>em{font-size:7px}}
-</style></head>
+</style><style id="mobile-menu-grid-style">
+@media (max-width:760px) {
+  #site-header .nav { display:grid !important; grid-template-columns:minmax(0,1fr) 44px; align-items:center !important; column-gap:12px !important; row-gap:12px !important; min-height:0 !important; padding:12px 0 !important; }
+  #site-header .brand { min-width:0; }
+  #site-header .brand-logo { width:min(310px,65vw) !important; max-width:100%; }
+  #site-header .nav-toggle { grid-column:2; grid-row:1; justify-self:end; display:inline-flex; align-items:center; justify-content:center; width:44px; min-width:44px; height:44px; padding:0 5px; border:1px solid rgba(197,161,90,.55); border-radius:10px; background:#101722; color:#ead5a8; font:700 11px/1 Inter,system-ui,sans-serif; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  #site-header .mobile-demo-preview { grid-column:1 / -1; grid-row:2; display:inline-flex; width:100%; min-height:44px; padding:9px 14px; font-size:14px; line-height:1.2; }
+  #site-header .nav-links.menu-grid { grid-column:1 / -1; grid-row:3; width:100%; display:none; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; justify-content:stretch; gap:8px; margin:0; padding:12px 0 2px; border-top:1px solid rgba(197,161,90,.24); }
+  #site-header .nav-links.menu-grid.is-open { display:grid; }
+  #site-header .nav-links.menu-grid > a:not(.button) { display:flex; align-items:center; justify-content:flex-start; min-width:0; min-height:52px; padding:10px 11px; border:1px solid rgba(197,161,90,.24); border-radius:10px; background:#101722; color:#e5e9f0; font-size:13px; font-weight:700; line-height:1.25; text-decoration:none; overflow-wrap:anywhere; }
+  #site-header .nav-links.menu-grid > a.button { display:none; }
+  #site-header .nav-toggle:focus-visible, #site-header .nav-links a:focus-visible, #site-header .mobile-demo-preview:focus-visible { outline:2px solid #ead5a8; outline-offset:3px; }
+}
+@media (min-width:761px) { #site-header .nav-toggle, #site-header .mobile-demo-preview { display:none !important; } }
+</style>
+</head>
 <body>
 <div aria-hidden="true" id="matrix-rain-layer"></div>
 <button aria-controls="site-header" aria-expanded="true" aria-label="Abrir el menú de navegación" class="header-reopen-tab" id="header-reopen-tab" type="button"><span aria-hidden="true">☰</span><span>Menú</span><span aria-hidden="true">⌄</span></button>
 <header class="site-header" id="site-header">
 <div class="wrap nav">
 <a aria-label="apibusiness.app, inicio" class="brand" href="#inicio"><span aria-label="Api, asistente de inteligencia artificial de apibusiness.app" class="brand-logo brand-vivo" role="img"><span class="rv rv-logo" data-figura="frente" data-pose="derecha"></span><img alt="" class="brand-texto" decoding="async" fetchpriority="high" height="187" src="https://www.apibusiness.app/apibusiness-wordmark.webp" width="899"/></span></a>
-<nav aria-label="Navegación principal" class="nav-links"><a href="#soluciones">Cómo ayuda Api</a><a href="#mas-funciones">Más funciones</a><a href="posicionamiento-y-redes.html">Posicionamiento y redes</a><a href="#sectores">Sectores</a><a href="#packs">Planes y packs</a><a href="https://www.apibusiness.app/preguntas-frecuentes.html">Preguntas frecuentes</a><a aria-label="Prueba tu demo gratis del asistente de IA" class="button" href="https://www.apibusiness.app/modo-de-prueba.html">Prueba tu demo gratis</a></nav>
+<button aria-controls="primary-nav" aria-expanded="false" aria-label="Abrir menú de navegación" class="nav-toggle" id="nav-toggle" type="button">Menú</button>
+<a aria-label="Prueba tu demo gratis del asistente de IA" class="button mobile-demo-preview" href="https://www.apibusiness.app/modo-de-prueba.html">Prueba tu demo gratis</a>
+<nav aria-label="Navegación principal" class="nav-links menu-grid" id="primary-nav"><a href="#soluciones">Cómo ayuda Api</a><a href="#mas-funciones">Más funciones</a><a href="posicionamiento-y-redes.html">Posicionamiento y redes</a><a href="#sectores">Sectores</a><a href="#packs">Planes y packs</a><a href="https://www.apibusiness.app/preguntas-frecuentes.html">Preguntas frecuentes</a><a aria-label="Prueba tu demo gratis del asistente de IA" class="button" href="https://www.apibusiness.app/modo-de-prueba.html">Prueba tu demo gratis</a></nav>
 </div>
 </header>
 <main>
@@ -881,7 +898,7 @@ body main>section,body main>section.section,body main>section.section.alt,body m
   };
   tab.addEventListener('click', (event) => {
     showHeader();
-    if (event.detail === 0) header.querySelector('.nav-links a')?.focus({ preventScroll: true });
+    if (event.detail === 0) { const toggle = header.querySelector('.nav-toggle'); if (toggle && getComputedStyle(toggle).display !== 'none') toggle.focus({ preventScroll: true }); else header.querySelector('.nav-links a')?.focus({ preventScroll: true }); }
   });
   window.addEventListener('scroll', onScroll, { passive: true });
 })();
@@ -944,5 +961,24 @@ document.addEventListener('click',function(event){const button=event.target.clos
 })();
 </script>
 <script id="app-business-carousel-script">(()=>{const root=document.getElementById('app-business-section');if(!root)return;const track=root.querySelector('.app-track'),slides=[...root.querySelectorAll('.app-slide')],dots=[...root.querySelectorAll('.app-dot')];if(!track||!slides.length)return;function current(){const center=track.scrollLeft+track.clientWidth/2;let index=0,distance=Infinity;slides.forEach((slide,i)=>{const d=Math.abs(slide.offsetLeft+slide.offsetWidth/2-center);if(d<distance){distance=d;index=i}});slides.forEach((slide,i)=>slide.classList.toggle('active',i===index));dots.forEach((dot,i)=>dot.classList.toggle('active',i===index));return index}function go(index){slides[(index+slides.length)%slides.length].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})}root.querySelector('.app-prev').addEventListener('click',()=>go(current()-1));root.querySelector('.app-next').addEventListener('click',()=>go(current()+1));dots.forEach((dot,i)=>dot.addEventListener('click',()=>go(i)));let raf;track.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(current)},{passive:true});window.addEventListener('resize',current);requestAnimationFrame(()=>{go(0);current()})})();</script>
+<script id="mobile-menu-grid-script">
+(() => {
+ const header = document.getElementById('site-header');
+ const button = document.getElementById('nav-toggle');
+ const menu = document.getElementById('primary-nav');
+ if (!header || !button || !menu) return;
+ const setOpen = (open) => {
+  menu.classList.toggle('is-open', open);
+  button.setAttribute('aria-expanded', String(open));
+  button.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+  button.textContent = open ? 'Cerrar' : 'Menú';
+ };
+ button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+ menu.addEventListener('click', (event) => { if (event.target.closest('a')) setOpen(false); });
+ document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') { setOpen(false); button.focus(); }
+ });
+})();
+</script>
 </body>
 </html>
