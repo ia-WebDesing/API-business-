@@ -1,42 +1,40 @@
 # apibusiness.app — Api
 
-> Api es el asistente de apibusiness.app para autónomos y pymes de hasta 10 personas en España. Atiende consultas por WhatsApp, Telegram y correo, organiza solicitudes de citas y recordatorios y prepara presupuestos con la información y las tarifas aprobadas por cada negocio. Cuando una consulta necesita criterio profesional o falta información, la deriva a una persona.
+> Api es el asistente de inteligencia artificial de apibusiness.app para autónomos y pymes en España. Ayuda a atender consultas de clientes, organizar solicitudes de cita, preparar presupuestos y mantener el seguimiento de tareas habituales. Se configura con la información y las reglas aprobadas por cada negocio; las consultas que requieren criterio profesional, están incompletas o necesitan una decisión humana se derivan a una persona.
 
 ## Qué ofrece
-- Atención a clientes por WhatsApp, Telegram y correo, con información y tono configurados para cada negocio.
-- Comprensión de notas de voz y respuestas en el idioma del cliente, según la configuración acordada.
-- Organización de solicitudes de cita, cambios, cancelaciones y recordatorios con un calendario conectado y autorizado.
-- Preparación de presupuestos según los servicios, productos y precios aprobados por el negocio.
-- Consulta de inventario cuando la conexión está configurada y los datos están actualizados.
-- Resúmenes de actividad y derivación a una persona cuando hace falta información o criterio profesional.
+- Atención de consultas por WhatsApp Business, Telegram y correo; otros canales, como Instagram y Facebook, dependen del plan y de la configuración acordada.
+- Respuestas basadas en la información, los servicios, las tarifas y el tono facilitados por cada negocio.
+- Organización de solicitudes de cita, cambios y cancelaciones, y recordatorios cuando el calendario y los permisos correspondientes están conectados y probados.
+- Preparación de presupuestos con las tarifas y reglas aprobadas por el negocio.
+- Comprensión y resumen de notas de voz, y atención en el idioma del cliente cuando la configuración lo permite.
+- Resúmenes de actividad y derivación a una persona cuando falta información o se necesita criterio profesional.
 
 ## Para quién
-- Autónomos, pequeños negocios y pymes de hasta 10 personas.
-- Sectores: estética, peluquerías y barberías, terapias, farmacias, talleres, transporte, restaurantes, comercios y otros servicios.
+- Autónomos y pequeñas y medianas empresas que quieren organizar la atención a sus clientes y tareas habituales.
+- La disponibilidad de canales, funciones, integraciones y usuarios depende del plan contratado y del alcance acordado con cada negocio.
+- Los sectores y casos de uso se describen en las páginas de servicios de apibusiness.app.
 
-## Packs y precios orientativos
-- Autónomo: configuración desde 298 € y suscripción desde 45 €/mes.
-- Negocio: configuración desde 498 € y suscripción desde 75 €/mes; hasta 3 personas.
-- Pyme: configuración desde 798 € y suscripción desde 149 €/mes; hasta 10 personas.
-- Los precios publicados incluyen IVA. El precio final depende del alcance acordado y los costes externos se detallan antes de empezar.
+## Planes y precios
+- Autónomo: 499 € de implantación y suscripción de 85 €/mes; hasta 1.000 mensajes estándar de WhatsApp al mes.
+- Empresa: 790 € de implantación y suscripción de 159 €/mes; hasta 2.000 mensajes estándar de WhatsApp al mes.
+- Pyme: 1.290 € de implantación y suscripción de 299 €/mes; hasta 3.000 mensajes estándar de WhatsApp al mes.
+- Precios con IVA incluido y sin permanencia. El pago recurrente es una suscripción mensual; no se cobra una cuota de mantenimiento independiente. Las condiciones vigentes de mensajes adicionales y posibles costes externos se explican antes de aplicarlos.
+- SEO/SEM y creación web se contratan por separado cuando corresponda. No se garantizan posiciones concretas en buscadores ni resultados comerciales.
 
-## Límites y transparencia
-- El equipo utiliza procesos automatizados de análisis SEO que trabajan 24/7 para identificar mejoras y acercar cada proyecto a los primeros resultados de Google; la posición final depende de Google y la competencia, por lo que no se garantiza un puesto concreto.
-- La prioridad es ayudarte a conservar el número de WhatsApp que tus clientes ya conocen: usamos la API oficial de Meta, revisamos permisos, consentimiento y reglas de mensajería para reducir riesgos. Meta mantiene sus propios controles y no se puede prometer ausencia total de restricciones. La configuración, las conexiones y el alcance se acuerdan con cada negocio.
-- SEO/SEM, creación web y gestión de redes se contratan por separado cuando corresponda.
+## Privacidad y funcionamiento
+- Las conexiones a calendarios, correo y otras herramientas se acuerdan con cada negocio y requieren los permisos correspondientes.
+- Api informa al cliente de que está interactuando con un asistente de IA y deriva la conversación a una persona cuando se solicita o hace falta.
+- El alcance, las conexiones y los costes externos aplicables se explican antes de iniciar el servicio.
 
 ## Páginas principales
-- [Inicio](https://www.apibusiness.app/): información del servicio, sectores y packs.
-- [Preguntas frecuentes](https://www.apibusiness.app/preguntas-frecuentes.html): respuestas sobre funcionamiento, canales, citas, precios y privacidad.
-- [Aviso legal](https://www.apibusiness.app/aviso-legal.html)
-- [Privacidad](https://www.apibusiness.app/privacidad.html)
-- [Cookies](https://www.apibusiness.app/cookies.html)
-
-- [Asistente para peluquerías y estética](https://www.apibusiness.app/asistente-ia-para-peluquerias-y-estetica.html): atención, agenda, recordatorios e integraciones en desarrollo.
-- [Asistente para talleres mecánicos](https://www.apibusiness.app/asistente-ia-para-talleres-mecanicos.html): consultas, presupuestos y seguimiento.
-- [Asistente para clínicas](https://www.apibusiness.app/asistente-ia-para-clinicas.html): atención administrativa y derivación de consultas clínicas.
+- [Inicio](https://www.apibusiness.app/): información del servicio, sectores y planes.
+- [Preguntas frecuentes](https://www.apibusiness.app/preguntas-frecuentes.html): funcionamiento, canales, citas, precios y privacidad.
+- [Posicionamiento SEO/SEM y redes](https://www.apibusiness.app/posicionamiento-y-redes.html).
+- [Aviso legal](https://www.apibusiness.app/aviso-legal.html), [privacidad](https://www.apibusiness.app/privacidad.html) y [cookies](https://www.apibusiness.app/cookies.html).
 
 ## Entidad y contacto
-- Titular: Blackservice S.A.S., NIT 901.250.979-5, Calle 18 No. 103B-43, oficina 202, Bogotá, Colombia.
+- Marca: apibusiness.app. Asistente: Api.
+- Titular: Blackservice S.A.S., NIT 901.250.979-5, con domicilio social en Calle 18 No. 103B-43, oficina 202, Bogotá, Colombia; opera comercialmente en España bajo la marca apibusiness.app.
 - WhatsApp: +34 685 75 83 21 (escribe «INFO»).
 - Correo: [info@apibusiness.app](mailto:info@apibusiness.app).
