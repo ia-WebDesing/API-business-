@@ -17,8 +17,8 @@
 
 ## Planes y precios
 - Autónomo: 499 € de implantación y suscripción de 85 €/mes; hasta 1.000 mensajes estándar de WhatsApp al mes.
-- Empresa: 790 € de implantación y suscripción de 159 €/mes; hasta 2.000 mensajes estándar de WhatsApp al mes.
-- Pyme: 1.290 € de implantación y suscripción de 299 €/mes; hasta 3.000 mensajes estándar de WhatsApp al mes.
+- Empresa: 790 € de implantación y suscripción de 159 €/mes; hasta 1.500 mensajes estándar de WhatsApp al mes.
+- Pyme: 1.290 € de implantación y suscripción de 299 €/mes; hasta 2.000 mensajes estándar de WhatsApp al mes.
 - Precios con IVA incluido y sin permanencia. El pago recurrente es una suscripción mensual; no se cobra una cuota de mantenimiento independiente. Las condiciones vigentes de mensajes adicionales y posibles costes externos se explican antes de aplicarlos.
 - SEO/SEM y creación web se contratan por separado cuando corresponda. No se garantizan posiciones concretas en buscadores ni resultados comerciales.
 
