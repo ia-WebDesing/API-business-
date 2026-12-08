@@ -7,7 +7,9 @@
   function img(f, n, fichero) { return '<img class="rv-' + n + '" src="' + base + f.pre + (fichero || n) + '.webp" alt="" width="' + f.w + '" height="' + f.h + '" decoding="async" loading="lazy">'; }
   function monta(r) {
     var f = FIG[r.dataset.figura] || FIG.costado, b = r.querySelector('.rv-bocadillo');
-    var fig = '<span class="rv-salto"><span class="rv-fig">' + img(f, 'brazo2', f.b) + img(f, 'cuerpo') +
+    // Fuera del logo superior la mascota es Api (foto de frente); el logo conserva su figura de siempre
+    var api = !r.classList.contains('rv-logo');
+    var fig = api ? '<span class="rv-salto"><span class="rv-fig"><img class="rv-api" src="' + base + 'marca/api3d-frente.webp" alt="" width="400" height="500" decoding="async" loading="lazy"></span></span>' : '<span class="rv-salto"><span class="rv-fig">' + img(f, 'brazo2', f.b) + img(f, 'cuerpo') +
       '<span class="rv-cab"><span class="rv-cab-in">' + img(f, 'cabeza') + '<span class="rv-visor"></span><i class="rv-parpado"></i></span></span>' +
       '<span class="rv-nube"><i></i><i></i><i></i></span>' + img(f, 'brazo', f.a) + '</span></span>';
     var vieja = r.querySelector('.rv-salto');

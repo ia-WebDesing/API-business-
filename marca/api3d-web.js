@@ -10,8 +10,8 @@
   async function arranca() {
     const { montar } = await import('./api3d.js');
     const css = document.createElement('style');
-    css.textContent = '.api3d-web .rv{background:url(/marca/api3d-frente.webp) center bottom/contain no-repeat}' +
-      '.api3d-web .rv>:not(.rv-bocadillo):not(.api3d-hueco){visibility:hidden}.api3d-web .rv.con3d{background:none}' +
+    css.textContent = '.api3d-web .rv:not(.rv-logo){background:url(/marca/api3d-frente.webp) center bottom/contain no-repeat}' +
+      '.api3d-web .rv:not(.rv-logo)>:not(.rv-bocadillo):not(.api3d-hueco){visibility:hidden}.api3d-web .rv.con3d{background:none}' +
       '.api3d-hueco{position:absolute;inset:0 -8%;display:block;pointer-events:none}';
     document.head.appendChild(css);
     const hueco = document.createElement('span');

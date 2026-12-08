@@ -240,3 +240,6 @@ html,body{overflow-x:clip}
 @media (max-width:760px){.wa-paga-cab .rv-duo .rv{--w:58px}.wa-paga-cab{gap:10px}}
 .wa-paga-cab .rv .rv-bocadillo{left:0;transform:translate(0,6px) scale(.9)}
 .wa-paga-cab .rv.rv-habla .rv-bocadillo{transform:none}
+/* Api: sin deformar y sin espejo, para que se lea el visor */
+.rv img.rv-api{object-fit:contain!important;object-position:50% 100%}
+.rv.rv-espejo:not(.rv-logo) .rv-fig{scale:1 1}
