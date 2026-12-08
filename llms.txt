@@ -1,6 +1,6 @@
-# apibusiness.app — Api
+# APIbusiness — Api
 
-> Api es el asistente de inteligencia artificial de apibusiness.app para autónomos y pymes en España. Ayuda a atender consultas de clientes, organizar solicitudes de cita, preparar y enviar presupuestos y mantener el seguimiento de tareas habituales. Se configura con la información y las reglas aprobadas por cada negocio; las consultas que requieren criterio profesional, están incompletas o necesitan una decisión humana se derivan a una persona.
+> Api es el asistente de inteligencia artificial de APIbusiness para autónomos y pymes en España. Ayuda a atender consultas de clientes, organizar solicitudes de cita, preparar y enviar presupuestos y mantener el seguimiento de tareas habituales. Se configura con la información y las reglas aprobadas por cada negocio; las consultas que requieren criterio profesional, están incompletas o necesitan una decisión humana se derivan a una persona.
 
 ## Qué ofrece
 - Atención de consultas por WhatsApp Business, Telegram y correo; otros canales, como Instagram y Facebook, dependen del plan y de la configuración acordada.
@@ -13,7 +13,7 @@
 ## Para quién
 - Autónomos y pequeñas y medianas empresas que quieren organizar la atención a sus clientes y tareas habituales.
 - La disponibilidad de canales, funciones, integraciones y usuarios depende del plan contratado y del alcance acordado con cada negocio.
-- Los sectores y casos de uso se describen en las páginas de servicios de apibusiness.app.
+- Los sectores y casos de uso se describen en las páginas de servicios de APIbusiness.
 
 ## Planes y precios
 - Autónomo: 499 € de implantación y suscripción de 85 €/mes; hasta 1.000 mensajes estándar de WhatsApp al mes.
@@ -34,7 +34,7 @@
 - [Aviso legal](https://www.apibusiness.app/aviso-legal.html), [privacidad](https://www.apibusiness.app/privacidad.html) y [cookies](https://www.apibusiness.app/cookies.html).
 
 ## Entidad y contacto
-- Marca: apibusiness.app. Asistente: Api.
-- Titular: Blackservice S.A.S., NIT 901.250.979-5, con domicilio social en Calle 18 No. 103B-43, oficina 202, Bogotá, Colombia; opera comercialmente en España bajo la marca apibusiness.app.
+- Marca: APIbusiness. Asistente: Api.
+- Titular: Blackservice S.A.S., NIT 901.250.979-5, con domicilio social en Calle 18 No. 103B-43, oficina 202, Bogotá, Colombia; opera comercialmente en España bajo la marca APIbusiness.
 - WhatsApp: +34 685 75 83 21 (escribe «INFO»).
 - Correo: [info@apibusiness.app](mailto:info@apibusiness.app).
