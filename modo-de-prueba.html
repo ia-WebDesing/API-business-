@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://webdesign-chatweb-preprod.chat-b00.workers.dev/">
+<meta http-equiv="refresh" content="1; url=https://webdesign-chatweb-preprod.chat-b00.workers.dev/">
 <link rel="canonical" href="https://webdesign-chatweb-preprod.chat-b00.workers.dev/">
 <title>Prueba ChatWeb · IA-WebDesign</title>
 <style>
@@ -19,7 +19,7 @@ p{color:var(--muted);margin:0 0 14px}
 a.button{display:inline-block;border-radius:99px;padding:11px 18px;font-weight:700;text-decoration:none;background:var(--gold);color:#111}
 a.outline{background:transparent;color:var(--gold-light);border:1px solid rgba(197,161,90,.6)}
 </style>
-<script>location.replace("https://webdesign-chatweb-preprod.chat-b00.workers.dev/");</script>
+<script>location.replace("https://webdesign-chatweb-preprod.chat-b00.workers.dev/" + location.search);</script>
 </head>
 <body>
 <main>
@@ -27,6 +27,7 @@ a.outline{background:transparent;color:var(--gold-light);border:1px solid rgba(1
 <h1>Abriendo la demo…</h1>
 <p>Si no se abre sola, entra aquí:</p>
 <div class="actions"><a class="button" href="https://webdesign-chatweb-preprod.chat-b00.workers.dev/">Probar ChatWeb</a></div>
+<script>if (location.search) document.querySelector("a.button").href += location.search;</script>
 <p style="margin-top:22px"><a href="index.html" style="color:var(--gold-light)">Volver al inicio</a></p>
 </main>
 </body>
