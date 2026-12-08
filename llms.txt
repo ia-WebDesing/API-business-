@@ -33,6 +33,20 @@
 - [Posicionamiento SEO/SEM y redes](https://www.apibusiness.app/posicionamiento-y-redes.html).
 - [Aviso legal](https://www.apibusiness.app/aviso-legal.html), [privacidad](https://www.apibusiness.app/privacidad.html) y [cookies](https://www.apibusiness.app/cookies.html).
 
+## Guías
+- [Cuánto cuesta un chatbot de WhatsApp](https://www.apibusiness.app/cuanto-cuesta-chatbot-whatsapp-pyme.html).
+- [API oficial o WhatsApp Business](https://www.apibusiness.app/api-oficial-whatsapp-o-whatsapp-business.html).
+- [Cómo automatizar citas por WhatsApp](https://www.apibusiness.app/como-automatizar-citas-por-whatsapp.html).
+- [Asistente de IA o recepcionista](https://www.apibusiness.app/asistente-ia-o-recepcionista.html).
+- [RGPD y asistentes de IA](https://www.apibusiness.app/rgpd-asistentes-ia.html).
+- [Qué puede y qué no puede hacer una IA](https://www.apibusiness.app/que-puede-y-no-puede-hacer-un-asistente-ia.html).
+
+## Páginas por sector
+- [Peluquerías y estética](https://www.apibusiness.app/asistente-ia-para-peluquerias-y-estetica.html).
+- [Talleres mecánicos](https://www.apibusiness.app/asistente-ia-para-talleres-mecanicos.html).
+- [Clínicas y consultas](https://www.apibusiness.app/asistente-ia-para-clinicas.html).
+- [Bicicletas y patinetes](https://www.apibusiness.app/asistente-ia-para-bicicletas-y-patinetes.html).
+
 ## Entidad y contacto
 - Marca: APIbusiness. Asistente: Api.
 - Titular: Blackservice S.A.S., NIT 901.250.979-5, con domicilio social en Calle 18 No. 103B-43, oficina 202, Bogotá, Colombia; opera comercialmente en España bajo la marca APIbusiness.
