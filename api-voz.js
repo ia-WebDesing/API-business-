@@ -42,9 +42,9 @@
   }
 
   var css = '#api-voz-btn,#api-voz-panel{--apivoz-bg:#101722;--apivoz-bg2:#05080e;--apivoz-fg:#f8f8f6;--apivoz-muted:#c1c8d1;--apivoz-acc:var(--verde,#7ddc1f);--apivoz-acc2:var(--verde-claro,#c9f7a0);--apivoz-line:rgba(var(--verde-rgb,125,220,31),.45);--apivoz-bot:#173b78;--apivoz-focus:var(--verde-claro,#c9f7a0);font-family:inherit}' +
-    '#api-voz-btn{position:fixed;right:20px;bottom:152px;z-index:41;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 8px;border:1px solid var(--apivoz-acc);border-radius:999px;background:var(--apivoz-acc);color:var(--sobre-verde,#0e1116);font:850 .95rem/1 inherit;cursor:pointer;box-shadow:0 9px 26px rgba(0,0,0,.42)}' +
+    '#api-voz-btn{position:fixed;left:20px;bottom:88px;z-index:41;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 8px;border:1px solid var(--apivoz-acc);border-radius:999px;background:var(--apivoz-acc);color:var(--sobre-verde,#0e1116);font:850 .95rem/1 inherit;cursor:pointer;box-shadow:0 9px 26px rgba(0,0,0,.42)}' +
     '#api-voz-btn:hover{background:var(--apivoz-acc2);border-color:var(--apivoz-acc2)}#api-voz-btn img{width:34px;height:42px;object-fit:contain}' +
-    '#api-voz-panel{position:fixed;right:20px;bottom:216px;z-index:42;width:min(380px,calc(100vw - 28px));max-height:min(560px,calc(100dvh - 240px));display:flex;flex-direction:column;background:var(--apivoz-bg);color:var(--apivoz-fg);border:1px solid var(--apivoz-line);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.55);overflow:hidden}' +
+    '#api-voz-panel{position:fixed;left:20px;bottom:152px;z-index:42;width:min(380px,calc(100vw - 28px));max-height:min(560px,calc(100dvh - 176px));display:flex;flex-direction:column;background:var(--apivoz-bg);color:var(--apivoz-fg);border:1px solid var(--apivoz-line);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.55);overflow:hidden}' +
     '#api-voz-panel[hidden]{display:none}.apivoz-h{display:flex;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(135deg,var(--apivoz-bot),var(--apivoz-bg2));border-bottom:1px solid var(--apivoz-line)}' +
     '.apivoz-h strong{flex:1;color:var(--apivoz-acc2);font-size:1rem}.apivoz-h button,.apivoz-in button,.apivoz-sug button{font:inherit;cursor:pointer}' +
     '.apivoz-ib{min-width:40px;min-height:40px;border:1px solid var(--apivoz-line);border-radius:10px;background:transparent;color:var(--apivoz-fg)}.apivoz-ib[aria-pressed=true]{background:var(--apivoz-acc);color:var(--sobre-verde,#0e1116)}' +
@@ -57,8 +57,10 @@
     '.apivoz-in .go{padding:0 14px;min-height:42px;border:0;border-radius:10px;background:var(--apivoz-acc);color:var(--sobre-verde,#0e1116);font-weight:800}.apivoz-in .mic[aria-pressed=true]{background:#b3261e;border-color:#b3261e;color:#fff}' +
     '.apivoz-st{min-height:1.2em;padding:0 12px 6px;font-size:.78rem;color:var(--apivoz-acc2)}' +
     '#api-voz-btn:focus-visible,#api-voz-panel :focus-visible{outline:2px solid var(--apivoz-focus);outline-offset:2px}' +
-    '@media(max-width:620px){#api-voz-btn{right:14px;bottom:146px;width:50px;height:50px;min-height:50px;padding:0;justify-content:center}#api-voz-btn span{display:none}#api-voz-btn img{width:28px;height:36px}#api-voz-panel{right:8px;bottom:206px;width:calc(100vw - 16px);max-height:calc(100dvh - 226px)}}' +
-    '@media(prefers-reduced-motion:no-preference){#api-voz-panel{animation:apivozIn .18s ease-out}@keyframes apivozIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}';
+    '@media(max-width:620px){#api-voz-btn{left:14px;bottom:86px;width:50px;height:50px;min-height:50px;padding:0;justify-content:center}#api-voz-btn>span{display:none}#api-voz-btn img{width:28px;height:36px}#api-voz-panel{left:8px;bottom:146px;width:calc(100vw - 16px);max-height:calc(100dvh - 166px)}}' +
+    '#api-voz-btn .apivoz-tip{position:absolute;left:0;bottom:calc(100% + 10px);width:max-content;max-width:min(230px,calc(100vw - 96px));padding:9px 12px;border-radius:14px 14px 14px 4px;background:#fff;color:#0e1116;font:700 .84rem/1.3 inherit;font-style:normal;text-align:left;box-shadow:0 8px 22px rgba(0,0,0,.45)}' +
+    '#api-voz-btn[aria-expanded="true"] .apivoz-tip,#api-voz-btn.visto .apivoz-tip{display:none}' +
+    '@media(prefers-reduced-motion:no-preference){#api-voz-btn{animation:apivozFlota 3.2s ease-in-out infinite}#api-voz-btn[aria-expanded="true"]{animation:none}@keyframes apivozFlota{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}#api-voz-panel{animation:apivozIn .18s ease-out}@keyframes apivozIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}';
   var st = document.createElement('style'); st.id = 'api-voz-style'; st.textContent = css; document.head.appendChild(st);
 
   function el(tag, props, kids) {
@@ -67,8 +69,8 @@
     (kids || []).forEach(function (k) { e.appendChild(k); });
     return e;
   }
-  var btn = el('button', { id: 'api-voz-btn', type: 'button', 'aria-label': 'Habla con Api', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', 'aria-controls': 'api-voz-panel' },
-    [el('img', { src: 'marca/api3d-frente.webp', width: '34', height: '42', alt: '', 'aria-hidden': 'true', decoding: 'async' }), el('span', { text: 'Habla con Api' })]);
+  var btn = el('button', { id: 'api-voz-btn', type: 'button', 'aria-label': 'Habla con Api: tócame y pregúntame lo que quieras', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', 'aria-controls': 'api-voz-panel' },
+    [el('img', { src: 'marca/api3d-frente.webp', width: '34', height: '42', alt: '', 'aria-hidden': 'true', decoding: 'async' }), el('span', { text: 'Habla con Api' }), el('em', { class: 'apivoz-tip', 'aria-hidden': 'true', text: 'Tócame y pregúntame lo que quieras' })]);
   var spk = el('button', { type: 'button', class: 'apivoz-ib', 'aria-pressed': 'false', 'aria-label': 'Respuestas habladas', title: 'Respuestas habladas', text: '🔊' });
   var cls = el('button', { type: 'button', class: 'apivoz-ib', 'aria-label': 'Cerrar', text: '✕' });
   var log = el('div', { class: 'apivoz-log', 'aria-live': 'polite', 'aria-relevant': 'additions', role: 'log' });
@@ -129,8 +131,9 @@
     });
   }
 
+  setTimeout(function () { btn.classList.add('visto'); }, 12000);
   function open() {
-    panel.hidden = false; btn.setAttribute('aria-expanded', 'true');
+    panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); btn.classList.add('visto');
     if (!log.children.length) say('Hola, soy Api. Pregúntame qué hago y cómo atiendo a los clientes. Elige una pregunta o escribe la tuya.', 'bot', []);
     inp.focus();
   }
