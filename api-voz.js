@@ -1,67 +1,233 @@
-/* Habla con Api: respuestas preparadas (sin IA en directo, sin servidor). Voz con Web Speech API. */
+/* Habla con Api: Api (el robot animado) flota abajo a la izquierda y abre un panel con respuestas preparadas.
+   Sin IA en directo y sin servidor: todo es local. Las respuestas salen solo del contenido real del sitio.
+   Voz: si existe voz/api-<id>.mp3 se reproduce; si no existe, se calla. */
 (function () {
   'use strict';
   if (document.getElementById('api-voz-btn')) return;
+  var base = (document.currentScript && document.currentScript.src || '').replace(/api-voz\.js.*$/, '');
   var WA = 'https://wa.me/34685758321?text=INFO';
   var wa0 = document.querySelector('.whatsapp-float');
   if (wa0 && wa0.getAttribute('href')) WA = wa0.getAttribute('href');
+  var hasPacks = !!document.getElementById('packs'), hasTel = !!document.getElementById('atencion-telefonica');
   var L = {
-    wa: ['Escribir por WhatsApp', WA], precios: ['Ver precios', '#packs'], tel: ['Atención telefónica', '#atencion-telefonica'],
-    demo: ['Probar gratis', 'modo-de-prueba.html'], priv: ['Privacidad', 'privacidad.html']
+    wa: ['Escribir por WhatsApp', WA], demo: ['Probar la demo gratis', 'modo-de-prueba.html'],
+    precios: ['Ver precios y packs', hasPacks ? '#packs' : 'index.html#packs'],
+    tel: ['Atención telefónica', hasTel ? '#atencion-telefonica' : 'index.html#atencion-telefonica'],
+    priv: ['Privacidad', 'privacidad.html'], faq: ['Preguntas frecuentes', 'preguntas-frecuentes.html'],
+    como: ['Cómo funciona Api', 'como-funciona-api.html'], costes: ['Guía de costes', 'cuanto-cuesta-chatbot-whatsapp-pyme.html'],
+    apioficial: ['API oficial o WhatsApp Business', 'api-oficial-whatsapp-o-whatsapp-business.html'],
+    recep: ['Asistente o recepcionista', 'asistente-ia-o-recepcionista.html'], quepuede: ['Qué puede y qué no puede hacer', 'que-puede-y-no-puede-hacer-un-asistente-ia.html'],
+    rgpd: ['RGPD y asistentes de IA', 'rgpd-asistentes-ia.html'], seo: ['Posicionamiento y redes', 'posicionamiento-y-redes.html'],
+    citaswa: ['Citas por WhatsApp', 'como-automatizar-citas-por-whatsapp.html'], preparar: ['Preparar tu negocio', 'preparar-negocio-asistente-ia-whatsapp.html'],
+    queinfo: ['Qué información necesita Api', 'que-informacion-necesita-un-asistente-ia.html'],
+    peluq: ['Api para peluquerías y estética', 'asistente-ia-para-peluquerias-y-estetica.html'], taller: ['Api para talleres mecánicos', 'asistente-ia-para-talleres-mecanicos.html'],
+    bici: ['Api para bicicletas y patinetes', 'asistente-ia-para-bicicletas-y-patinetes.html'], clinica: ['Api para clínicas', 'asistente-ia-para-clinicas.html'],
+    vet: ['Api para clínicas veterinarias', 'asistente-ia-para-clinicas-veterinarias.html'], inmob: ['Api para inmobiliarias', 'asistente-ia-para-inmobiliarias.html'],
+    gym: ['Api para gimnasios y entrenadores', 'asistente-ia-para-gimnasios-y-entrenadores.html']
   };
-  var INTENTS = [
-    { id: 'que', k: ['que es api', 'que es', 'que hace', 'para que sirve', 'quien es api', 'a que se dedica'],
-      t: 'Api es un asistente de IA para negocios. Atiende a los clientes por WhatsApp y, según lo que tengas conectado, por mensajes de Instagram o Facebook. Además tienes una app para controlar lo que hace.', l: ['wa'] },
-    { id: 'cita', k: ['cita', 'reserva', 'reservar', 'contesta', 'responde', 'atiende a un cliente', 'ejemplo', 'paso a paso'],
-      t: 'Ejemplo de una cita por WhatsApp. 1) El cliente escribe. 2) Api se presenta como asistente virtual, una IA. 3) Responde solo con el catálogo, el horario y la información que el negocio ha aprobado. 4) Ofrece huecos libres reales de la agenda. 5) Pregunta «¿Te reservo…? Responde SÍ» y solo con un sí claro crea la cita. 6) Avisa al responsable y, si el cliente lo aceptó, le envía un recordatorio.', l: ['demo'] },
-    { id: 'nosabe', k: ['no sabe', 'no sepa', 'no entiende', 'no puede responder', 'no conoce', 'derivar', 'no tiene la respuesta'],
-      t: 'Si Api no sabe algo, no se lo inventa: lo pasa a una persona. El cliente recibe un aviso de que le atenderá alguien y el equipo recibe el aviso en la app como «cliente para atender».', l: [] },
-    { id: 'tel', k: ['llamada', 'llamadas', 'telefono', 'telefonica', 'voz', 'llamar', 'coger el telefono'],
-      t: 'La atención telefónica está en preparación y todavía no está disponible. Hoy Api atiende por mensajes. Puedes ver la sección sobre el teléfono o preguntarnos por WhatsApp cómo va.', l: ['tel', 'wa'] },
-    { id: 'precio', k: ['precio', 'precios', 'cuesta', 'cuanto', 'coste', 'tarifa', 'tarifas', 'pack', 'packs', 'pagar', 'mensualidad'],
-      t: 'Hay tres packs. Autónomo: 499 € de implantación + 85 €/mes. Empresa: 790 € de implantación + 159 €/mes. Pyme: 1.290 € de implantación + 299 €/mes. Precios con IVA incluido.', l: ['precios', 'wa'] },
-    { id: 'probar', k: ['probar', 'prueba', 'probarlo', 'demo', 'gratis', 'gratuita', 'ver como funciona', 'test'],
-      t: 'Puedes probarlo gratis en la demo de la web, sin compromiso, y ver cómo contesta Api.', l: ['demo'] },
-    { id: 'persona', k: ['persona', 'humano', 'contratar', 'contacto', 'contactar', 'hablar con', 'comercial', 'whatsapp', 'quiero empezar'],
-      t: 'Para tu caso concreto o para contratar, lo mejor es hablar con una persona del equipo. Escríbenos por WhatsApp.', l: ['wa'] },
-    { id: 'priv', k: ['ia', 'inteligencia artificial', 'eres una ia', 'eres un robot', 'robot', 'datos', 'privacidad', 'rgpd'],
-      t: 'Este panel solo da respuestas preparadas, no es una IA conversando contigo en directo. El asistente que atiende a los clientes de un negocio sí es una IA y se presenta como tal. Sobre tus datos, aquí no se envía nada a ningún servidor; consulta la política de privacidad.', l: ['priv'] }
-  ];
-  var SUG = ['¿Qué es Api y qué hace?', '¿Cómo contesta a un cliente que pide cita?', '¿Qué pasa si Api no sabe algo?', '¿Atiende llamadas de teléfono?', '¿Cuánto cuesta?', '¿Puedo probarlo gratis?'];
-  var NOENT = 'No he entendido bien la pregunta. Prueba con una de las sugeridas o escríbenos por WhatsApp.';
 
-  function norm(s) { return ' ' + s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' '; }
-  function match(q) {
-    var n = norm(q), best = null, bs = 0;
-    INTENTS.forEach(function (it) {
-      var s = 0;
-      it.k.forEach(function (k) { if (n.indexOf(' ' + k + ' ') > -1) s += k.length; });
-      if (s > bs) { bs = s; best = it; }
+  /* ---------- Base de conocimiento ----------
+     E(id, pregunta corta, palabras clave, texto (mostrado y hablado), enlaces propios, relacionadas) */
+  var KB = [];
+  function E(id, q, k, t, l, r) { KB.push({ id: id, q: q, k: k, t: t, l: l || [], r: r || [] }); }
+
+  /* Ids que ya existían: textos conservados tal cual salvo «precio» */
+  E('hola', '', ['hola', 'buenas', 'buenos dias', 'buenas tardes', 'buenas noches', 'saludos', 'hey', 'que tal'],
+    'Hola, soy Api. Pregúntame qué hago y cómo atiendo a los clientes. Elige una pregunta o escribe la tuya.', null, ['que', 'precio', 'probar']);
+  E('que', '¿Qué es Api y qué hace?', ['que es api', 'que es', 'que hace', 'para que sirve', 'quien es api', 'a que se dedica', 'quien eres', 'como te llamas', 'presentate', 'que haces', 'que es apibusiness'],
+    'Api es un asistente de IA para negocios. Atiende a los clientes por WhatsApp y, según lo que tengas conectado, por mensajes de Instagram o Facebook. Además tienes una app para controlar lo que hace.', [], ['cita', 'canales', 'h24']);
+  E('cita', '¿Cómo contesta a un cliente que pide cita?', ['cita', 'reserva', 'reservar', 'paso a paso', 'ejemplo', 'atiende a un cliente', 'contesta a un cliente', 'como contesta', 'como responde', 'responde a un cliente'],
+    'Ejemplo de una cita por WhatsApp. 1) El cliente escribe. 2) Api se presenta como asistente virtual, una IA. 3) Responde solo con el catálogo, el horario y la información que el negocio ha aprobado. 4) Ofrece huecos libres reales de la agenda. 5) Pregunta «¿Te reservo…? Responde SÍ» y solo con un sí claro crea la cita. 6) Avisa al responsable y, si el cliente lo aceptó, le envía un recordatorio.', ['citaswa'], ['agenda', 'calendar', 'nosabe']);
+  E('nosabe', '¿Qué pasa si Api no sabe algo?', ['no sabe', 'no sepa', 'no entiende', 'no puede responder', 'no conoce', 'derivar', 'no tiene la respuesta', 'si no sabe', 'queja', 'se enfada', 'enfadado', 'enfadada', 'cabrea', 'reclama', 'reclamacion', 'caso especial', 'criterio'],
+    'Si Api no sabe algo, no se lo inventa: lo pasa a una persona. El cliente recibe un aviso de que le atenderá alguien y el equipo recibe el aviso en la app como «cliente para atender».', ['quepuede'], ['errores', 'recep', 'desconfio']);
+  E('tel', '¿Atiende llamadas de teléfono?', ['llamada', 'llamadas', 'telefono', 'telefonica', 'llamar', 'coger el telefono', 'atender el telefono', 'por telefono'],
+    'La atención telefónica está en preparación y todavía no está disponible. Hoy Api atiende por mensajes. Puedes ver la sección sobre el teléfono o preguntarnos por WhatsApp cómo va.', ['tel'], ['canales', 'h24', 'precio']);
+  E('precio', '¿Cuánto cuesta?', ['precio', 'precios', 'cuesta', 'cuanto cuesta', 'cuanto vale', 'cuanto sale', 'cuanto cobrais', 'cuanto me va a costar', 'coste', 'costes', 'tarifa', 'tarifas', 'pack', 'packs', 'mensualidad', 'cuanto es', 'salir al mes', 'cuanto va a salir', 'cuanto me sale', 'al mes'],
+    'Hay tres packs con IVA incluido y sin permanencia. Autónomo: 499 € de implantación + 85 €/mes. Empresa: 790 € de implantación + 159 €/mes. Pyme: 1.290 € de implantación + 299 €/mes. Cada pack cubre el coste de los mensajes estándar de WhatsApp hasta 1.000, 1.500 o 2.000 al mes.', ['precios', 'costes'], ['packs', 'permanencia', 'mensajes']);
+  E('probar', '¿Puedo probarlo gratis?', ['probar', 'prueba', 'probarlo', 'demo', 'gratis', 'gratuita', 'gratuito', 'ver como funciona', 'test', 'sin registro', 'verlo funcionando', 'verlo en accion', 'ver funcionando', 'version de prueba', 'probarlo antes', 'antes de contratar', 'antes de pagar', 'probarte'],
+    'Puedes probarlo gratis en la demo de la web, sin compromiso, y ver cómo contesta Api.', [], ['demopasos', 'precio', 'empezar']);
+  E('persona', '¿Cómo hablo con una persona?', ['persona', 'humano', 'contratar', 'contacto', 'contactar', 'hablar con', 'comercial', 'escribir por whatsapp', 'hablar por whatsapp', 'quiero empezar', 'quiero contratar', 'quiero hablar'],
+    'Para tu caso concreto o para contratar, lo mejor es hablar con una persona del equipo. Escríbenos por WhatsApp.', [], ['contacto', 'empezar', 'precio']);
+  E('priv', '¿Esto es una IA en directo?', ['eres una ia', 'eres un robot', 'eres humano', 'eres una persona', 'con quien hablo', 'esto es una ia', 'en directo', 'privacidad', 'politica de privacidad', 'robot', 'inteligencia artificial'],
+    'Este panel solo da respuestas preparadas, no es una IA conversando contigo en directo. El asistente que atiende a los clientes de un negocio sí es una IA y se presenta como tal. Sobre tus datos, aquí no se envía nada a ningún servidor; consulta la política de privacidad.', ['priv'], ['esia', 'rgpd', 'probar']);
+  E('noent', '', [], 'No he entendido bien la pregunta. Prueba con una de las sugeridas o escríbenos por WhatsApp.', null, []);
+
+  /* Ids nuevos (necesitan audio) */
+  E('fuera', '', ['tiempo que hace', 'que tiempo hace', 'tiempo hace', 'el tiempo', 'clima', 'futbol', 'partido', 'chiste', 'chistes', 'cuentame un chiste', 'receta', 'recetas', 'politica', 'elecciones', 'bitcoin', 'criptomoneda', 'bolsa', 'horoscopo', 'pelicula', 'peliculas', 'cancion', 'canciones', 'capital de', 'noticias', 'loteria', 'tiempo hoy', 'poema', 'deberes', 'traduce esto', 'quien gano'],
+    'Eso se me escapa: yo solo hablo de Api y de cómo atiende a los clientes de un negocio. Si quieres verme en acción, prueba la demo gratis o escríbenos por WhatsApp.', [], []);
+  E('canales', '¿Por qué canales atiende?', ['canal', 'canales', 'instagram', 'facebook', 'telegram', 'redes sociales', 'que apps', 'messenger', 'mensajeria'],
+    'Atiendo por WhatsApp Business, Telegram y correo, y por Instagram y Facebook según el plan y la configuración. Qué canales se activan lo concretamos contigo según tu pack y lo que ya uses. Pruébalo gratis en la demo o escríbenos por WhatsApp.', [], ['numero', 'h24', 'correo']);
+  E('h24', '¿Atiende de noche y festivos?', ['24 7', '24h', '24 horas', 'fuera de horario', 'de noche', 'festivos', 'domingos', 'fin de semana', 'fines de semana', 'a cualquier hora', 'siempre disponible', 'vacaciones', 'cuando duermo', 'mientras duermo'],
+    'Sí: respondo a cualquier hora, también de noche, domingos y festivos, con tu información, tus precios y tu tono. Aviso al cliente de que le atiende una IA y, si necesita una persona, te paso la conversación. Así no pierdes al cliente que escribe cuando tú no puedes. Pruébalo gratis en la demo o escríbenos por WhatsApp.', [], ['nosabe', 'agenda', 'precio']);
+  E('numero', '¿Puedo conservar mi número de WhatsApp?', ['mi numero', 'numero de whatsapp', 'mismo numero', 'cambiar de numero', 'cambiar el numero', 'conservar', 'numero que ya conocen', 'bloquear', 'bloqueo', 'restricciones', 'baneo', 'me bloquea', 'numero personal', 'numero nuevo', 'perder mi numero'],
+    'Nuestra prioridad es que conserves el número que tus clientes ya conocen. Revisamos contigo tu cuenta, los permisos y las opciones de conexión, y si usas el móvil también para lo personal, te ayudamos a separar ambos usos. Meta puede limitar cuentas por distintos motivos, así que no prometemos que nunca habrá restricciones. Revisemos tu caso por WhatsApp o prueba antes la demo gratis.', ['apioficial'], ['apioficial', 'empezar', 'rgpd']);
+  E('apioficial', '¿Qué es la API oficial de WhatsApp?', ['api oficial', 'api de whatsapp', 'whatsapp business', 'business api', 'api de meta', 'whatsapp api', 'diferencia entre', 'meta'],
+    'La app WhatsApp Business es la aplicación gratuita que maneja una persona. La API oficial de Meta es una conexión para que un programa autorizado, como Api, reciba y envíe mensajes siguiendo las reglas de Meta, y es la vía que usamos. Pruébalo en la demo o escríbenos por WhatsApp.', ['apioficial'], ['yatengo', 'numero', 'precio']);
+  E('presupuestos', '¿Prepara presupuestos?', ['presupuesto', 'presupuestos', 'cotizacion', 'cotizar', 'precio a un cliente', 'tarifas de mis servicios'],
+    'Sí: prepara y envía presupuestos con los servicios, precios y reglas que tú facilitas, y puedes mantenerlos al día enseñándole los cambios. No se inventa cifras: si el caso está incompleto o es especial, lo pasa a una persona con lo que ya ha recogido. Pruébalo gratis en la demo o pide el tuyo por WhatsApp.', [], ['talleres', 'cobros', 'nosabe']);
+  E('agenda', '¿Gestiona citas, cambios y recordatorios?', ['agenda', 'recordatorio', 'recordatorios', 'recordar', 'cancelar cita', 'cancelaciones', 'cambiar cita', 'cambios de cita', 'huecos', 'hueco libre', 'no show', 'no se presentan', 'olvidan la cita', 'cancelan una cita', 'me avisa si cancelan', 'aviso de cita', 'organizar citas', 'gestionar citas', 'gestiona las citas', 'gestiona citas', 'organiza las citas', 'gestionar las citas'],
+    'Con tu calendario conectado, recibe solicitudes de cita, confirma las que encajan con tu disponibilidad y tus reglas, gestiona cambios y cancelaciones, envía recordatorios y ofrece los huecos que se liberan. Agenda y recordatorios van incluidos en los tres packs. Pruébalo gratis en la demo o cuéntanos tu caso por WhatsApp.', ['citaswa'], ['calendar', 'peluq', 'cita']);
+  E('calendar', '¿Se conecta con Google Calendar?', ['google calendar', 'calendar', 'calendario', 'integraciones', 'integrar', 'conectar', 'conexiones', 'otras herramientas', 'mi programa de gestion', 'programa de gestion', 'erp'],
+    'Sí, la agenda puede conectarse con Google Calendar tras autorizarla y probarla. Los permisos y las reglas de uso se confirman antes de iniciar el servicio. Si usas otra herramienta, revisamos su compatibilidad antes de prometerte nada. Compruébalo en la demo o pregúntanos por WhatsApp.', [], ['agenda', 'correo', 'empezar']);
+  E('audios', '¿Entiende notas de voz?', ['audio', 'audios', 'nota de voz', 'notas de voz', 'mensaje de voz', 'mensajes de voz', 'idioma', 'idiomas', 'ingles', 'extranjero', 'extranjeros', 'turistas', 'traduce', 'traduccion', 'otro idioma'],
+    'Sí, entiende los mensajes de voz y responde por WhatsApp con la información de tu negocio, también en el idioma del cliente. A ti puede enviarte un resumen en español y resumir audios largos en puntos clave. Si el audio no se entiende, pasa la consulta a una persona. Pruébalo gratis en la demo o escríbenos por WhatsApp.', [], ['oyeapi', 'resumenes', 'nosabe']);
+  E('correo', '¿Puede responder mis correos?', ['correo', 'correos', 'email', 'emails', 'e mail', 'gmail', 'buzon', 'correo electronico'],
+    'Sí: con tu autorización y un buzón conectado, puede responder y enviar correos con la información y las reglas de tu negocio. Antes de conectarlo acordamos qué puede usar y para qué. Pruébalo gratis en la demo o escríbenos por WhatsApp.', [], ['calendar', 'resumenes', 'canales']);
+  E('campanas', '¿Puedo avisar de promociones a mis clientes?', ['promocion', 'promociones', 'campana', 'campanas', 'lanzamiento', 'avisar a mis clientes', 'mensajes masivos', 'difusion', 'marketing', 'newsletter', 'novedades', 'avisos de ofertas'],
+    'Con un solo comando le cuentas tu promoción o lanzamiento; te ayuda a ordenar la idea, preparar el mensaje y enviarlo a los clientes interesados por los canales configurados. En WhatsApp hace falta el consentimiento previo del cliente y en correo se respetan las normas y las bajas. Pruébalo gratis en la demo o escríbenos por WhatsApp.', ['rgpd'], ['mensajes', 'rgpd', 'agenda']);
+  E('resumenes', '¿Qué resúmenes me envía?', ['resumen', 'resumenes', 'informe', 'informes', 'resumen del dia', 'tareas pendientes', 'ver de un vistazo'],
+    'Puede enviarte a diario, o con la frecuencia que acordemos, un resumen de citas, correos, mensajes, presupuestos y tareas pendientes, según las herramientas conectadas. Así ves de un vistazo lo que necesita tu atención. Pruébalo gratis en la demo o escríbenos por WhatsApp.', [], ['app', 'oyeapi', 'analiza']);
+  E('cobros', '¿Ayuda con cobros y facturas?', ['factura', 'facturas', 'facturacion', 'cobro', 'cobros', 'cobrar', 'pago', 'pagos', 'enlace de pago', 'enlaces de pago', 'senal', 'deposito', 'impagos'],
+    'Ayuda a recordar facturas pendientes, dar seguimiento a los pagos y registrar el estado del cobro en las herramientas acordadas; la emisión de la factura se hace desde tu sistema de facturación. También puede compartir enlaces de pago y reforzar reservas pidiendo una señal. Pregúntanos por WhatsApp cómo encajaría en tu negocio.', [], ['presupuestos', 'agenda', 'resumenes']);
+  E('app', '¿Qué es la app de Api?', ['app', 'aplicacion', 'en mi movil', 'avisos', 'notificaciones', 'pestanas', 'tener el control', 'controlar lo que hace', 'panel de control'],
+    'Api vive en la app de tu empresa: ves las conversaciones, la agenda, los clientes y tu pack desde el móvil, y recibes avisos cuando se añade o se cancela una cita o hay un cliente esperando a una persona. Api trabaja sola las 24 horas, pero nunca sin tu control. Cada pestaña aparece según el pack contratado. Pregúntanos por WhatsApp cómo verla.', [], ['oyeapi', 'resumenes', 'crm']);
+  E('oyeapi', '¿Qué es «Oye Api»?', ['oye api', 'modo asistente', 'hablar con api', 'por voz', 'asistente de voz', 'microfono', 'dictar', 'hablarle'],
+    '«Oye Api» es el modo asistente: tocas a Api, hablas y te responde por voz, con el micrófono abierto solo cuando lo tocas. Puedes pedirle el resumen del día, que prepare un mensaje o apunte una cita, y nada sale sin tu confirmación con una frase o con los botones. Pregúntanos por WhatsApp cómo verlo.', [], ['app', 'resumenes', 'agenda']);
+  E('aprende', '¿Cómo aprende mi negocio?', ['aprende', 'aprender', 'aprendizaje', 'entrenar', 'entrenarlo', 'ensenar', 'ensenarle', 'mi tono', 'mi forma de hablar', 'como yo', 'aprende de mi negocio', 'conoce mi negocio', 'personalizar', 'personalizado', 'a medida', 'adaptar', 'adaptarlo'],
+    'Tú le enseñas una vez cómo atiendes: tus servicios, tus precios y tu forma de hablar, y a partir de ahí responde como lo harías tú. Cada vez que compartes información correcta y actualizada, amplía su conocimiento del negocio. Pruébalo con tu negocio en la demo gratis o cuéntanos tu caso por WhatsApp.', ['queinfo'], ['queinfo', 'errores', 'empezar']);
+  E('empezar', '¿Cómo empiezo?', ['empezar', 'empiezo', 'comenzar', 'como contratar', 'proceso', 'puesta en marcha', 'implantar', 'contratarlo', 'como funciona', 'se instala', 'instalar', 'instalacion', 'como se activa', 'activar', 'como se usa', 'como se pone en marcha', 'pasos para empezar'],
+    'Empezar es sencillo: conocemos tu negocio, diseñamos y configuramos tu asistente, conectamos solo lo que autorices y lo probamos contigo en dos rondas de revisión. Api no se pone en línea sin tu visto bueno, y te acompañamos con soporte después. Prueba antes la demo gratis o escríbenos por WhatsApp con «INFO».', ['como'], ['plazo', 'tecnico', 'queinfo']);
+  E('tecnico', '¿Necesito saber de tecnología?', ['tecnologia', 'tecnico', 'tecnica', 'informatica', 'complicado', 'dificil', 'sencillo', 'facil', 'no entiendo de', 'soy mayor', 'no se de ordenadores'],
+    'No. Nos cuentas cómo trabajas y qué quieres mejorar, y nosotros configuramos el asistente y lo probamos contigo. Tú solo facilitas tus servicios, tarifas, horarios, preguntas habituales y tono. Pruébalo en la demo gratis o escríbenos por WhatsApp.', ['preparar'], ['empezar', 'queinfo', 'sintiempo']);
+  E('plazo', '¿Cuánto se tarda en ponerlo en marcha?', ['cuanto tarda', 'cuanto tiempo', 'plazo', 'plazos', 'cuando estara listo', 'cuanto tardais', 'semanas', 'rapido', 'urgente'],
+    'No te voy a dar un plazo inventado: depende del alcance y de las herramientas que conectemos, y lo acordamos contigo antes de empezar. Lo que sí es seguro es que hay dos rondas de revisión y que Api no se pone en línea sin tu visto bueno. Pregúntanos por WhatsApp y te orientamos.', ['como'], ['empezar', 'sintiempo', 'soporte']);
+  E('permanencia', '¿Hay permanencia?', ['permanencia', 'sin permanencia', 'compromiso', 'cancelar el servicio', 'cancelar la suscripcion', 'cancelar mi suscripcion', 'cancelar el contrato', 'dar de baja', 'darme de baja', 'contrato', 'iva', 'atado'],
+    'No hay permanencia: los precios llevan IVA incluido y la suscripción no te ata. Pagas una implantación una sola vez, para configurar la guía de tu negocio, y una cuota mensual que mantiene Api, sus canales, el soporte y los mensajes del pack. Pruébalo gratis en la demo y decide con calma.', ['precios'], ['implantacion', 'precio', 'caro']);
+  E('mensajes', '¿Qué pasa si me paso de mensajes?', ['limite de mensajes', 'mensajes incluidos', 'mensajes al mes', 'me paso', 'superar', 'bloques', '1000 mensajes', 'cuantos mensajes', 'tarifas de meta', 'coste de los mensajes', 'plantillas', 'mas mensajes'],
+    'Cada pack cubre el coste de los mensajes estándar de atención por WhatsApp: hasta 1.000 al mes en Autónomo, 1.500 en Empresa y 2.000 en Pyme. Si superas el límite, puedes ampliar en bloques de 1.000 mensajes por 25 €/mes. Las campañas promocionales y otras plantillas con coste especial se informan aparte, y si Meta cambia sus tarifas te avisamos antes de aplicarlo. Consúltanos por WhatsApp qué pack encaja con tu volumen.', ['precios', 'costes'], ['packs', 'campanas', 'precio']);
+  E('packs', '¿Qué pack me conviene?', ['que pack', 'cual pack', 'pack me conviene', 'que plan', 'cual elegir', 'diferencia entre packs', 'autonomo', 'pyme', 'recomendado', 'cuantos usuarios', 'cuantas personas', 'planes', 'plan', 'que me recomiendas', 'cual contratar'],
+    'Autónomo es para quien lleva su negocio y atiende personalmente a sus clientes: 1 usuario y soporte en un máximo de 24 horas. Empresa es para equipos pequeños: hasta 3 usuarios, CRM ligero, agenda conectada y soporte en 12 horas. Pyme es para equipos de 10 a 15 personas: hasta 5 usuarios y atención prioritaria. Cuéntanos tu caso por WhatsApp y te orientamos.', ['precios'], ['precio', 'mensajes', 'implantacion']);
+  E('implantacion', '¿Qué es la implantación?', ['implantacion', 'que incluye', 'que incluyen', 'suscripcion', 'mantenimiento', 'cuota', 'cuota mensual', 'alta inicial', 'pagar algo', 'pagar al empezar', 'pago inicial', 'pago unico', 'tengo que pagar'],
+    'La implantación se paga una vez y sirve para conocer tu negocio y configurar tu guía de atención: tus servicios, procesos, tono y criterios para responder o pasar la consulta a una persona. La suscripción mantiene Api trabajando: asistente, canales, mensajes del pack, resúmenes, mantenimiento y soporte. No hay cuota de mantenimiento aparte. Pruébalo gratis o escríbenos por WhatsApp.', ['precios', 'costes'], ['permanencia', 'packs', 'empezar']);
+  E('soporte', '¿Qué soporte tengo?', ['soporte', 'ayuda tecnica', 'asistencia', 'si algo falla', 'problemas', 'incidencias', 'atencion al cliente de api', 'quien me ayuda', 'acompanamiento', 'acompanais'],
+    'El soporte depende del pack: respuesta en un máximo de 24 horas en Autónomo, de 12 horas en Empresa y atención prioritaria inmediata en Pyme. Además te acompañamos desde la primera conversación, y las mejoras y actualizaciones se gestionan conforme al servicio contratado. Escríbenos por WhatsApp y lo vemos.', ['precios'], ['packs', 'empezar', 'errores']);
+  E('caro', 'Me parece caro, ¿merece la pena?', ['caro', 'cara', 'es mucho', 'merece la pena', 'vale la pena', 'compensa', 'rentable', 'rentabilidad', 'retorno', 'roi', 'barato', 'mas barato', 'descuento', 'rebaja', 'no puedo pagar'],
+    'Entiendo la duda. Compara la cuota con lo que te cuesta cada consulta sin contestar o cada hora que pasas en el móvil en vez de atender. En la portada hay una calculadora de escenario ilustrativo con tu facturación; es orientativa y no promete resultados. Además no hay permanencia: pruébalo gratis en la demo antes de decidir.', ['precios'], ['calculadora', 'permanencia', 'probar']);
+  E('calculadora', '¿Cuánto podría ganar con Api?', ['calculadora', 'cuanto ganare', 'cuanto puedo ganar', 'cuanto voy a ganar', 'mas ventas', 'aumentar ventas', 'vender mas', 'ingresos', 'facturacion adicional', 'beneficio', 'simular'],
+    'En la portada hay una calculadora de facturación: pones tu actividad, tu facturación mensual y tu plan, y te muestra un escenario ilustrativo a partir de cifras publicadas de otros negocios. Es orientativa: ni Api ni nadie puede garantizar un resultado concreto. Pruébala y, si quieres verlo con tu caso, escríbenos por WhatsApp.', [], ['casos', 'garantia', 'precio']);
+  E('garantia', '¿Me garantiza más clientes o ventas?', ['garantia', 'garantizas', 'garantizar', 'garantizado', 'seguro que funciona', 'funciona de verdad', 'resultados', 'conseguir clientes', 'mas clientes', 'captar clientes', 'prometeis', 'asegurais'],
+    'No: nadie serio puede garantizar ventas, reservas ni una posición en Google. Lo que sí hago es contestar rápido a cualquier hora, ordenar tus citas y presupuestos y no dejar escapar consultas por falta de tiempo. Pruébalo gratis en la demo y comprueba tú mismo cómo responde.', ['quepuede'], ['casos', 'calculadora', 'probar']);
+  E('errores', '¿Se puede equivocar?', ['equivoca', 'equivocar', 'equivocarse', 'error', 'errores', 'falla', 'mete la pata', 'inventa', 'inventarse', 'alucina', 'fiable', 'confianza', 'fiarme', 'dice algo mal'],
+    'Cualquier sistema de IA puede interpretar mal un mensaje. Por eso me limito a la información aprobada, hay casos fijos de derivación a una persona y se prueban respuestas, precios y reglas antes de activar. Después conviene revisar las conversaciones de vez en cuando. Pruébame gratis con preguntas difíciles en la demo.', ['quepuede'], ['nosabe', 'desconfio', 'probar']);
+  E('recep', '¿Sustituye a mi recepcionista?', ['recepcionista', 'recepcion', 'sustituir', 'sustituye', 'reemplaza', 'reemplazar', 'empleado', 'empleados', 'quitar el trabajo', 'despedir', 'contratar a alguien', 'secretaria'],
+    'No hacen el mismo trabajo. La persona recibe, resuelve imprevistos, calma a un cliente enfadado y decide; yo contesto mensajes a cualquier hora, repito sin cansarme las mismas respuestas y dejo las solicitudes ordenadas. Si hoy contestas tú entre trabajo y trabajo, ahí es donde más carga te quito. Pruébalo gratis en la demo o escríbenos por WhatsApp.', ['recep'], ['nosabe', 'h24', 'precio']);
+  E('sectores', '¿Sirve para mi tipo de negocio?', ['sector', 'sectores', 'mi tipo de negocio', 'tipo de negocio', 'sirve para mi', 'sirve para todos', 'para quien', 'a quien va dirigido', 'autonomos y pymes', 'pymes', 'tienda', 'comercio', 'comercios', 'restaurante', 'restaurantes', 'bar', 'cafeteria', 'libreria', 'agencia de viajes'],
+    'Sí, me adapto a los servicios, las preguntas frecuentes y las reglas de cada negocio: peluquerías y estética, talleres, clínicas y veterinarias, bicicletas y patinetes, inmobiliarias, gimnasios, transporte, restaurantes y comercios. Cuéntanos tu sector y te decimos cómo lo haríamos. Prueba la demo gratis con tu negocio o escríbenos por WhatsApp.', [], ['peluq', 'talleres', 'clinica']);
+  E('peluq', '¿Sirve para peluquerías y estética?', ['peluqueria', 'peluquerias', 'estetica', 'centro de estetica', 'barberia', 'barbero', 'peluquero', 'masajes', 'belleza', 'tratamientos', 'esteticista', 'salon'],
+    'Sí. Con tu calendario conectado, recibe solicitudes de cita por WhatsApp, confirma las que encajan con tu disponibilidad, gestiona cambios y cancelaciones, envía recordatorios y ofrece huecos libres. Las dudas sobre tratamientos que necesitan valoración profesional las pasa a una persona del centro. Prueba la demo gratis o escríbenos por WhatsApp.', ['peluq'], ['agenda', 'talleres', 'precio']);
+  E('talleres', '¿Sirve para talleres mecánicos?', ['taller', 'talleres', 'mecanico', 'mecanicos', 'coche', 'coches', 'reparacion', 'reparaciones', 'itv', 'vehiculo', 'vehiculos', 'cambio de aceite', 'neumaticos'],
+    'Sí. Atiendo las consultas del cliente, recojo los datos del vehículo (matrícula o marca y modelo, kilómetros y síntoma) y preparo y envío presupuestos con las tarifas reales que apruebe el taller. Si la solicitud está incompleta o necesita ver el coche, no me invento una cifra: lo paso al equipo. Pruébalo gratis o escríbenos por WhatsApp.', ['taller'], ['presupuestos', 'bici', 'tel']);
+  E('bici', '¿Y talleres de bicicletas y patinetes?', ['bicicleta', 'bicicletas', 'bici', 'bicis', 'patinete', 'patinetes', 'bicicleteria'],
+    'También: atiendo consultas, organizo citas y preparo y envío presupuestos para talleres de bicicletas y patinetes. Si la consulta requiere valoración, la derivo a una persona del taller. La atención por teléfono sobre reparaciones y plazos está en preparación. Pruébalo gratis o escríbenos por WhatsApp.', ['bici'], ['presupuestos', 'tel', 'talleres']);
+  E('clinica', '¿Sirve para clínicas y consultas?', ['clinica', 'clinicas', 'consulta medica', 'medico', 'dentista', 'dental', 'doctor', 'salud', 'terapia', 'terapias', 'fisioterapia', 'farmacia', 'farmacias', 'paciente', 'pacientes', 'fisioterapeuta', 'psicologo', 'psicologa', 'nutricionista', 'podologo', 'osteopata', 'logopeda', 'terapeuta', 'diagnostico', 'consejo medico'],
+    'Sí, para la parte administrativa por WhatsApp Business: horarios, dirección, cómo preparar la visita o cómo cambiar una cita, con la información que apruebe el centro. La línea es clara: no doy consejo clínico; las dudas de diagnóstico, tratamiento o salud pasan a una persona profesional. Pruébalo gratis o escríbenos por WhatsApp.', ['clinica'], ['vet', 'agenda', 'nosabe']);
+  E('vet', '¿Y clínicas veterinarias?', ['veterinaria', 'veterinarias', 'veterinario', 'mascota', 'mascotas', 'perro', 'perros', 'gato', 'gatos', 'animal', 'animales', 'vacunacion'],
+    'Sí: contesto lo administrativo por WhatsApp, como horarios, si se atiende sin cita, cómo pedir una vacunación o un control, o cómo cambiar una cita, con la información que apruebe la clínica. No doy consejo veterinario; lo que necesita a una persona pasa al equipo. Pruébalo gratis o escríbenos por WhatsApp.', ['vet'], ['clinica', 'agenda', 'nosabe']);
+  E('inmob', '¿Y inmobiliarias?', ['inmobiliaria', 'inmobiliarias', 'piso', 'pisos', 'inmueble', 'inmuebles', 'alquiler', 'vivienda', 'viviendas', 'casa', 'agente inmobiliario', 'comprar casa', 'visitas'],
+    'Sí: contesto por WhatsApp Business lo que la agencia haya aprobado, como si un inmueble sigue disponible, qué gastos tiene o cuándo se puede ver, a cualquier hora, y dejo anotado quién ha preguntado y qué quiere. Así el agente se dedica a las visitas. Pruébalo gratis o escríbenos por WhatsApp.', ['inmob'], ['h24', 'agenda', 'precio']);
+  E('gym', '¿Y gimnasios y entrenadores?', ['gimnasio', 'gimnasios', 'entrenador', 'entrenadores', 'personal trainer', 'clases', 'clase de prueba', 'crossfit', 'yoga', 'pilates', 'fitness'],
+    'Sí: respondo por WhatsApp a lo que más se repite, como precios, horarios, si se puede probar una clase o cómo cancelar una sesión, con la información que tú apruebes. No doy consejo de salud. Te dejo las conversaciones que necesitan a una persona. Pruébalo gratis o escríbenos por WhatsApp.', ['gym'], ['agenda', 'precio', 'nosabe']);
+  E('transporte', '¿Sirve para transporte y traslados?', ['transporte', 'traslado', 'traslados', 'transfer', 'taxi', 'vtc', 'castello', 'castello connect', 'conductor', 'equipaje', 'pasajeros'],
+    'Sí: con tus servicios, tarifas y condiciones como referencia, recojo los datos del viaje, preparo y envío presupuestos y ordeno las reservas y el seguimiento de consultas. Un ejemplo real es Castelló Connect Transfer, que orienta incluso sobre el vehículo según pasajeros y equipaje. Prueba la demo gratis o escríbenos por WhatsApp.', [], ['presupuestos', 'casos', 'agenda']);
+  E('casos', '¿Hay resultados de otros negocios?', ['casos', 'caso real', 'casos de exito', 'ejemplos reales', 'resultados de otros', 'referencias', 'testimonios', 'quien lo usa', 'quien lo utiliza', 'cifras'],
+    'En la web hay cifras publicadas por Meta o por las propias empresas, con su fuente: por ejemplo, un negocio de belleza comunicó un +200 % de crecimiento interanual en ventas, parcialmente atribuido a WhatsApp. Son resultados de otros negocios, varían según el sector y la estrategia, y no son resultados de Api. Míralos en la portada y pruébalo gratis en la demo.', [], ['calculadora', 'garantia', 'transporte']);
+  E('rgpd', '¿Cumple el RGPD?', ['rgpd', 'proteccion de datos', 'lopd', 'ley de proteccion', 'datos personales', 'ley de ia', 'reglamento', 'legal', 'cumple la ley', 'seguridad', 'seguro', 'cifrado', 'cifrados', 'proteger', 'encargado del tratamiento', 'mis datos', 'datos de mis clientes', 'que pasa con los datos'],
+    'El servicio opera bajo un contrato de Encargado del Tratamiento conforme al RGPD. Api se identifica como IA ante el cliente y configuramos permisos y comunicaciones según el uso acordado con cada negocio. Las obligaciones concretas dependen de tu actividad y de las herramientas conectadas, y las revisamos antes de poner el servicio en marcha. Para tu caso, escríbenos por WhatsApp.', ['rgpd'], ['esia', 'datosdemo', 'priv']);
+  E('esia', '¿El cliente sabe que habla con una IA?', ['sabe que es una ia', 'cliente sabe', 'se nota que es', 'notan que', 'suena a robot', 'persona real', 'se da cuenta', 'avisa de que es una ia', 'maquina', 'sabran que', 'se enteran', 'se dan cuenta'],
+    'Sí: me presento como asistente virtual, una IA, en el primer mensaje, y el cliente puede pedir hablar con una persona en cualquier momento. Así hay transparencia y tú no pierdes el trato personal cuando importa. Pruébalo en la demo o escríbenos por WhatsApp.', ['rgpd'], ['nosabe', 'rgpd', 'probar']);
+  E('datosdemo', '¿Qué datos pide la demo?', ['datos de la demo', 'que datos pide', 'que datos pedis', 'guardais mis datos', 'mis preguntas', 'borrar mis datos', 'borrar datos', 'borrado', 'eliminar mis datos', 'cuando se borran', 'donde se guardan'],
+    'La demo pide nombre, negocio, correo, móvil y enlaces públicos; la localidad es opcional. No guardamos tus preguntas, aunque la IA externa que las responde puede conservarlas. Si no seguimos en contacto ni hay contrato, tus datos de contacto se borran a los 3 meses, y puedes pedirnos borrarlos antes. Todo el detalle está en las preguntas frecuentes.', ['faq', 'priv'], ['rgpd', 'demopasos', 'probar']);
+  E('demopasos', '¿Cómo funciona la demo?', ['como funciona la demo', 'la demo', 'modo de prueba', 'chatweb', 'probar con mi negocio', 'diez preguntas', 'cuantas preguntas'],
+    'Escribes el nombre de tu empresa y tu web o redes; la IA lee tus productos, servicios y precios públicos y responde como lo haría tu propio asistente. Son hasta 10 preguntas, sin usuario ni contraseña. Es orientativa: no equivale a configurar Api para tu empresa. Pruébala ahora o escríbenos por WhatsApp.', [], ['datosdemo', 'precio', 'empezar']);
+  E('seo', '¿Hacéis posicionamiento SEO y redes?', ['seo', 'sem', 'posicionamiento', 'primeros resultados', 'google', 'aparecer en google', 'anuncios', 'publicidad', 'gestion de redes', 'gestionar redes', 'community manager', 'crear mi web', 'pagina web', 'hacer una web', 'redes'],
+    'Sí, como servicio aparte de los planes de Api: SEO y SEM con un plan acordado contigo, y gestión de redes sociales, que no incluye creación de contenido salvo que se contrate. No prometemos un puesto concreto en Google, porque la posición final la deciden Google y la competencia. La creación de la web se presupuesta aparte. Cuéntanos tu caso por WhatsApp.', ['seo'], ['garantia', 'precio', 'persona']);
+  E('competencia', '¿En qué se diferencia de ManyChat o Landbot?', ['manychat', 'landbot', 'competencia', 'chatbot', 'chatbots', 'diferencia con', 'mejor asistente', 'alternativa', 'alternativas', 'botpress', 'otras empresas'],
+    'No hay una única solución mejor para todos. Api está pensada para autónomos y pymes en España y acompaña tareas habituales como atención por mensajería, citas, presupuestos y derivación a una persona, con apoyo cercano. ManyChat y Landbot ofrecen herramientas distintas de automatización; la mejor opción depende de tus canales, integraciones y procesos. Compruébalo con la demo gratis o escríbenos por WhatsApp.', ['costes'], ['precio', 'yatengo', 'probar']);
+  E('empresa', '¿Quién está detrás de APIbusiness?', ['quien esta detras', 'quienes sois', 'quien sois', 'quien os', 'que empresa', 'la empresa', 'sociedad', 'blackservice', 'domicilio', 'donde estais', 'colombia', 'espana', 'quien hay detras', 'sois de', 'de autonomos a autonomos'],
+    'APIbusiness es una marca de Blackservice S.A.S., sociedad constituida en 2019 con domicilio en Bogotá (Colombia), y ofrece sus servicios a autónomos y pymes en España. Nuestro lema es «De autónomos a autónomos»: una solución independiente de IA con aplicación propia. Si quieres conocernos, escríbenos por WhatsApp.', ['faq'], ['contacto', 'rgpd', 'probar']);
+  E('contacto', '¿Cómo contacto con vosotros?', ['correo de contacto', 'email de contacto', 'telefono de contacto', 'vuestro whatsapp', 'vuestro numero', 'vuestro correo', 'vuestro email', 'como os contacto', 'donde os escribo', 'info apibusiness', 'direccion', 'numero de telefono', 'vuestro telefono', 'tu telefono', 'cual es el telefono'],
+    'Puedes escribirnos por WhatsApp al +34 685 75 83 21 o por correo a info@apibusiness.app. Cuéntanos qué tipo de negocio tienes y qué te gustaría organizar, y te orientamos sobre el pack adecuado. Antes puedes probar la demo gratis.', [], ['empezar', 'precio', 'empresa']);
+  E('analiza', '¿Puede analizar reseñas y mi competencia?', ['resena', 'resenas', 'valoraciones', 'analiza', 'analizar', 'analisis', 'ideas para mis redes', 'mejorar mi negocio', 'sugerencias', 'mejoras'],
+    'Sí: puede analizar reseñas, valoraciones, quejas y conversaciones que facilites o autorices, además de tu web, tus redes y la presencia pública de otros negocios de tu sector, para sugerir mejoras y nuevas campañas. Pregúntanos por WhatsApp cómo lo haríamos con tu negocio.', [], ['resumenes', 'campanas', 'seo']);
+  E('crm', '¿Tiene CRM o ficha de clientes?', ['crm', 'ficha de cliente', 'fichas', 'base de datos de clientes', 'seguimiento de clientes', 'equipo', 'usuarios', 'varios empleados', 'trabajo en equipo'],
+    'En la app tienes la ficha de cada cliente y lo que ha escrito, y el pack Empresa suma un CRM ligero y agenda conectada, según la configuración acordada. El pack Pyme añade herramientas de equipo y seguimiento según el alcance acordado. Pregúntanos por WhatsApp qué te encajaría.', ['precios'], ['packs', 'app', 'agenda']);
+  E('modelo', '¿Qué tecnología de IA usáis?', ['que tecnologia', 'modelo de ia', 'modelos de ia', 'gpt', 'openai', 'que ia usais', 'que inteligencia', 'tecnologia de ia'],
+    'Trabajamos con modelos de IA actualizados y los adaptamos al alcance y a la información aprobada de cada proyecto. Lo importante para ti es que respondo con tus datos y tus reglas, y que lo que no sé lo paso a una persona. Pruébalo gratis en la demo.', [], ['errores', 'rgpd', 'probar']);
+  E('queinfo', '¿Qué información necesitas de mi negocio?', ['que informacion', 'que necesitas', 'que necesitais', 'que datos necesitas', 'que tengo que darte', 'que debo preparar', 'preparar mi negocio', 'formulario', 'guia de atencion', 'dar mis precios', 'que tengo que dar', 'que os doy', 'que necesito darte'],
+    'Servicios, tarifas y condiciones, horarios, preguntas frecuentes y tu tono de atención, y qué consultas puede resolver Api y cuáles debe pasar a una persona. Cuanto más al día esté esa información, mejor respondo. Te acompañamos en el formulario inicial. Cuéntanos tu caso por WhatsApp.', ['queinfo', 'preparar'], ['aprende', 'empezar', 'tecnico']);
+  E('gracias', '', ['gracias', 'muchas gracias', 'adios', 'hasta luego', 'vale gracias', 'perfecto', 'genial', 'estupendo'],
+    'De nada. Si te queda alguna duda, pregúntame; y si quieres verme en acción, prueba la demo gratis o escríbenos por WhatsApp.', null, ['precio', 'probar', 'empezar']);
+  E('pienso', '«Lo tengo que pensar»', ['lo voy a pensar', 'lo pensare', 'mas adelante', 'ahora no', 'no se si', 'tengo dudas', 'no me convence', 'no estoy seguro', 'no estoy segura', 'pensarlo'],
+    'Es normal y no hay prisa: no hay permanencia y puedes probar la demo gratis con el nombre de tu negocio para ver cómo respondería. Si te queda alguna duda concreta, pregúntamela aquí o escríbenos por WhatsApp y la resolvemos.', [], ['probar', 'permanencia', 'errores']);
+  E('yatengo', 'Ya uso WhatsApp Business, ¿para qué Api?', ['ya uso whatsapp business', 'ya tengo whatsapp business', 'ya tengo la app', 'me basta', 'para que necesito', 'respuestas rapidas', 'mensajes automaticos', 'ya contesto yo', 'contesto yo mismo', 'contesto yo misma'],
+    'La app WhatsApp Business la maneja una persona y ofrece respuestas rápidas y mensajes automáticos sencillos. Api, a través de la API oficial de Meta, conversa, prepara presupuestos y organiza citas a cualquier hora, y te pasa lo que necesita criterio. Si hoy te basta con la app, no cambies nada; si pierdes mensajes, pruébalo gratis en la demo o escríbenos por WhatsApp.', ['apioficial'], ['apioficial', 'h24', 'precio']);
+  E('pequeno', 'Mi negocio es muy pequeño', ['muy pequeno', 'soy pequeno', 'negocio pequeno', 'trabajo solo', 'trabajo sola', 'soy yo solo', 'soy yo sola', 'desde casa', 'emprendedor', 'emprendedora', 'pequeno autonomo', 'estoy empezando'],
+    'Api nace para autónomos y pymes: hay un pack Autónomo para quien lleva su negocio y atiende personalmente a sus clientes, y apoyo especial al pequeño autónomo que trabaja desde casa con su catálogo de WhatsApp. Empiezas con 499 € de implantación y 85 €/mes, sin permanencia. Pruébalo gratis o cuéntanos tu caso por WhatsApp.', ['precios'], ['packs', 'permanencia', 'probar']);
+  E('sintiempo', 'No tengo tiempo para configurarlo', ['no tengo tiempo', 'sin tiempo', 'mucho trabajo', 'me da pereza', 'quien lo configura', 'lo configurais vosotros', 'lo configuras tu', 'ocupado', 'ocupada'],
+    'Precisamente para eso estamos: te acompañamos en todo, tú solo nos cuentas cómo trabajas y revisas el resultado en dos rondas, la primera con un formulario ya rellenado con tus datos. Api no se pone en línea sin tu visto bueno. Empieza por la demo gratis o escríbenos por WhatsApp.', ['como'], ['empezar', 'plazo', 'tecnico']);
+  E('desconfio', 'No me fío de que una IA hable con mis clientes', ['no me fio', 'desconfio', 'miedo', 'riesgo', 'y si dice algo mal', 'mala imagen', 'imagen de mi negocio', 'quedar mal', 'dice tonterias', 'peligroso'],
+    'Tiene sentido cuidarlo. Respondo solo con la información que has aprobado, no me invento precios ni condiciones, y lo que necesita criterio pasa a una persona con todo el contexto. Se prueba contigo en dos rondas y no se pone en línea sin tu visto bueno. Pruébalo gratis en la demo con preguntas difíciles.', ['quepuede'], ['errores', 'nosabe', 'esia']);
+
+  var BY = {}; KB.forEach(function (e) { BY[e.id] = e; });
+  var START = ['que', 'precio', 'probar', 'cita', 'sectores', 'numero', 'nosabe', 'empezar'];
+
+  /* ---------- Emparejamiento ---------- */
+  var TYPOS = [[/\b(wasap|wassap|guasap|watsap|whatsap|whats app|wats app|wasa)\b/g, 'whatsapp'], [/\bq\b/g, 'que'], [/\bxq\b|\bporq\b/g, 'porque'], [/\bk\b/g, 'que']];
+  function norm(s) {
+    s = String(s || '').toLowerCase().replace(/€/g, ' euros ').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    TYPOS.forEach(function (t) { s = s.replace(t[0], t[1]); });
+    return s;
+  }
+  function tokOk(kt, t) { return kt === t || (kt.length >= 4 && t.indexOf(kt) === 0); }
+  KB.forEach(function (e) { e.kn = e.k.map(function (k) { return norm(k).split(' '); }); });
+  function score(e, toks) {
+    var s = 0;
+    e.kn.forEach(function (kw) {
+      var n = kw.length;
+      for (var i = 0; i + n <= toks.length; i++) {
+        var ok = true;
+        for (var j = 0; j < n; j++) { if (!tokOk(kw[j], toks[i + j])) { ok = false; break; } }
+        if (ok) { s += kw.join('').length + (n > 1 ? n : 0); break; }
+      }
     });
-    return best;
+    return s;
+  }
+  function match(q) {
+    var toks = norm(q).split(' ').filter(Boolean), best = null, bs = 0;
+    if (!toks.length) return null;
+    KB.forEach(function (e) { if (!e.kn.length) return; var s = score(e, toks); if (s > bs) { bs = s; best = e; } });
+    return bs >= 3 ? best : null;
   }
 
+  /* ---------- Estilos ---------- */
   var css = '#api-voz-btn,#api-voz-panel{--apivoz-bg:#101722;--apivoz-bg2:#05080e;--apivoz-fg:#f8f8f6;--apivoz-muted:#c1c8d1;--apivoz-acc:var(--verde,#7ddc1f);--apivoz-acc2:var(--verde-claro,#c9f7a0);--apivoz-line:rgba(var(--verde-rgb,125,220,31),.45);--apivoz-bot:#173b78;--apivoz-focus:var(--verde-claro,#c9f7a0);font-family:inherit}' +
-    '#api-voz-btn{position:fixed;left:20px;bottom:88px;z-index:41;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 8px;border:1px solid var(--apivoz-acc);border-radius:999px;background:var(--apivoz-acc);color:var(--sobre-verde,#0e1116);font:850 .95rem/1 inherit;cursor:pointer;box-shadow:0 9px 26px rgba(0,0,0,.42)}' +
-    '#api-voz-btn:hover{background:var(--apivoz-acc2);border-color:var(--apivoz-acc2)}#api-voz-btn img{width:34px;height:42px;object-fit:contain}' +
-    '#api-voz-panel{position:fixed;left:20px;bottom:152px;z-index:42;width:min(380px,calc(100vw - 28px));max-height:min(560px,calc(100dvh - 176px));display:flex;flex-direction:column;background:var(--apivoz-bg);color:var(--apivoz-fg);border:1px solid var(--apivoz-line);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.55);overflow:hidden}' +
+    '#api-voz-btn{position:fixed;left:16px;bottom:84px;z-index:41;display:block;width:120px;height:162px;padding:0;margin:0;border:0;border-radius:18px;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '#api-voz-btn .rv{--w:120px;display:block;position:relative;pointer-events:none}' +
+    '#api-voz-btn::after{content:"";position:absolute;left:10%;right:10%;bottom:-4px;height:10px;border-radius:50%;background:radial-gradient(rgba(var(--verde-rgb,125,220,31),.5),transparent 70%);pointer-events:none}' +
+    '#api-voz-btn .rv-bocadillo{left:0;right:auto;bottom:calc(100% - 4px);transform:none;width:max-content;max-width:min(230px,calc(100vw - 32px));text-align:left;pointer-events:none}' +
+    '#api-voz-btn .rv.rv-habla .rv-bocadillo{transform:none;opacity:1}#api-voz-btn .rv-bocadillo::after{left:34px;transform:none}' +
+    '#api-voz-btn[aria-expanded="true"] .rv-bocadillo{display:none}' +
+    '#api-voz-panel{position:fixed;left:16px;bottom:254px;z-index:42;width:min(390px,calc(100vw - 28px));height:min(560px,calc(100dvh - 274px));display:flex;flex-direction:column;background:var(--apivoz-bg);color:var(--apivoz-fg);border:1px solid var(--apivoz-line);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.55);overflow:hidden}' +
     '#api-voz-panel[hidden]{display:none}.apivoz-h{display:flex;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(135deg,var(--apivoz-bot),var(--apivoz-bg2));border-bottom:1px solid var(--apivoz-line)}' +
     '.apivoz-h strong{flex:1;color:var(--apivoz-acc2);font-size:1rem}.apivoz-h button,.apivoz-in button,.apivoz-sug button{font:inherit;cursor:pointer}' +
     '.apivoz-ib{min-width:40px;min-height:40px;border:1px solid var(--apivoz-line);border-radius:10px;background:transparent;color:var(--apivoz-fg)}.apivoz-ib[aria-pressed=true]{background:var(--apivoz-acc);color:var(--sobre-verde,#0e1116)}' +
-    '.apivoz-note{margin:0;padding:8px 12px;font-size:.78rem;line-height:1.4;color:var(--apivoz-muted);border-bottom:1px solid var(--apivoz-line)}' +
-    '.apivoz-log{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:120px}' +
-    '.apivoz-m{max-width:92%;padding:9px 12px;border-radius:12px;font-size:.9rem;line-height:1.5;white-space:pre-line}.apivoz-m.bot{align-self:flex-start;background:var(--apivoz-bg2);border:1px solid var(--apivoz-line)}.apivoz-m.me{align-self:flex-end;background:var(--apivoz-acc);color:var(--sobre-verde,#0e1116);font-weight:600}' +
-    '.apivoz-m a{display:inline-block;margin:6px 8px 0 0;color:var(--apivoz-acc2);font-weight:700}' +
-    '.apivoz-sug{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}.apivoz-sug button{padding:6px 10px;border:1px solid var(--apivoz-line);border-radius:999px;background:transparent;color:var(--apivoz-fg);font-size:.8rem}.apivoz-sug button:hover{border-color:var(--apivoz-acc2)}' +
+    '.apivoz-note{margin:0;padding:7px 12px;font-size:.76rem;line-height:1.35;color:var(--apivoz-muted);border-bottom:1px solid var(--apivoz-line)}' +
+    '.apivoz-log{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:110px}' +
+    '.apivoz-m{max-width:94%;padding:9px 12px;border-radius:12px;font-size:.9rem;line-height:1.5;white-space:pre-line}.apivoz-m.bot{align-self:flex-start;background:var(--apivoz-bg2);border:1px solid var(--apivoz-line)}.apivoz-m.me{align-self:flex-end;background:var(--apivoz-acc);color:var(--sobre-verde,#0e1116);font-weight:600}' +
+    '.apivoz-m a{display:block;width:fit-content;margin:6px 0 0;color:var(--apivoz-acc2);font-weight:700}' +
+    '.apivoz-sug{flex:none;display:flex;flex-wrap:wrap;gap:6px;padding:2px 12px 10px;max-height:176px;overflow:auto}.apivoz-sug:empty{display:none}.apivoz-sug button{padding:6px 10px;border:1px solid var(--apivoz-line);border-radius:999px;background:transparent;color:var(--apivoz-fg);font-size:.8rem;text-align:left}.apivoz-sug button:hover{border-color:var(--apivoz-acc2)}' +
     '.apivoz-in{display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--apivoz-line)}.apivoz-in input{flex:1;min-width:0;min-height:42px;padding:0 10px;border:1px solid var(--apivoz-line);border-radius:10px;background:var(--apivoz-bg2);color:var(--apivoz-fg);font:inherit;font-size:16px}' +
     '.apivoz-in .go{padding:0 14px;min-height:42px;border:0;border-radius:10px;background:var(--apivoz-acc);color:var(--sobre-verde,#0e1116);font-weight:800}.apivoz-in .mic[aria-pressed=true]{background:#b3261e;border-color:#b3261e;color:#fff}' +
-    '.apivoz-st{min-height:1.2em;padding:0 12px 6px;font-size:.78rem;color:var(--apivoz-acc2)}' +
+    '.apivoz-st{flex:none;min-height:1.2em;padding:0 12px 6px;font-size:.78rem;color:var(--apivoz-acc2)}' +
     '#api-voz-btn:focus-visible,#api-voz-panel :focus-visible{outline:2px solid var(--apivoz-focus);outline-offset:2px}' +
-    '@media(max-width:620px){#api-voz-btn{left:14px;bottom:86px;width:50px;height:50px;min-height:50px;padding:0;justify-content:center}#api-voz-btn>span{display:none}#api-voz-btn img{width:28px;height:36px}#api-voz-panel{left:8px;bottom:146px;width:calc(100vw - 16px);max-height:calc(100dvh - 166px)}}' +
-    '#api-voz-btn .apivoz-tip{position:absolute;left:0;bottom:calc(100% + 10px);width:max-content;max-width:min(230px,calc(100vw - 96px));padding:9px 12px;border-radius:14px 14px 14px 4px;background:#fff;color:#0e1116;font:700 .84rem/1.3 inherit;font-style:normal;text-align:left;box-shadow:0 8px 22px rgba(0,0,0,.45)}' +
-    '#api-voz-btn[aria-expanded="true"] .apivoz-tip,#api-voz-btn.visto .apivoz-tip{display:none}' +
-    '@media(prefers-reduced-motion:no-preference){#api-voz-btn{animation:apivozFlota 3.2s ease-in-out infinite}#api-voz-btn[aria-expanded="true"]{animation:none}@keyframes apivozFlota{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}#api-voz-panel{animation:apivozIn .18s ease-out}@keyframes apivozIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}';
+    '@media(max-width:620px){#api-voz-btn{left:10px;bottom:80px;width:108px;height:146px}#api-voz-btn .rv{--w:108px}#api-voz-btn .rv-bocadillo{max-width:min(210px,calc(100vw - 24px));font-size:.76rem}#api-voz-btn .rv-bocadillo::after{left:26px}#api-voz-panel{left:8px;bottom:234px;width:calc(100vw - 16px);height:calc(100dvh - 252px)}}' +
+    '@media(prefers-reduced-motion:no-preference){#api-voz-panel{animation:apivozIn .18s ease-out}@keyframes apivozIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}';
   var st = document.createElement('style'); st.id = 'api-voz-style'; st.textContent = css; document.head.appendChild(st);
+
+  /* El robot usa robot.css; si la página no lo trae, se carga aquí */
+  if (!document.querySelector('link[href*="robot.css"]')) {
+    var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = base + 'robot.css'; document.head.appendChild(lk);
+  }
 
   function el(tag, props, kids) {
     var e = document.createElement(tag);
@@ -69,8 +235,14 @@
     (kids || []).forEach(function (k) { e.appendChild(k); });
     return e;
   }
-  var btn = el('button', { id: 'api-voz-btn', type: 'button', 'aria-label': 'Habla con Api: tócame y pregúntame lo que quieras', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', 'aria-controls': 'api-voz-panel' },
-    [el('img', { src: 'marca/api3d-frente.webp', width: '34', height: '42', alt: '', 'aria-hidden': 'true', decoding: 'async' }), el('span', { text: 'Habla con Api' }), el('em', { class: 'apivoz-tip', 'aria-hidden': 'true', text: 'Tócame y pregúntame lo que quieras' })]);
+
+  /* ---------- Lanzador: Api, el robot animado ---------- */
+  var FRASES = ['¿Dudas? Pregúntame lo que quieras', 'Te cuento precios y planes', 'Pruébame gratis, sin registro', 'Atiendo a tus clientes las 24 horas', '¿Qué negocio tienes? Cuéntame'];
+  var fig = el('span', { class: 'rv-fig' }, [el('img', { class: 'rv-api', src: base + 'marca/api3d-frente.webp', alt: '', width: '400', height: '500', decoding: 'async' })]);
+  var bocad = el('span', { class: 'rv-bocadillo', text: FRASES[0] });
+  var rv = el('span', { class: 'rv rv-dentro', 'data-figura': 'frente', 'data-modo': 'saluda', 'data-pose': 'derecha', 'aria-hidden': 'true' }, [el('span', { class: 'rv-salto' }, [fig]), bocad]);
+  var btn = el('button', { id: 'api-voz-btn', type: 'button', 'aria-label': 'Habla con Api: pregúntame lo que quieras', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', 'aria-controls': 'api-voz-panel' }, [rv]);
+
   var spk = el('button', { type: 'button', class: 'apivoz-ib', 'aria-pressed': 'false', 'aria-label': 'Respuestas habladas', title: 'Respuestas habladas', text: '🔊' });
   var cls = el('button', { type: 'button', class: 'apivoz-ib', 'aria-label': 'Cerrar', text: '✕' });
   var log = el('div', { class: 'apivoz-log', 'aria-live': 'polite', 'aria-relevant': 'additions', role: 'log' });
@@ -80,40 +252,81 @@
   var mic = el('button', { type: 'button', class: 'apivoz-ib mic', 'aria-pressed': 'false', 'aria-label': 'Preguntar con la voz', title: 'Preguntar con la voz', text: '🎤' });
   var go = el('button', { type: 'submit', class: 'go', text: 'Enviar' });
   var form = el('form', { class: 'apivoz-in' }, [inp, mic, go]);
-  var panel = el('div', { id: 'api-voz-panel', role: 'dialog', 'aria-label': 'Habla con Api', hidden: '' }, [
+  var panel = el('div', { id: 'api-voz-panel', role: 'dialog', 'aria-label': 'Habla con Api', tabindex: '-1', hidden: '' }, [
     el('div', { class: 'apivoz-h' }, [el('strong', { text: 'Habla con Api' }), spk, cls]),
-    el('p', { class: 'apivoz-note', text: 'Respuestas preparadas sobre Api, no una conversación con IA en directo. Para tu caso concreto, escríbenos por WhatsApp.' }),
+    el('p', { class: 'apivoz-note', text: 'Respuestas preparadas sobre Api, no una IA en directo. Para tu caso, escríbenos por WhatsApp.' }),
     log, sug, status, form]);
 
+  /* Frases rotativas y gestos de vez en cuando */
+  var fi = 0, reducido = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, hideT;
+  function ronda() {
+    if (!panel.hidden || document.hidden) return;
+    fi = (fi + 1) % FRASES.length; bocad.textContent = FRASES[fi];
+    rv.classList.add('rv-habla'); clearTimeout(hideT); hideT = setTimeout(function () { rv.classList.remove('rv-habla'); }, 4800);
+    if (!reducido) { var g = ['rv-salta', 'rv-hola'][fi % 2]; rv.classList.add(g); setTimeout(function () { rv.classList.remove(g); }, 1300); }
+  }
+  setTimeout(function () { ronda(); setInterval(ronda, 9500); }, 2500);
+
+  /* ---------- Conversación ---------- */
+  var asked = {}, lastId = null;
   function say(text, who, links) {
     var m = el('div', { class: 'apivoz-m ' + who, text: text });
     (links || []).forEach(function (id) {
-      var a = el('a', { href: L[id][1], text: L[id][0] });
+      var h = L[id][1], a = el('a', { href: (h.charAt(0) === '#' || /^https?:/.test(h)) ? h : base + h, text: L[id][0] });
       if (id === 'wa') { a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); a.setAttribute('data-apivoz', 'wa'); }
       m.appendChild(a);
     });
     log.appendChild(m); log.scrollTop = log.scrollHeight;
   }
-  SUG.forEach(function (q) { var b = el('button', { type: 'button', text: q }); b.addEventListener('click', function () { ask(q); }); sug.appendChild(b); });
+  function chips(ids, askId) {
+    sug.textContent = '';
+    ids.forEach(function (id) {
+      var e = BY[id]; if (!e || !e.q) return;
+      var b = el('button', { type: 'button', text: e.q }); b.addEventListener('click', function () { ask(e.q, false, id); }); sug.appendChild(b);
+    });
+  }
+  function nextChips(e) {
+    var out = [];
+    (e && e.r || []).forEach(function (id) { if (id !== e.id && !asked[id] && out.indexOf(id) < 0) out.push(id); });
+    START.forEach(function (id) { if (out.length < 3 && id !== (e && e.id) && !asked[id] && out.indexOf(id) < 0) out.push(id); });
+    return out.slice(0, 3);
+  }
+  function linksFor(e) {
+    var l = e.l || [], out = [];
+    l.concat(['demo', 'wa']).forEach(function (id) { if (out.indexOf(id) < 0) out.push(id); });
+    return out.slice(0, 4);
+  }
 
   var aud = null, speakOn = false;
   function stopSpeech() { if (aud) { try { aud.pause(); } catch (e) {} aud = null; } }
+  /* Reproduce voz/api-<id>.mp3; si no existe (404) o no se puede reproducir, se calla */
   function speak(id) {
     stopSpeech(); if (!speakOn || !id) return;
-    try { aud = new Audio('voz/api-' + id + '.mp3'); var p = aud.play(); if (p && p.catch) p.catch(function () {}); } catch (e) { aud = null; }
+    try {
+      var a = new Audio(base + 'voz/api-' + id + '.mp3'); aud = a;
+      a.addEventListener('error', function () { if (aud === a) aud = null; });
+      var p = a.play(); if (p && p.catch) p.catch(function () {});
+    } catch (e) { aud = null; }
   }
   function setSpk(on) { speakOn = on; spk.setAttribute('aria-pressed', on ? 'true' : 'false'); spk.textContent = on ? '🔊' : '🔇'; if (!on) stopSpeech(); }
   setSpk(false);
   spk.addEventListener('click', function () { setSpk(!speakOn); });
 
-  function ask(q, viaVoice) {
+  function ask(q, viaVoice, forceId) {
     q = (q || '').trim(); if (!q) return;
     stopSpeech(); say(q, 'me');
     if (viaVoice && !speakOn) setSpk(true);
-    var it = match(q), t = it ? it.t : NOENT;
-    say(t, 'bot', it ? it.l : ['wa']);
-    speak(it ? it.id : 'noent');
+    var e = forceId ? BY[forceId] : match(q);
+    if (!e) { e = BY.noent; }
+    var isGeneric = e.id === 'noent' || e.id === 'fuera';
+    say(e.t, 'bot', e.l === null ? [] : linksFor(e));
+    asked[e.id] = 1; lastId = e.id;
+    chips(isGeneric ? START.filter(function (id) { return !asked[id]; }).slice(0, 3) : nextChips(e));
+    speak(e.id);
   }
+  /* Diagnóstico y pruebas */
+  window.__apivoz = { kb: KB, start: START, match: function (q) { var e = match(q); return e ? e.id : 'noent'; }, speak: speak, setSpeak: setSpk };
+
   form.addEventListener('submit', function (e) { e.preventDefault(); var v = inp.value; inp.value = ''; ask(v); });
 
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null;
@@ -131,11 +344,10 @@
     });
   }
 
-  setTimeout(function () { btn.classList.add('visto'); }, 12000);
   function open() {
-    panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); btn.classList.add('visto');
-    if (!log.children.length) say('Hola, soy Api. Pregúntame qué hago y cómo atiendo a los clientes. Elige una pregunta o escribe la tuya.', 'bot', []);
-    inp.focus();
+    panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); rv.classList.remove('rv-habla');
+    if (!log.children.length) { say(BY.hola.t, 'bot', []); chips(START); }
+    if (window.matchMedia && matchMedia('(pointer: fine)').matches) inp.focus(); else panel.focus();
   }
   function close() {
     if (rec) { try { rec.abort(); } catch (e) {} }
