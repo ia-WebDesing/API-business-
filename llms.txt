@@ -44,7 +44,9 @@
 - [Qué información necesita un asistente de IA](https://www.apibusiness.app/que-informacion-necesita-un-asistente-ia.html).
 
 ## Páginas por sector
-- [Peluquerías y estética](https://www.apibusiness.app/asistente-ia-para-peluquerias-y-estetica.html).
+- [Salud con cita](https://www.apibusiness.app/asistente-ia-para-salud-con-cita.html).
+- [Centros de estética](https://www.apibusiness.app/asistente-ia-para-centros-de-estetica.html).
+- [Restaurantes y pizzerías](https://www.apibusiness.app/asistente-ia-para-restaurantes-y-pizzerias.html).
 - [Talleres mecánicos](https://www.apibusiness.app/asistente-ia-para-talleres-mecanicos.html).
 - [Clínicas y consultas](https://www.apibusiness.app/asistente-ia-para-clinicas.html).
 - [Bicicletas y patinetes](https://www.apibusiness.app/asistente-ia-para-bicicletas-y-patinetes.html).
