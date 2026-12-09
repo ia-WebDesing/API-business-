@@ -667,7 +667,121 @@ body main>section,body main>section.section,body main>section.section.alt,body m
   #app-business-section .app-track img{-webkit-user-drag:none;user-select:none}
 }
 #app-business-section .app-carousel-side-controls .app-arrow:focus-visible{outline:3px solid #fff;outline-offset:3px}
-</style></head>
+</style><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&amp;family=Unbounded:wght@500;800&amp;display=swap"/>
+<style id="identidad-cromo">
+/* Identidad Cromo: plateado metálico, tinta negra, acento verde. Un solo bloque, al final, que sobrescribe lo anterior. */
+:root{
+  --plata-1:#eef0f3;--plata-2:#c3c9d1;--plata-3:#f6f7f9;--plata-4:#b4bbc5;--plata-5:#e3e6ea;
+  --plata:linear-gradient(160deg,var(--plata-1) 0%,var(--plata-2) 28%,var(--plata-3) 50%,var(--plata-4) 76%,var(--plata-5) 100%);
+  --tinta:#0e1116;--tinta-2:#363e4a;
+  --sup:rgba(255,255,255,.82);--borde:#c9ced6;
+  --verde:#7ddc1f;--sobre-verde:#0e1116;
+  --disp:"Unbounded","Onest",Inter,system-ui,sans-serif;--cuerpo:"Onest",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* variables antiguas reasignadas a la nueva paleta */
+  --ink:var(--tinta);--panel:var(--sup);--panel-2:var(--sup);--blue:var(--plata-2);--gold:var(--verde);--gold-light:var(--tinta);--white:var(--tinta);--muted:var(--tinta-2);--line:var(--borde);
+}
+html,body{background:var(--plata-2)!important;color:var(--tinta)}
+body{font-family:var(--cuerpo)!important;color:var(--tinta)}
+body::before{content:"";position:fixed;inset:0;z-index:-3;background:var(--plata);pointer-events:none}
+/* Lluvia animada: se mantiene el script, el patrón y la velocidad; solo se funde con el plateado */
+#matrix-rain-layer{mix-blend-mode:multiply;opacity:.5}
+#matrix-rain-layer::before{opacity:.22}
+h1,h2,h3,h4,.price-value,.pack-details-title,.packs-heading{font-family:var(--disp)!important;letter-spacing:-.035em}
+h1,h2{font-weight:800}h3,h4{font-weight:500}
+h1{font-size:clamp(1.55rem,3.5vw,2.75rem)!important;line-height:1.1}
+.section-head h2,.final-cta h2,.pricing h2,.demo-chatweb h2,.growth-intro h2{font-size:clamp(1.4rem,2.9vw,2.3rem)!important;line-height:1.16}
+.card h3,.contrast-card h3,.pain-point h3,.step h3,.pack-card h3,.case-study h3{font-size:1rem!important;line-height:1.3}
+.eyebrow,.contrast-label,.pack-label,.pack-list-title,.wa-badge{font-family:var(--cuerpo);color:var(--tinta)!important}
+@media(max-width:620px){#inicio .hero-title-row>h1{font-size:clamp(1.15rem,4.6vw,1.6rem)!important}}
+/* texto base sobre claro, sin tocar las maquetas oscuras (móviles, vídeos) */
+:where(main) :where(p,li,small,span,label,figcaption,em,td,dd,dt,summary,a:not(.button)):not(:where(.app-device,.app-assistant-phone,.roi-v2-phone,.roi-phone-shell,.context-video-frame,[class*=phone],.rv-bocadillo,.button,.pack-cta,.app-cta,.context-video-cta,.pack-check,.demo-pasos b,.app-arrow) *):not(:where(.app-device,.app-assistant-phone,.roi-v2-phone,.roi-phone-shell,.context-video-frame,[class*=phone],.rv-bocadillo,.button,.pack-cta,.app-cta,.context-video-cta,.pack-check,.app-arrow)){color:var(--tinta-2)!important}
+:where(main) :where(h1,h2,h3,h4,b,strong,legend):not(:where(.app-device,.app-assistant-phone,.roi-v2-phone,.roi-phone-shell,.context-video-frame,[class*=phone],.rv-bocadillo) *){color:var(--tinta)!important}
+:where(main) :where(input,select){background:#fff!important;color:var(--tinta)!important}
+/* texto */
+.nav-links a:not(.button){color:var(--tinta)}
+.nav-links a:not(.button):hover{color:var(--tinta);text-decoration:underline;text-decoration-color:var(--verde);text-decoration-thickness:3px;text-underline-offset:4px}
+.hero-copy p,.ai-badge p,.modernization-note,.soft-note,.connector-disclaimer,.original-example figcaption,.hero-image-note,.sample-line,.sample-caption,.packs-intro,.pack-common-item p,.pack-audience,.pack-price span,.pack-features li,.pack-recap,.pack-note,.pack-compare-head p,.pack-table td,.pack-table td:first-child span,.packs-next-step p,.roi-callout p,.starter-hook p,.sample-break-copy,.wa-card ul,.wa-ex-row em,.value-col ul,.value-col p,.pricing small,.compare-summary p,.pricing-details-summary small,.pricing-details>.wa-small,.pricing-details>.pack-note,.agenda-feature-copy>p:not(.eyebrow),footer,.footer-copy{color:var(--tinta-2)!important}
+.hero-handoff-note{color:var(--tinta)!important}
+h1 .gold,.hero-tagline,.hero-handoff-note strong,.sample-card-head small,.sample-line b,.sector-connection h3,.section-subtitle,.faq-group h3,.sector-tier h3,.price-value,.pack-price strong,.pack-common h3,.roi-callout strong,.social-chip,.contact-number,.value-col strong,.value-col a,.wa-table th,.wa-ex-row span,.wa-card>strong,.wa-examples>strong,.wa-calc>strong,.pack-compare-head .eyebrow,.compare-summary .eyebrow,.agenda-feature-copy .eyebrow,.agenda-feature-copy .agenda-feature-price,.roi-kicker{color:var(--tinta)!important}
+.hero-tagline,.price-value{font-weight:800}
+.pack-card h3,.pack-price,.pack-features strong,.pack-table td:first-child strong,.pack-compare-head h3,.compare-summary h3,.pack-details-title,.pack-common-item strong,.price-card h3,.value-big,.wa-result,.agenda-feature-copy h3,.pack-compare-accordion>summary,.sample-card-head strong,.sample-card-head b,.footer-copy strong,.roi-v2-calc-head h4{color:var(--tinta)!important}
+.pack-table th{color:var(--tinta)!important;background:rgba(255,255,255,.7)!important}
+.pack-table th:nth-child(3),.pack-table td:nth-child(3){background:rgba(125,220,31,.2)!important}
+.pack-table th:nth-child(3){color:var(--tinta)!important}
+.pack-no{color:#59616d!important}
+/* resaltado tipo rotulador */
+h1 .gold,.api-name-highlight,#inicio .api-name-highlight{background:linear-gradient(transparent 58%,var(--verde) 58%,var(--verde) 94%,transparent 94%)!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--tinta)!important;color:var(--tinta)!important;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* superficies */
+.connector-card,.sample-card,.contrast-card,.contrast-card.with,.card,.pain-point,.step,.founder-panel,.pricing,.digital-services-callout,.price-card,.case-study,.pack-common,.pack-card,.pack-card.recommended,.pack-compare,.pack-compare-accordion,.pricing-details,.roi-callout,.wa-plan,.wa-card,.wa-examples,.wa-calc,.value-col,.value-col.highlight,.roi-v2,.roi-v2-case,.roi-v2-calc,.roi-calc,.roi-case,.roi-bottom-line,.roi-more-cases,.agenda-feature,.context-video,.growth-card,.more-features,details,.faq-home details,.demo-pasos li,.sector,.sector-connection,.starter-hook,.hero-handoff-note,.ai-badge,.modernization-note,.sample-break-copy,.pack-common-item,.pack-price,.roi-v2-more,.connector-pill,.price-perks span,.agenda-feature-points span,.sector-landing-links a{background:var(--sup)!important;border-color:var(--borde)!important;color:var(--tinta);box-shadow:0 8px 22px -14px rgba(14,17,22,.45)!important}
+.connector-card,.sample-card,.contrast-card,.card,.pain-point,.step,.pricing,.price-card,.case-study,.pack-common,.pack-card,.pack-compare,.roi-callout,.wa-plan,.roi-v2,.roi-calc,.growth-card,.more-features,details,.demo-pasos li,.sector,.starter-hook,.agenda-feature,.context-video{border-radius:16px}
+.pack-card.recommended,.starter-hook,.digital-services-callout,.value-col.highlight,.contrast-card.with{border-color:var(--verde)!important;box-shadow:0 0 0 2px var(--verde),0 14px 30px -16px rgba(14,17,22,.5)!important}
+.hero-handoff-note,.ai-badge,.modernization-note,.sample-break-copy{box-shadow:none!important}
+.modernization-note,.sample-break-copy{border-left-color:var(--verde)!important}
+/* cabecera */
+#site-header{background:rgba(238,240,243,.94)!important;border-bottom:1px solid var(--borde)!important}
+.header-reopen-tab{background:var(--sup)!important;border-color:var(--borde)!important;color:var(--tinta)!important;box-shadow:0 8px 20px -10px rgba(14,17,22,.4)!important}
+.header-reopen-tab:focus-visible,.nav-toggle:focus-visible{outline-color:var(--tinta)!important}
+#site-header .nav-toggle{background:var(--tinta)!important;color:#f2f4f6!important;border-color:var(--tinta)!important}
+#site-header .nav-links.menu-grid{border-top-color:var(--borde)!important}
+#site-header .nav-links.menu-grid>a:not(.button){background:var(--sup)!important;border-color:var(--borde)!important;color:var(--tinta)!important}
+/* secciones */
+.hero,.section.alt,.packs-section,.growth-infographic,.demo-chatweb,.starter-section,.final-cta{border-color:var(--borde)!important}
+.section.alt,.demo-chatweb,.packs-section,.growth-infographic{background:rgba(255,255,255,.28)!important}
+.hero{background:transparent!important}
+.final-cta{background:rgba(255,255,255,.28)!important}
+/* botones */
+.button,.pack-card.recommended .pack-label,.demo-pasos b,.pack-check,.context-video-cta,.pack-cta:hover{background:var(--verde)!important;color:var(--sobre-verde)!important;border-color:var(--verde)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 14px -6px rgba(0,0,0,.4)!important}
+.button.outline,.hero-faq-entry .button{background:transparent!important;color:var(--tinta)!important;border:1.5px solid var(--tinta)!important;box-shadow:none!important}
+.pack-cta{color:var(--tinta)!important;border-color:var(--tinta)!important}
+.eyebrow::before{background:var(--verde)}
+.sector::before,.pack-features li::before{background:var(--verde)!important}
+.step::before,summary::after,.value-col li:before{color:var(--tinta)!important}
+.icon{background:var(--verde)!important;color:var(--tinta)!important;border-color:var(--tinta)!important}
+.icon.icon-foto{background:var(--sup)!important}
+/* WhatsApp: botón negro con el verde de WhatsApp */
+.whatsapp-float{background:var(--tinta)!important;border-color:var(--tinta)!important;color:#f2f4f6!important}
+.whatsapp-float:hover{background:#1c222b!important;color:#fff!important}
+/* imágenes oscuras: marco claro */
+.hero-image,.original-example img,.section-visual img,.gallery img,.growth-card img,#muestras .communication-examples img{border:6px solid var(--sup)!important;outline:1px solid var(--borde);box-shadow:0 14px 30px -14px rgba(14,17,22,.55)!important;border-radius:18px}
+/* formularios */
+.wa-calc input,.wa-calc select,.roi-v2 input,.roi-v2 select{background:#fff!important;color:var(--tinta)!important;border-color:var(--borde)!important}
+
+/* app, vídeos, casos y calculadora */
+.app-voice-card,.roi-case,.roi-v2-case,.agenda-feature,.growth-card,.context-video,.app-points>*{background:var(--sup)!important;border-color:var(--borde)!important}
+.app-voice-card{border-radius:17px;box-shadow:none!important}
+.app-cta{background:var(--verde)!important;color:var(--sobre-verde)!important}
+.app-arrow{background:var(--tinta)!important;color:#f2f4f6!important;border-color:var(--tinta)!important}
+.app-dot{background:#8a93a0!important}.app-dot[aria-current="true"],.app-dot.is-active,.app-dot[aria-selected="true"]{background:var(--tinta)!important}
+.app-points>*{border-left-color:var(--verde)!important}
+.rv-bocadillo{background:var(--tinta)!important;color:#f2f4f6!important}
+.starter-section{background:transparent!important}
+.agenda-feature-photo,.agenda-feature-photo figcaption{background-color:rgba(14,17,22,.78)!important}
+.agenda-feature-photo figcaption{color:#f2f4f6!important}
+.context-video-eyebrow,.app-kicker,.app-voice-pill,.roi-kicker{color:var(--tinta)!important;border-color:var(--tinta)!important}
+.app-voice-pill{background:var(--verde)!important}
+.footer-verse{color:#8b95a3!important}
+/* pie */
+body footer{background:var(--tinta)!important;border-top:1px solid var(--tinta)!important;color:#d4d9e0!important}
+body footer :where(div,p,span,strong,a,small,nav){color:#e1e5ea!important}
+footer .footer-copy,footer .footer-copy strong,footer a,.footer-legal a{color:#e6e9ee!important}
+
+body footer .social-chip{color:#e1e5ea!important;border-color:#6b7480!important}
+.pack-label,.context-video-frame{border-color:var(--tinta)!important}
+.context-video-frame{border-color:var(--borde)!important}
+.roi-v2-phone-kicker{color:#b8f27a!important}
+.growth-card figure,.growth-card figure img{background:var(--sup)!important}
+
+/* filetes y estados: nada de dorado */
+:is(#soluciones .benefits>.card,#whatsapp-business .benefits>.card,#promociones .benefits>.card,#visibilidad .benefits>.card,#sectores .pain-point,#sectores .sector,#como-trabajamos .step,#prueba-chatweb .demo-pasos li)::after{background:linear-gradient(90deg,var(--verde),transparent)!important;filter:none!important}
+@media(hover:hover) and (pointer:fine){:is(#soluciones .benefits>.card,#whatsapp-business .benefits>.card,#promociones .benefits>.card,#visibilidad .benefits>.card,#sectores .pain-point,#sectores .sector,#como-trabajamos .step,#prueba-chatweb .demo-pasos li):hover,:is(#soluciones .benefits>.card,#whatsapp-business .benefits>.card,#promociones .benefits>.card,#visibilidad .benefits>.card,#sectores .pain-point,#sectores .sector,#como-trabajamos .step,#prueba-chatweb .demo-pasos li):focus-within{border-color:var(--verde)!important;box-shadow:0 12px 24px -14px rgba(14,17,22,.5)!important}:is(#soluciones .benefits>.card,#whatsapp-business .benefits>.card,#promociones .benefits>.card,#visibilidad .benefits>.card,#sectores .pain-point,#sectores .sector,#como-trabajamos .step,#prueba-chatweb .demo-pasos li):hover::after,:is(#soluciones .benefits>.card,#whatsapp-business .benefits>.card,#promociones .benefits>.card,#visibilidad .benefits>.card,#sectores .pain-point,#sectores .sector,#como-trabajamos .step,#prueba-chatweb .demo-pasos li):focus-within::after{filter:none!important}}
+.roi-cta{background:var(--verde)!important;color:var(--sobre-verde)!important}
+.growth-card:hover{border-color:var(--verde)!important;box-shadow:0 18px 36px -18px rgba(14,17,22,.55)!important}
+.context-video-play:focus-visible{outline-color:#fff!important}
+.pack-compare-accordion>summary:hover,.pricing-details-summary:hover{background:rgba(125,220,31,.14)!important}
+.pack-compare-accordion>summary:focus-visible,.pricing-details-summary:focus-visible,.roi-field input:focus,.roi-field select:focus,#site-header .nav-toggle:focus-visible,#site-header .nav-links a:focus-visible,#site-header .mobile-demo-preview:focus-visible{outline-color:var(--tinta)!important}
+#app-business-section .app-arrow:hover{border-color:var(--verde)!important;background:#1c222b!important}
+</style>
+</head>
 <body>
 <div aria-hidden="true" id="matrix-rain-layer"></div>
 <button aria-controls="site-header" aria-expanded="true" aria-label="Abrir el menú de navegación" class="header-reopen-tab" id="header-reopen-tab" type="button"><span aria-hidden="true">☰</span><span>Menú</span><span aria-hidden="true">⌄</span></button>
