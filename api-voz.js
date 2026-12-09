@@ -4,7 +4,8 @@
 (function () {
   'use strict';
   if (document.getElementById('api-voz-btn')) return;
-  var base = (document.currentScript && document.currentScript.src || '').replace(/api-voz\.js.*$/, '');
+  var miScript = document.currentScript || document.querySelector('script[src*="api-voz.js"]');
+  var base = (miScript && miScript.src || '').replace(/api-voz\.js.*$/, '');
   var WA = 'https://wa.me/34685758321?text=INFO';
   var wa0 = document.querySelector('.whatsapp-float');
   if (wa0 && wa0.getAttribute('href')) WA = wa0.getAttribute('href');
@@ -371,7 +372,7 @@
 
   /* ---------- Audio: voz de Api con efecto tipo «18 H» (Web Audio) ---------- */
   var AC = window.AudioContext || window.webkitAudioContext, ctxA = null, cadena = null, srcActual = null, audEl = null, abVoz = null, abIA = null, desbloqueado = false;
-  var rutaVoz = '', llamada = 0, pet = 0, speakOn = false, iaFallos = 0, iaMuerta = false, hist = [];
+  var blobUrl = '', rutaVoz = '', llamada = 0, pet = 0, speakOn = false, iaFallos = 0, iaMuerta = false, hist = [];
   function ctxAudio() { if (!AC) return null; if (!ctxA) { try { ctxA = new AC(); } catch (e) { ctxA = null; } } return ctxA; }
   /* iOS y Safari solo dejan sonar si el audio se desbloquea dentro de un toque: se hace en el primer toque en el robot o en el micro */
   function desbloquear() {
@@ -405,6 +406,7 @@
     if (abVoz) { try { abVoz.abort(); } catch (e) {} abVoz = null; }
     if (srcActual) { try { srcActual.onended = null; srcActual.stop(); } catch (e) {} srcActual = null; }
     if (audEl) { try { audEl.onended = null; audEl.pause(); } catch (e) {} audEl = null; }
+    if (blobUrl) { try { URL.revokeObjectURL(blobUrl); } catch (e) {} blobUrl = ''; }
     try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
     analyser = null; ampBuf = null;
     if (!sinEstado && estado !== 'escuchando') setEstado('reposo');
@@ -455,8 +457,8 @@
               s.start(0); rutaVoz = 'ia'; arranca(); ok();
             });
           }
-          var url = URL.createObjectURL(new Blob([datos], { type: 'audio/mpeg' })), a = new Audio(url); audEl = a;
-          a.onended = function () { URL.revokeObjectURL(url); termina(); };
+          var url = URL.createObjectURL(new Blob([datos], { type: 'audio/mpeg' })), a = new Audio(url); audEl = a; blobUrl = url;
+          a.onended = function () { if (blobUrl === url) { URL.revokeObjectURL(url); blobUrl = ''; } termina(); };
           return a.play().then(function () { rutaVoz = 'ia-sin-efecto'; arranca(); ok(); });
         })
         .catch(function () { clearTimeout(t); ko(); });
@@ -595,16 +597,16 @@
   function detenerEscucha(abortar) { if (rec) { try { abortar ? rec.abort() : rec.stop(); } catch (e) {} } }
   function iniciarEscucha() {
     parar(true); pet++; if (abIA) { try { abIA.abort(); } catch (e) {} abIA = null; } indicador(false);
-    var r = new SR(), final = '', recibido = false; rec = r; r.lang = 'es-ES'; r.interimResults = true; r.maxAlternatives = 1; r.continuous = false;
+    var r = new SR(), final = '', ultimoParcial = '', recibido = false; rec = r; r.lang = 'es-ES'; r.interimResults = true; r.maxAlternatives = 1; r.continuous = false;
     function fin(msg) { if (rec !== r) return; rec = null; setEstado('reposo'); if (msg) status.textContent = msg; }
     r.onstart = function () { setEstado('escuchando'); };
     r.onresult = function (e) {
       var parcial = ''; recibido = true;
       for (var i = e.resultIndex; i < e.results.length; i++) { if (e.results[i].isFinal) final += e.results[i][0].transcript; else parcial += e.results[i][0].transcript; }
-      if (parcial) status.textContent = 'Escuchando: ' + parcial;
+      if (parcial) { ultimoParcial = parcial; status.textContent = 'Escuchando: ' + parcial; }
     };
     r.onerror = function (e) { recibido = true; fin(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'Sin permiso de micrófono. Puedes escribir tu pregunta.' : e.error === 'no-speech' ? 'No te he oído. Prueba otra vez o escribe.' : e.error === 'aborted' ? '' : 'No se pudo usar la voz. Puedes escribir.'); };
-    r.onend = function () { var t = final.trim(); if (rec !== r) return; if (t) { rec = null; setEstado('reposo'); ask(t, true); } else fin(recibido ? '' : 'No te he oído. Prueba otra vez o escribe.'); };
+    r.onend = function () { var t = (final || ultimoParcial).trim(); if (rec !== r) return; if (t) { rec = null; setEstado('reposo'); ask(t, true); } else fin(recibido ? '' : 'No te he oído. Prueba otra vez o escribe.'); };
     try { r.start(); } catch (e) { fin('No se pudo usar la voz. Puedes escribir.'); }
   }
   if (!SR) { big.hidden = true; } else {
@@ -614,6 +616,9 @@
       iniciarEscucha();
     });
     big.addEventListener('pointerup', function () { if (rec && Date.now() - downT > 700) detenerEscucha(false); });
+    big.addEventListener('pointercancel', function () { detenerEscucha(false); }); /* el sistema quita el toque: se envía lo oído y no se queda escuchando */
+    big.addEventListener('pointerleave', function (ev) { if (rec && ev.buttons && Date.now() - downT > 700) detenerEscucha(false); });
+    big.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
     big.addEventListener('click', function (ev) { if (ev.detail === 0) { desbloquear(); if (rec) detenerEscucha(false); else iniciarEscucha(); } }); /* teclado */
   }
 
