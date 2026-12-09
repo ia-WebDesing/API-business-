@@ -749,6 +749,8 @@
       };
       r.onend = function () {
         s.fin = true;
+        /* iPhone deja el indicador del micrófono encendido si la sesión no se aborta de forma explícita: se aborta y se sueltan sus avisos */
+        try { r.abort(); } catch (e) {} r.onresult = r.onerror = r.onstart = r.onaudiostart = r.onsoundstart = r.onspeechstart = null;
         if (micro.s !== s) return;
         entrega(s);
       };
@@ -874,7 +876,14 @@
     }
   });
   /* Pestaña oculta: Api se calla y el micrófono se cierra (nada queda abierto sin que se vea) */
-  document.addEventListener('visibilitychange', function () { if (document.hidden && abierto) { parar(true); setEstado('reposo'); pausarEscucha('En pausa. Toca a Api para seguir'); } });
+  /* Al salir de la página, cambiar de pestaña o de aplicación: micrófono cerrado del todo y Api callado */
+  function soltarTodo() {
+    if (micro.s) { var s = micro.s; s.cierre = 'cancelar'; try { s.r.onend = null; s.r.stop(); } catch (e) {} try { s.r.abort(); } catch (e) {} microLiberar(s); }
+    clearTimeout(turnoT); unaEscucha = false;
+    if (abierto) { parar(true); setEstado('reposo'); pausa = true; actualizaPausa(); estatus('Tócame para preguntar'); }
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) soltarTodo(); });
+  window.addEventListener('pagehide', soltarTodo);
   if (mq && mq.addEventListener) mq.addEventListener('change', function () { reducido = mq.matches; });
 
   /* Diagnóstico y pruebas */
