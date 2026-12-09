@@ -196,8 +196,9 @@ const OSCILA = {
   },
   escucha: (lado, t, r) => ({ orejas: 0.25 * Math.sin(TAU * 1.1 * t) * r, cabRoll: 0.03 * Math.sin(TAU * 0.5 * t) * r }),
   piensa: (lado, t, r) => ({ D_indice: 0.4 * Math.sin(TAU * 1.4 * t) * r, cabRoll: 0.04 * Math.sin(TAU * 0.3 * t) * r, torsoYaw: 0.04 * Math.sin(TAU * 0.22 * t) * r }),
-  habla: (lado, t, r) => {
-    const e = energiaHabla(t), e2 = energiaHabla(t + 0.37), lento = Math.sin(TAU * 0.9 * t), lento2 = Math.sin(TAU * 1.3 * t + 2);
+  habla: (lado, t, r, en) => {
+    /* en = volumen real del audio (0..1) si quien usa el robot lo da con energia(); si no, sílabas simuladas */
+    const e = en == null ? energiaHabla(t) : en, e2 = en == null ? energiaHabla(t + 0.37) : Math.min(1, en * 0.8 + 0.2 * Math.abs(Math.sin(TAU * 2.3 * t))), lento = Math.sin(TAU * 0.9 * t), lento2 = Math.sin(TAU * 1.3 * t + 2);
     return {
       cabPitch: 0.07 * e * r, cabYaw: 0.06 * lento * r, cabRoll: 0.04 * lento2 * r, torsoPitch: 0.03 * e * r,
       D_adelante: g(18) * e * r, D_codo: g(26) * e2 * r, D_abre: g(8) * lento * r,
@@ -423,10 +424,10 @@ export function limitarJuntas(o) {
 const sumar = (o, extra) => { if (extra) for (const k in extra) o[k] = (o[k] ?? 0) + extra[k]; };
 
 /* Objetivo de cada articulación en este instante: pose del estado + su movimiento + vida + gesto + mirada. */
-export function calcularObjetivo({ estado, lado, t, reloj, mirada, gesto, reducido }) {
+export function calcularObjetivo({ estado, lado, t, reloj, mirada, gesto, reducido, energia = null }) {
   const o = { ...NEUTRA, ...POSES[estado](lado) };
   if (reducido) return limitarJuntas(o);   // pose fija: nada de oscilaciones, vida ni mirada
-  sumar(o, OSCILA[estado]?.(lado, t, Math.min(1, t / 0.35)));
+  sumar(o, OSCILA[estado]?.(lado, t, Math.min(1, t / 0.35), energia));
   sumar(o, vida(reloj, estado));
   sumar(o, ofsetGesto(gesto));
   const peso = PESO_MIRADA[estado] ?? 0;
@@ -445,17 +446,19 @@ export function calcularObjetivo({ estado, lado, t, reloj, mirada, gesto, reduci
 export function crearCerebro({ rand = Math.random, reducido = false } = {}) {
   const maquina = crearMaquina('reposo');
   const gestos = crearGestos(rand), parpadeo = crearParpadeo(rand), muelles = crearMuelles(NEUTRA);
-  let reloj = 0, textoForzado = '', textoReposo = '', mirada = null, ultimaCara = null;
+  let reloj = 0, textoForzado = '', textoReposo = '', mirada = null, ultimaCara = null, energiaExt = null;
 
   function objetivo(gesto) {
-    return calcularObjetivo({ estado: maquina.estado, lado: maquina.lado, t: maquina.t, reloj, mirada, gesto, reducido });
+    return calcularObjetivo({ estado: maquina.estado, lado: maquina.lado, t: maquina.t, reloj, mirada, gesto, reducido, energia: energiaExt });
   }
   function cara(valores, abierto) {
     const estado = maquina.estado;
-    const pulso = reducido ? 0 : estado === 'habla' ? energiaHabla(maquina.t) : estado === 'escucha' ? 0.5 + 0.5 * Math.sin(TAU * 1.1 * reloj) : 0;
+    const pulso = reducido ? 0 : estado === 'habla' ? (energiaExt ?? energiaHabla(maquina.t)) : estado === 'escucha' ? 0.5 + 0.5 * Math.sin(TAU * 1.1 * reloj) : 0;
     return { ...caraParaEstado(estado, textoForzado || (estado === 'reposo' ? textoReposo : '')), holo: holoDeEstado(estado), abierto, ox: valores.ojoX, oy: valores.ojoY, pulso, brillo: valores.brillo, t: reloj };
   }
   const api = {
+    /* Volumen real de la voz (0..1) mientras habla; null vuelve a las sílabas simuladas */
+    energia(v) { energiaExt = v == null ? null : limitar(Number(v) || 0, 0, 1); },
     get estadoActual() { return maquina.estado; },
     get lado() { return maquina.lado; },
     get textoForzado() { return textoForzado; },

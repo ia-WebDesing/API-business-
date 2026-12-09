@@ -773,6 +773,8 @@ export function montar(elemento, opciones = {}) {
     /* Cambia de estado (ver ESTADOS). 'senala' admite { lado: 'izquierda' | 'derecha' } o la forma 'senala:izquierda'. Devuelve false si no existe. */
     estado(nombre, op) { const ok = cerebro.estado(nombre, op); if (ok) pintarUnaVez(); return ok; },
     get estadoActual() { return cerebro.estadoActual; },
+    /* Volumen real de la voz (0..1) para acompasar cabeza, brazos y ojos mientras habla; null = sílabas simuladas */
+    energia(v) { cerebro.energia(v); },
     /* Texto corto en el visor («IA», «^ ^», «···», «✓»). Sin argumento o con null vuelve a los ojos del estado. */
     texto(t) { cerebro.texto(t); pintarUnaVez(); },
     mirar,
