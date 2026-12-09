@@ -17,7 +17,7 @@
     { id: 'nosabe', k: ['no sabe', 'no sepa', 'no entiende', 'no puede responder', 'no conoce', 'derivar', 'no tiene la respuesta'],
       t: 'Si Api no sabe algo, no se lo inventa: lo pasa a una persona. El cliente recibe un aviso de que le atenderá alguien y el equipo recibe el aviso en la app como «cliente para atender».', l: [] },
     { id: 'tel', k: ['llamada', 'llamadas', 'telefono', 'telefonica', 'voz', 'llamar', 'coger el telefono'],
-      t: 'La atención telefónica está en preparación y todavía no está disponible. Hoy Api atiende por mensajes. Puedes ver la sección sobre el teléfono o preguntarnos por WhatsApp cómo va.', l: ['tel', 'wa'] },
+      t: 'Sí. Api también atiende las llamadas de tu negocio con voz: da información, gestiona citas y pasa la llamada a una persona cuando hace falta. Se configura a medida de cada empresa. Mira la sección del teléfono o pregúntanos por WhatsApp.', l: ['tel', 'wa'] },
     { id: 'precio', k: ['precio', 'precios', 'cuesta', 'cuanto', 'coste', 'tarifa', 'tarifas', 'pack', 'packs', 'pagar', 'mensualidad'],
       t: 'Hay tres packs. Autónomo: 499 € de implantación + 85 €/mes. Empresa: 790 € de implantación + 159 €/mes. Pyme: 1.290 € de implantación + 299 €/mes. Precios con IVA incluido.', l: ['precios', 'wa'] },
     { id: 'probar', k: ['probar', 'prueba', 'probarlo', 'demo', 'gratis', 'gratuita', 'ver como funciona', 'test'],
