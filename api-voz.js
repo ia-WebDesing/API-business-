@@ -6,10 +6,6 @@
 (function () {
   'use strict';
   if (document.getElementById('api-voz-btn')) return;
-  // PRUEBA PRIVADA: mientras el titular no lo apruebe, solo se activa entrando con ?api=1 (se recuerda en la pestaña).
-  var enPrueba = /[?&]api=1(&|$)/.test(location.search);
-  try { if (enPrueba) localStorage.setItem('apiPrueba', '1'); else enPrueba = localStorage.getItem('apiPrueba') === '1'; } catch (e) {}
-  if (!enPrueba) return;
   var miScript = document.currentScript || document.querySelector('script[src*="api-voz.js"]');
   var base = (miScript && miScript.src || '').replace(/api-voz\.js.*$/, '');
   var WA = 'https://wa.me/34685758321?text=INFO';
