@@ -675,7 +675,7 @@ body main>section,body main>section.section,body main>section.section.alt,body m
   --plata:linear-gradient(160deg,var(--plata-1) 0%,var(--plata-2) 28%,var(--plata-3) 50%,var(--plata-4) 76%,var(--plata-5) 100%);
   --tinta:#0e1116;--tinta-2:#363e4a;
   --sup:rgba(255,255,255,.82);--borde:#c9ced6;
-  --verde:#7ddc1f;--sobre-verde:#0e1116;
+  --verde:#7ddc1f;--logo-placa:transparent;--logo-pad:0;--sobre-verde:#0e1116;
   --disp:"Unbounded","Onest",Inter,system-ui,sans-serif;--cuerpo:"Onest",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   /* variables antiguas reasignadas a la nueva paleta */
   --ink:var(--tinta);--panel:var(--sup);--panel-2:var(--sup);--blue:var(--plata-2);--gold:var(--verde);--gold-light:var(--tinta);--white:var(--tinta);--muted:var(--tinta-2);--line:var(--borde);
@@ -780,6 +780,9 @@ body footer .social-chip{color:#e1e5ea!important;border-color:#6b7480!important}
 .pack-compare-accordion>summary:hover,.pricing-details-summary:hover{background:rgba(125,220,31,.14)!important}
 .pack-compare-accordion>summary:focus-visible,.pricing-details-summary:focus-visible,.roi-field input:focus,.roi-field select:focus,#site-header .nav-toggle:focus-visible,#site-header .nav-links a:focus-visible,#site-header .mobile-demo-preview:focus-visible{outline-color:var(--tinta)!important}
 #app-business-section .app-arrow:hover{border-color:var(--verde)!important;background:#1c222b!important}
+
+/* Logo original (imagen) sin tocar. Apoyo cambiable en una línea: --logo-placa (p. ej. var(--tinta)) y --logo-pad (p. ej. 8px 12px) */
+.brand-logo,.footer-brand img{background:var(--logo-placa);padding:var(--logo-pad);border-radius:10px;box-sizing:content-box}
 </style>
 </head>
 <body>
