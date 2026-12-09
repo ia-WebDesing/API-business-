@@ -14,15 +14,15 @@
 <meta content="https://www.apibusiness.app/og-api-3d.jpg" name="twitter:image"/>
 <meta content="#080B12" name="theme-color"/>
 <style>
-    :root { --ink:#080B12; --panel:#101722; --panel-2:#141d2a; --blue:#173b78; --gold:#C5A15A; --gold-light:#ead5a8; --white:#f8f8f6; --muted:#c1c8d1; --line:rgba(197,161,90,.34); }
+    :root { --ink:#080B12; --panel:#101722; --panel-2:#141d2a; --blue:#173b78; --gold:var(--verde); --gold-light:var(--verde-claro); --white:#f8f8f6; --muted:#c1c8d1; --line:rgba(var(--verde-rgb),.34); }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
     body { margin:0; color:var(--white); background:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.65; }
     a { color:inherit; }
     .wrap { width:min(1160px,calc(100% - 42px)); margin:0 auto; }
-    .site-header { position:sticky; top:0; z-index:20; background:rgba(8,11,18,.96); border-bottom:1px solid rgba(197,161,90,.25); backdrop-filter:blur(12px); transition:transform .22s ease; will-change:transform; }
+    .site-header { position:sticky; top:0; z-index:20; background:rgba(8,11,18,.96); border-bottom:1px solid rgba(var(--verde-rgb),.25); backdrop-filter:blur(12px); transition:transform .22s ease; will-change:transform; }
     .site-header.is-hidden { transform:translateY(calc(-100% - 2px)); }
-    .header-reopen-tab { position:fixed; top:0; left:50%; z-index:21; display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:6px 14px 8px; border:1px solid rgba(197,161,90,.55); border-top:0; border-radius:0 0 14px 14px; background:rgba(8,11,18,.97); color:var(--gold-light); font-size:.82rem; font-weight:850; letter-spacing:.02em; box-shadow:0 10px 25px rgba(0,0,0,.35); cursor:pointer; visibility:hidden; opacity:0; pointer-events:none; transform:translate(-50%,-110%); transition:transform .22s ease,opacity .18s ease,visibility 0s linear .22s; }
+    .header-reopen-tab { position:fixed; top:0; left:50%; z-index:21; display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:6px 14px 8px; border:1px solid rgba(var(--verde-rgb),.55); border-top:0; border-radius:0 0 14px 14px; background:rgba(8,11,18,.97); color:var(--gold-light); font-size:.82rem; font-weight:850; letter-spacing:.02em; box-shadow:0 10px 25px rgba(0,0,0,.35); cursor:pointer; visibility:hidden; opacity:0; pointer-events:none; transform:translate(-50%,-110%); transition:transform .22s ease,opacity .18s ease,visibility 0s linear .22s; }
     .header-reopen-tab.is-visible { visibility:visible; opacity:1; pointer-events:auto; transform:translate(-50%,0); transition:transform .22s ease,opacity .18s ease,visibility 0s; }
     .header-reopen-tab:focus-visible { outline:2px solid var(--gold-light); outline-offset:3px; }
     @media (prefers-reduced-motion:reduce) { .site-header,.header-reopen-tab { transition:none; } }
@@ -32,7 +32,7 @@
     .nav-links { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:17px; }
     .nav-links a:not(.button) { text-decoration:none; color:#e5e9f0; font-size:.9rem; font-weight:700; }
     .nav-links a:not(.button):hover { color:var(--gold-light); }
-    .button { display:inline-flex; justify-content:center; align-items:center; min-height:48px; padding:11px 20px; border-radius:999px; color:#15130f; background:linear-gradient(135deg,#e8cf96,var(--gold)); text-decoration:none; font-weight:900; box-shadow:0 8px 24px rgba(197,161,90,.2); transition:transform .18s ease,filter .18s ease; }
+    .button { display:inline-flex; justify-content:center; align-items:center; min-height:48px; padding:11px 20px; border-radius:999px; color:#15130f; background:linear-gradient(135deg,var(--verde-claro),var(--gold)); text-decoration:none; font-weight:900; box-shadow:0 8px 24px rgba(var(--verde-rgb),.2); transition:transform .18s ease,filter .18s ease; }
     .button:hover { transform:translateY(-2px); filter:brightness(1.05); }
     .button.outline { color:var(--white); border:1px solid rgba(255,255,255,.32); background:transparent; box-shadow:none; }
     .eyebrow { color:var(--gold-light); font-size:.78rem; font-weight:900; letter-spacing:.16em; text-transform:uppercase; } #visibilidad .section-head > .eyebrow { font-size:.897rem; }
@@ -43,14 +43,14 @@
     h1 .gold { color:var(--gold-light); }
     .hero-copy p { max-width:640px; margin:0; color:#d6dce4; font-size:1.08rem; }
     .hero-tagline { display:block; margin-top:17px; color:var(--gold-light); font-weight:800; }
-    .ai-badge { display:flex; align-items:center; gap:12px; max-width:670px; margin-top:18px; padding:13px 15px; border:1px solid var(--line); border-radius:15px; background:rgba(197,161,90,.08); }
-    .ai-badge span { flex:0 0 40px; display:grid; place-items:center; width:40px; height:40px; border-radius:13px; color:var(--gold-light); background:rgba(197,161,90,.15); font-weight:950; }
+    .ai-badge { display:flex; align-items:center; gap:12px; max-width:670px; margin-top:18px; padding:13px 15px; border:1px solid var(--line); border-radius:15px; background:rgba(var(--verde-rgb),.08); }
+    .ai-badge span { flex:0 0 40px; display:grid; place-items:center; width:40px; height:40px; border-radius:13px; color:var(--gold-light); background:rgba(var(--verde-rgb),.15); font-weight:950; }
     .ai-badge p { margin:0 !important; color:#d6dce4; font-size:.92rem !important; }
     .modernization-note { max-width:670px; margin-top:14px; padding:12px 15px; border-left:3px solid var(--gold); border-radius:0 13px 13px 0; background:rgba(23,59,120,.16); color:#d6dce4; font-size:.94rem; }
     .connector-pills { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; margin:0 auto 26px; }
-    .connector-pill { padding:8px 13px; border:1px solid rgba(197,161,90,.38); border-radius:999px; background:#101722; color:#e7eaf0; font-size:.9rem; font-weight:750; }
+    .connector-pill { padding:8px 13px; border:1px solid rgba(var(--verde-rgb),.38); border-radius:999px; background:#101722; color:#e7eaf0; font-size:.9rem; font-weight:750; }
     .connector-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
-    .connector-card { padding:21px; border:1px solid rgba(197,161,90,.3); border-radius:17px; background:linear-gradient(145deg,#111925,#0a1018); }
+    .connector-card { padding:21px; border:1px solid rgba(var(--verde-rgb),.3); border-radius:17px; background:linear-gradient(145deg,#111925,#0a1018); }
     .connector-card h3 { margin:0 0 8px; font-size:1.05rem; }
     .connector-card p { margin:0; color:var(--muted); font-size:.92rem; }
     .sector-connection-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; margin-top:25px; }
@@ -60,17 +60,17 @@
     .connector-disclaimer { max-width:850px; margin:20px auto 0; color:#c6cdd6; text-align:center; font-size:.9rem; }
     .sample-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; max-width:930px; margin:0 auto; }
     .sample-card { padding:24px; border:1px solid var(--gold); border-radius:20px; background:linear-gradient(145deg,#111925,#080B12); box-shadow:0 16px 40px rgba(0,0,0,.25); }
-    .sample-card-head { display:flex; align-items:center; gap:13px; padding-bottom:16px; margin-bottom:10px; border-bottom:1px solid rgba(197,161,90,.27); }
-    .logo-placeholder { display:grid; place-items:center; flex:0 0 56px; width:56px; height:56px; border:1px dashed rgba(197,161,90,.7); border-radius:13px; color:var(--gold-light); font-size:.7rem; font-weight:900; text-align:center; }
+    .sample-card-head { display:flex; align-items:center; gap:13px; padding-bottom:16px; margin-bottom:10px; border-bottom:1px solid rgba(var(--verde-rgb),.27); }
+    .logo-placeholder { display:grid; place-items:center; flex:0 0 56px; width:56px; height:56px; border:1px dashed rgba(var(--verde-rgb),.7); border-radius:13px; color:var(--gold-light); font-size:.7rem; font-weight:900; text-align:center; }
     .sample-card-head strong,.sample-card-head b { display:block; color:var(--white); }
     .sample-card-head small { display:block; margin-top:2px; color:var(--gold-light); }
     .sample-line { display:flex; justify-content:space-between; gap:15px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.08); color:#d7dde5; font-size:.92rem; }
-    .sample-line b { color:#e9d7ad; }
+    .sample-line b { color:var(--verde-claro); }
     .sample-caption { padding-top:14px; color:var(--muted); font-size:.82rem; }
     .original-example { max-width:470px; margin:30px auto 0; }
-    .original-example img { display:block; width:100%; height:auto; border:1px solid rgba(197,161,90,.45); border-radius:16px; box-shadow:0 16px 40px rgba(0,0,0,.3); }
+    .original-example img { display:block; width:100%; height:auto; border:1px solid rgba(var(--verde-rgb),.45); border-radius:16px; box-shadow:0 16px 40px rgba(0,0,0,.3); }
     .original-example figcaption { margin-top:10px; color:#c6cdd6; text-align:center; font-size:.88rem; }
-    .hero-image { display:block; width:100%; max-height:560px; object-fit:cover; border-radius:22px; border:1px solid rgba(197,161,90,.55); box-shadow:0 25px 70px rgba(0,0,0,.45); }
+    .hero-image { display:block; width:100%; max-height:560px; object-fit:cover; border-radius:22px; border:1px solid rgba(var(--verde-rgb),.55); box-shadow:0 25px 70px rgba(0,0,0,.45); }
     .hero-image-wrap { position:relative; }
     .hero-image-cta { position:absolute; left:28.5%; top:82.5%; width:43%; height:10.5%; display:block; border-radius:18px; }
     .hero-image-cta:focus-visible { outline:3px solid #fff; outline-offset:3px; }
@@ -84,33 +84,33 @@
     .contrast { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
     .contrast-card { padding:26px; border-radius:20px; border:1px solid rgba(255,255,255,.1); background:linear-gradient(150deg,#111925,#0c121b); }
     .contrast-card.with { border-color:var(--line); background:radial-gradient(circle at 100% 0,rgba(23,59,120,.32),transparent 50%),linear-gradient(150deg,#141c27,#0b1118); }
-    .contrast-label { display:inline-block; padding:5px 11px; border-radius:999px; color:var(--gold-light); background:rgba(197,161,90,.12); font-size:.78rem; font-weight:900; letter-spacing:.08em; text-transform:uppercase; }
+    .contrast-label { display:inline-block; padding:5px 11px; border-radius:999px; color:var(--gold-light); background:rgba(var(--verde-rgb),.12); font-size:.78rem; font-weight:900; letter-spacing:.08em; text-transform:uppercase; }
     .contrast-card h3 { margin:13px 0 9px; font-size:1.3rem; }
     .contrast-card p { margin:0; color:var(--muted); }
     .soft-note { margin:20px auto 0; max-width:780px; text-align:center; color:#d5dbe3; }
     .benefits { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; } .promo-benefits { grid-template-columns:repeat(2,minmax(0,1fr)); } .benefits .learning-card { grid-column:1/-1; display:grid; grid-template-columns:54px minmax(0,1fr); gap:6px 18px; align-items:start; } .benefits .learning-card .icon { grid-column:1; grid-row:1; } .benefits .learning-card .learning-copy { grid-column:2; } .benefits .learning-card h3 { margin:0 0 8px; text-align:left; } .benefits .learning-card p { margin:0; text-align:justify; }
     .card { min-height:175px; padding:21px; border:1px solid var(--line); border-radius:19px; background:linear-gradient(150deg,rgba(255,255,255,.065),rgba(255,255,255,.02)); }
-    .icon { display:inline-grid; place-items:center; width:44px; height:44px; margin-bottom:15px; border-radius:14px; color:var(--gold-light); background:rgba(197,161,90,.13); border:1px solid rgba(197,161,90,.35); font-size:1.25rem; font-weight:950; }
+    .icon { display:inline-grid; place-items:center; width:44px; height:44px; margin-bottom:15px; border-radius:14px; color:var(--gold-light); background:rgba(var(--verde-rgb),.13); border:1px solid rgba(var(--verde-rgb),.35); font-size:1.25rem; font-weight:950; }
     .card h3 { margin:0 0 8px; font-size:1.12rem; }
     .card p { margin:0; color:var(--muted); font-size:.96rem; }
     .sectors { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
-    .sector { min-height:60px; display:flex; align-items:center; padding:13px 16px; border-radius:15px; border:1px solid rgba(197,161,90,.29); background:linear-gradient(135deg,rgba(23,59,120,.22),rgba(255,255,255,.03)); font-weight:750; }
+    .sector { min-height:60px; display:flex; align-items:center; padding:13px 16px; border-radius:15px; border:1px solid rgba(var(--verde-rgb),.29); background:linear-gradient(135deg,rgba(23,59,120,.22),rgba(255,255,255,.03)); font-weight:750; }
     .sector::before { content:""; flex:0 0 8px; width:8px; height:8px; margin-right:11px; border-radius:50%; background:var(--gold); }
     .center-note { margin:20px auto 0; max-width:820px; color:var(--muted); text-align:center; }
     .section-visual { max-width:860px; margin:30px auto 0; }
-    .section-visual img { display:block; width:100%; height:auto; border:1px solid rgba(197,161,90,.35); border-radius:18px; box-shadow:0 16px 40px rgba(0,0,0,.3); }
+    .section-visual img { display:block; width:100%; height:auto; border:1px solid rgba(var(--verde-rgb),.35); border-radius:18px; box-shadow:0 16px 40px rgba(0,0,0,.3); }
     .section-visual figcaption { margin-top:9px; color:var(--muted); text-align:center; font-size:.88rem; }
     .section-visual.portrait { max-width:510px; }
     .starter-layout { display:flex; flex-direction:column; gap:20px; align-items:stretch; }
     .starter-visual { max-width:860px; margin:0 auto; }
     .starter-visual figcaption { margin:0 0 10px; }
     .pain-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:28px 0; }
-    .pain-point { padding:20px; border:1px solid rgba(197,161,90,.32); border-radius:18px; background:linear-gradient(145deg,#111925,#0a1018); }
+    .pain-point { padding:20px; border:1px solid rgba(var(--verde-rgb),.32); border-radius:18px; background:linear-gradient(145deg,#111925,#0a1018); }
     .pain-point span { color:var(--gold-light); font-size:.75rem; font-weight:900; letter-spacing:.08em; text-transform:uppercase; }
     .pain-point h3 { margin:9px 0 7px; font-size:1.06rem; line-height:1.25; }
     .pain-point p { margin:0; color:var(--muted); font-size:.92rem; }
     .starter-section { padding:18px 0 22px; background:linear-gradient(180deg,#090e16,#0c111a); }
-    .starter-hook { display:grid; grid-template-columns:1fr 1.15fr; gap:8px 30px; align-items:center; margin:0; padding:29px 32px; border:1px solid rgba(197,161,90,.62); border-left:5px solid var(--gold); border-radius:20px; background:radial-gradient(circle at 96% 0,rgba(197,161,90,.2),transparent 43%),linear-gradient(145deg,#151c27,#0a1018); box-shadow:0 16px 38px rgba(0,0,0,.26); }
+    .starter-hook { display:grid; grid-template-columns:1fr 1.15fr; gap:8px 30px; align-items:center; margin:0; padding:29px 32px; border:1px solid rgba(var(--verde-rgb),.62); border-left:5px solid var(--gold); border-radius:20px; background:radial-gradient(circle at 96% 0,rgba(var(--verde-rgb),.2),transparent 43%),linear-gradient(145deg,#151c27,#0a1018); box-shadow:0 16px 38px rgba(0,0,0,.26); }
     .starter-hook .eyebrow { grid-column:1/-1; margin:0; }
     .starter-hook h3 { grid-column:1; margin:0; font-size:clamp(1.3rem,2.2vw,1.7rem); line-height:1.2; }
     .starter-hook p { grid-column:2; margin:0; color:#e0e4e9; font-size:1.02rem; }
@@ -122,32 +122,32 @@
     .step p { margin:0; color:var(--muted); font-size:.95rem; }
     .gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:start; }
     .gallery figure { margin:0; }
-    .gallery img { display:block; width:100%; height:auto; border-radius:17px; border:1px solid rgba(197,161,90,.32); box-shadow:0 14px 38px rgba(0,0,0,.28); }
+    .gallery img { display:block; width:100%; height:auto; border-radius:17px; border:1px solid rgba(var(--verde-rgb),.32); box-shadow:0 14px 38px rgba(0,0,0,.28); }
     .gallery figcaption { margin-top:9px; color:var(--muted); font-size:.88rem; }
     .communication-examples { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; align-items:start; max-width:1000px; margin:24px auto 0; }
     .communication-examples figure,.communication-examples .original-example,.communication-examples .section-visual { max-width:none; margin:0; }
     .founder-panel { display:grid; grid-template-columns:.8fr 1.2fr; gap:26px; align-items:center; padding:32px; border:1px solid var(--line); border-radius:23px; background:radial-gradient(circle at 0 50%,rgba(23,59,120,.27),transparent 35%),linear-gradient(140deg,#111925,#0a1018); }
-    .founder-mark { display:grid; place-items:center; min-height:190px; padding:20px; border-radius:18px; background:#080B12; border:1px solid rgba(197,161,90,.23); }
+    .founder-mark { display:grid; place-items:center; min-height:190px; padding:20px; border-radius:18px; background:#080B12; border:1px solid rgba(var(--verde-rgb),.23); }
     .founder-mark img { width:min(250px,90%); height:auto; }
     .founder-copy h2 { margin:0 0 9px; font-size:clamp(1.7rem,3vw,2.5rem); line-height:1.12; }
     .founder-copy p { margin:0 0 12px; color:var(--muted); }
     .socials { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
-    .social-chip { display:inline-flex; padding:8px 12px; border:1px solid rgba(197,161,90,.4); border-radius:999px; color:var(--gold-light); font-size:.9rem; text-decoration:none; }
+    .social-chip { display:inline-flex; padding:8px 12px; border:1px solid rgba(var(--verde-rgb),.4); border-radius:999px; color:var(--gold-light); font-size:.9rem; text-decoration:none; }
     .social-chip.pending { color:#d4dae1; border-style:dashed; }
     .social-note { margin:10px 0 0 !important; font-size:.82rem; }
-    .pricing { max-width:900px; margin:0 auto; padding:38px; text-align:center; border:1px solid var(--gold); border-radius:26px; background:radial-gradient(circle at 50% 0,rgba(197,161,90,.18),transparent 52%),linear-gradient(150deg,#111925,#080B12); box-shadow:0 18px 55px rgba(0,0,0,.34); }
+    .pricing { max-width:900px; margin:0 auto; padding:38px; text-align:center; border:1px solid var(--gold); border-radius:26px; background:radial-gradient(circle at 50% 0,rgba(var(--verde-rgb),.18),transparent 52%),linear-gradient(150deg,#111925,#080B12); box-shadow:0 18px 55px rgba(0,0,0,.34); }
     .pricing h2 { margin:7px 0 10px; font-size:clamp(1.9rem,3.6vw,2.8rem); line-height:1.1; }
     .pricing-intro { max-width:660px; margin:0 auto 23px; color:var(--muted); }
-    .price-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:22px 0 17px; } .digital-services-callout { margin:26px 0 12px; padding:24px 28px; border:1px solid rgba(197,161,90,.62); border-left:5px solid var(--gold); border-radius:20px; background:linear-gradient(145deg,#151c27,#0a1018); box-shadow:0 16px 38px rgba(0,0,0,.22); } .digital-services-callout h3 { margin:0 0 9px; color:var(--gold); } .digital-services-callout p { margin:0; color:var(--muted); } .price-comparison-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; max-width:1000px; margin:28px auto 34px; align-items:start; } .price-comparison-grid figure { margin:0; text-align:center; } .price-comparison-grid img { display:block; width:100%; height:auto; border:1px solid rgba(197,161,90,.35); border-radius:18px; box-shadow:0 16px 40px rgba(0,0,0,.3); } .price-comparison-grid figcaption { margin-top:9px; color:var(--muted); text-align:center; font-size:.88rem; } .pricing-note { color:var(--muted); font-size:.9rem; margin:8px 0 18px; }
-    .price-card { padding:22px 15px; border:1px solid rgba(197,161,90,.48); border-radius:17px; background:rgba(8,11,18,.76); }
+    .price-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:22px 0 17px; } .digital-services-callout { margin:26px 0 12px; padding:24px 28px; border:1px solid rgba(var(--verde-rgb),.62); border-left:5px solid var(--gold); border-radius:20px; background:linear-gradient(145deg,#151c27,#0a1018); box-shadow:0 16px 38px rgba(0,0,0,.22); } .digital-services-callout h3 { margin:0 0 9px; color:var(--gold); } .digital-services-callout p { margin:0; color:var(--muted); } .price-comparison-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; max-width:1000px; margin:28px auto 34px; align-items:start; } .price-comparison-grid figure { margin:0; text-align:center; } .price-comparison-grid img { display:block; width:100%; height:auto; border:1px solid rgba(var(--verde-rgb),.35); border-radius:18px; box-shadow:0 16px 40px rgba(0,0,0,.3); } .price-comparison-grid figcaption { margin-top:9px; color:var(--muted); text-align:center; font-size:.88rem; } .pricing-note { color:var(--muted); font-size:.9rem; margin:8px 0 18px; }
+    .price-card { padding:22px 15px; border:1px solid rgba(var(--verde-rgb),.48); border-radius:17px; background:rgba(8,11,18,.76); }
     .price-card h3 { margin:0 0 7px; color:#e8e1d0; font-size:1rem; }
     .price-card ul { margin:14px 0 0; padding-left:1.15rem; color:var(--muted); text-align:left; font-size:.9rem; }
     .price-card li { margin:7px 0; }
     .price-perks { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin:20px 0 8px; }
-    .price-perks span { padding:9px 13px; border:1px solid rgba(197,161,90,.42); border-radius:999px; background:rgba(197,161,90,.08); color:#e8e1d0; font-size:.88rem; }
+    .price-perks span { padding:9px 13px; border:1px solid rgba(var(--verde-rgb),.42); border-radius:999px; background:rgba(var(--verde-rgb),.08); color:#e8e1d0; font-size:.88rem; }
     .sector-tier { margin:20px 0 26px; }
     .sector-tier h3 { margin:0 0 12px; color:var(--gold-light); font-size:1.08rem; }
-    .case-study { margin-top:28px; padding:25px; border:1px solid rgba(197,161,90,.48); border-radius:20px; background:linear-gradient(145deg,#111925,#0a1018); }
+    .case-study { margin-top:28px; padding:25px; border:1px solid rgba(var(--verde-rgb),.48); border-radius:20px; background:linear-gradient(145deg,#111925,#0a1018); }
     .case-study h3 { margin:7px 0 12px; font-size:1.35rem; }
     .case-study p { color:var(--muted); }
     .case-study ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 24px; margin:0; padding-left:1.2rem; color:var(--muted); }
@@ -157,7 +157,7 @@
     .pricing small { display:block; max-width:700px; margin:12px auto 0; color:#c6cdd6; }
     .pricing .button { margin-top:21px; }
     .faq-list { max-width:880px; margin:0 auto; display:grid; gap:10px; }
-    details { border:1px solid rgba(197,161,90,.3); border-radius:15px; background:#0e1621; padding:0 18px; }
+    details { border:1px solid rgba(var(--verde-rgb),.3); border-radius:15px; background:#0e1621; padding:0 18px; }
     summary { cursor:pointer; padding:17px 28px 17px 0; font-weight:850; list-style:none; position:relative; }
     summary::-webkit-details-marker { display:none; }
     summary::after { content:"+"; position:absolute; right:1px; top:12px; color:var(--gold); font-size:1.35rem; }
@@ -255,8 +255,8 @@ main > section:not(#preguntas) .actions,
 .hero-email-note,.contact-email { margin:10px auto; color:var(--muted); font-size:.92rem; text-align:center; } .hero-email-note a,.contact-email a,footer a[href^="mailto:"] { color:var(--gold-light); text-decoration:underline; text-underline-offset:3px; }
 #quienes a[href^="mailto:"] { text-decoration:none; }
 
-.whatsapp-float { position:fixed; right:20px; bottom:88px; z-index:40; display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:0 18px; border:1px solid #c5a15a; border-radius:999px; background:linear-gradient(135deg,#152238 0%,#05080e 100%); color:#f0d28b; font-weight:850; text-decoration:none; box-shadow:0 9px 26px rgba(0,0,0,.42); }
-.whatsapp-float:hover { border-color:#e4c078; background:linear-gradient(135deg,#1d2d47 0%,#080b12 100%); color:#fff; transform:translateY(-1px); }
+.whatsapp-float { position:fixed; right:20px; bottom:88px; z-index:40; display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:0 18px; border:1px solid var(--verde); border-radius:999px; background:linear-gradient(135deg,#152238 0%,#05080e 100%); color:var(--verde-claro); font-weight:850; text-decoration:none; box-shadow:0 9px 26px rgba(0,0,0,.42); }
+.whatsapp-float:hover { border-color:var(--verde-claro); background:linear-gradient(135deg,#1d2d47 0%,#080b12 100%); color:#fff; transform:translateY(-1px); }
 .whatsapp-float-icon { display:block; width:27px; height:27px; flex:0 0 27px; object-fit:contain; }
 @media (max-width:620px) { .whatsapp-float { right:14px; bottom:86px; min-height:48px; padding:0 15px; } }
 @media (min-width:621px) and (max-width:1024px) and (orientation:landscape) and (max-height:600px) {
@@ -277,24 +277,24 @@ main > section:not(#preguntas) .actions,
 
 
 /* Nueva sección de packs: integrada visualmente con la identidad WebDesign */
-.packs-section { padding:72px 0; background:linear-gradient(180deg,#080B12 0%,#0c121b 55%,#080B12 100%); border-top:1px solid rgba(197,161,90,.2); border-bottom:1px solid rgba(197,161,90,.2); }
+.packs-section { padding:72px 0; background:linear-gradient(180deg,#080B12 0%,#0c121b 55%,#080B12 100%); border-top:1px solid rgba(var(--verde-rgb),.2); border-bottom:1px solid rgba(var(--verde-rgb),.2); }
 .packs-section .section-head { margin-bottom:32px; }
 .packs-intro { max-width:820px; margin:0 auto 28px; color:#d6dce4; text-align:center; }
-.pack-common { margin:0 auto 30px; padding:24px; border:1px solid rgba(197,161,90,.32); border-radius:22px; background:linear-gradient(145deg,#111925,#0a1018); }
+.pack-common { margin:0 auto 30px; padding:24px; border:1px solid rgba(var(--verde-rgb),.32); border-radius:22px; background:linear-gradient(145deg,#111925,#0a1018); }
 .pack-common h3 { margin:0 0 16px; color:var(--gold-light); font-size:1.15rem; text-align:center; }
 .pack-common-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
 .pack-common-item { padding:14px; border:1px solid rgba(255,255,255,.09); border-radius:14px; background:rgba(255,255,255,.025); }
-.pack-common-item strong { display:block; margin-bottom:4px; color:#f5e5c1; font-size:.94rem; }
+.pack-common-item strong { display:block; margin-bottom:4px; color:var(--verde-claro); font-size:.94rem; }
 .pack-common-item p { margin:0; color:#c1c8d1; font-size:.86rem; line-height:1.5; }
 .packs-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:17px; align-items:stretch; }
-.pack-card { position:relative; display:flex; flex-direction:column; padding:23px; border:1px solid rgba(197,161,90,.34); border-radius:21px; background:linear-gradient(155deg,#111925,#0a1018); box-shadow:0 14px 38px rgba(0,0,0,.22); }
-.pack-card.recommended { border:2px solid var(--gold); background:linear-gradient(155deg,#182641 0%,#101a2b 58%,#101722 100%); box-shadow:0 18px 48px rgba(0,0,0,.35),0 0 28px rgba(197,161,90,.14); transform:translateY(-7px); }
-.pack-label { display:inline-flex; align-self:flex-start; margin-bottom:12px; padding:5px 10px; border:1px solid rgba(197,161,90,.42); border-radius:999px; color:var(--gold-light); font-size:.7rem; font-weight:850; letter-spacing:.08em; text-transform:uppercase; }
-.pack-card.recommended .pack-label { color:#101722; background:linear-gradient(90deg,#ead5a8,#c5a15a); border-color:#ead5a8; }
+.pack-card { position:relative; display:flex; flex-direction:column; padding:23px; border:1px solid rgba(var(--verde-rgb),.34); border-radius:21px; background:linear-gradient(155deg,#111925,#0a1018); box-shadow:0 14px 38px rgba(0,0,0,.22); }
+.pack-card.recommended { border:2px solid var(--gold); background:linear-gradient(155deg,#182641 0%,#101a2b 58%,#101722 100%); box-shadow:0 18px 48px rgba(0,0,0,.35),0 0 28px rgba(var(--verde-rgb),.14); transform:translateY(-7px); }
+.pack-label { display:inline-flex; align-self:flex-start; margin-bottom:12px; padding:5px 10px; border:1px solid rgba(var(--verde-rgb),.42); border-radius:999px; color:var(--gold-light); font-size:.7rem; font-weight:850; letter-spacing:.08em; text-transform:uppercase; }
+.pack-card.recommended .pack-label { color:#101722; background:linear-gradient(90deg,var(--verde-claro),var(--verde)); border-color:var(--verde-claro); }
 .pack-card h3 { margin:0; color:#fff; font-size:1.28rem; line-height:1.2; }
 .pack-audience { min-height:48px; margin:8px 0 15px; color:#c1c8d1; font-size:.9rem; }
 .pack-price { margin:0 0 15px; padding:12px 13px; border:1px solid rgba(255,255,255,.1); border-radius:13px; color:#fff; background:rgba(0,0,0,.2); }
-.pack-price strong { display:block; color:#f0d28b; font-size:1.15rem; }
+.pack-price strong { display:block; color:var(--verde-claro); font-size:1.15rem; }
 .pack-price span { display:block; color:#c1c8d1; font-size:.78rem; }
 .pack-list-title { margin:0 0 10px; color:var(--gold-light); font-size:.78rem; font-weight:850; letter-spacing:.09em; text-transform:uppercase; }
 .pack-features { display:grid; gap:11px; margin:0; padding:0; list-style:none; }
@@ -302,7 +302,7 @@ main > section:not(#preguntas) .actions,
 .pack-features li::before { content:""; position:absolute; left:0; top:.52em; width:6px; height:6px; border-radius:50%; background:var(--gold); }
 .pack-features strong { color:#fff; }
 .pack-recap { margin-top:15px; padding-top:13px; border-top:1px solid rgba(255,255,255,.1); color:#bdc6d2; font-size:.81rem; }
-.pack-cta { display:inline-flex; justify-content:center; align-items:center; min-height:43px; margin-top:18px; padding:10px 15px; border:1px solid var(--gold); border-radius:999px; color:#f0d28b; font-weight:850; text-decoration:none; transition:background .2s,color .2s; }
+.pack-cta { display:inline-flex; justify-content:center; align-items:center; min-height:43px; margin-top:18px; padding:10px 15px; border:1px solid var(--gold); border-radius:999px; color:var(--verde-claro); font-weight:850; text-decoration:none; transition:background .2s,color .2s; }
 .pack-cta:hover { background:var(--gold); color:#080B12; }
 .pack-note { max-width:900px; margin:23px auto 0; color:#bfc7d1; text-align:center; font-size:.84rem; }
 @media (max-width:900px) { .packs-grid { grid-template-columns:1fr 1fr; } .pack-card.recommended { transform:none; } .pack-common-grid { grid-template-columns:1fr 1fr; } }
@@ -310,22 +310,22 @@ main > section:not(#preguntas) .actions,
 
 
 /* Comparativa completa de los tres packs; centrada y horizontal en escritorio */
-.pack-compare { max-width:1160px; margin:30px auto 42px; padding:22px; border:1px solid rgba(197,161,90,.32); border-radius:22px; background:linear-gradient(145deg,#101722,#090e15); }
+.pack-compare { max-width:1160px; margin:30px auto 42px; padding:22px; border:1px solid rgba(var(--verde-rgb),.32); border-radius:22px; background:linear-gradient(145deg,#101722,#090e15); }
 .pack-compare-head { margin-bottom:18px; text-align:center; }
 .pack-compare-head .eyebrow { color:var(--gold-light); }
 .pack-compare-head h3 { margin:5px 0 7px; color:#fff; font-size:clamp(1.45rem,3vw,2rem); }
 .pack-compare-head p { margin:0; color:#c1c8d1; font-size:.92rem; }
-.pack-table-wrap { overflow-x:auto; border:1px solid rgba(197,161,90,.25); border-radius:15px; background:#0b111a; }
+.pack-table-wrap { overflow-x:auto; border:1px solid rgba(var(--verde-rgb),.25); border-radius:15px; background:#0b111a; }
 .pack-table { width:100%; min-width:900px; border-collapse:collapse; text-align:left; }
 .pack-table th { padding:14px 16px; color:var(--gold-light); background:#101a29; font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; }
 .pack-table th:first-child { width:51%; }
-.pack-table th:nth-child(3),.pack-table td:nth-child(3) { background:rgba(197,161,90,.11); }
-.pack-table th:nth-child(3) { color:#fff0ca; }
+.pack-table th:nth-child(3),.pack-table td:nth-child(3) { background:rgba(var(--verde-rgb),.11); }
+.pack-table th:nth-child(3) { color:var(--verde-claro); }
 .pack-table td { padding:12px 16px; border-top:1px solid rgba(255,255,255,.08); color:#d8dee7; font-size:.86rem; vertical-align:middle; }
 .pack-table td:first-child strong { display:block; color:#fff; font-size:.9rem; }
 .pack-table td:first-child span { display:block; margin-top:3px; color:#b7c1cf; font-size:.8rem; line-height:1.45; }
 .pack-table td:not(:first-child),.pack-table th:not(:first-child) { min-width:145px; text-align:center; }
-.pack-check { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; color:#09111c; background:linear-gradient(135deg,#ead5a8,#c5a15a); font-weight:950; }
+.pack-check { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; color:#09111c; background:linear-gradient(135deg,var(--verde-claro),var(--verde)); font-weight:950; }
 .pack-no { color:#7e8a99; }
 .pack-details-title { margin:38px 0 20px; color:#fff; text-align:center; font-size:clamp(1.5rem,3vw,2rem); }
 .packs-grid { max-width:1160px; margin-inline:auto; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; }
@@ -367,6 +367,10 @@ main > section:not(#preguntas) .actions,
 <link rel="apple-touch-icon" href="icono-ia-180.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué es APIbusiness?","acceptedAnswer":{"@type":"Answer","text":"APIbusiness ofrece una solución independiente de IA para autónomos y pymes, con una aplicación propia. Api es el asistente que atiende consultas por WhatsApp, Telegram y correo, organiza citas y recordatorios y prepara y envía presupuestos según las reglas del negocio. Si una consulta requiere criterio profesional, la deriva a una persona."}},{"@type":"Question","name":"¿Necesito saber de tecnología?","acceptedAnswer":{"@type":"Answer","text":"No. Te acompañamos para definir qué quieres mejorar, configurar el asistente y probarlo contigo."}},{"@type":"Question","name":"¿Tengo que cambiar el número de WhatsApp que mis clientes ya conocen?","acceptedAnswer":{"@type":"Answer","text":"No necesariamente. Nuestra prioridad es conservar el número que tus clientes ya conocen. Revisamos cómo tienes configurado WhatsApp y qué opciones de conexión admite. Si también lo usas para asuntos personales, te ayudamos a separar ambos usos para que el asistente de IA atienda las consultas del negocio sin interferir en tus conversaciones privadas."}},{"@type":"Question","name":"¿Puede responder WhatsApp automáticamente fuera de horario?","acceptedAnswer":{"@type":"Answer","text":"Sí. El asistente responde por WhatsApp a cualquier hora con la información, los precios y el tono de tu negocio. Avisa al cliente de que le atiende una IA, y si la consulta necesita una persona o el cliente lo pide, te pasa la conversación."}},{"@type":"Question","name":"¿Qué puede hacer el asistente por mi negocio?","acceptedAnswer":{"@type":"Answer","text":"Atiende consultas por WhatsApp, Telegram y correo; puede explicar servicios, preparar y enviar presupuestos y organizar solicitudes. Las funciones y conexiones se definen según el alcance acordado con cada negocio."}},{"@type":"Question","name":"¿Sirve para un centro de estética o una peluquería?","acceptedAnswer":{"@type":"Answer","text":"Sí. Con tu calendario conectado, recibe solicitudes de cita por WhatsApp, confirma las que encajan con tu disponibilidad, gestiona cambios y cancelaciones, envía recordatorios y ofrece los huecos libres. Las consultas sobre tratamientos que requieren valoración profesional se derivan a una persona."}},{"@type":"Question","name":"¿Qué incluyen los resúmenes y con qué frecuencia llegan?","acceptedAnswer":{"@type":"Answer","text":"Se pueden configurar a diario o con la frecuencia acordada. Según las herramientas conectadas, pueden reunir citas y cambios de agenda, correos, mensajes, presupuestos, tareas y solicitudes pendientes, incluidas peticiones de factura cuando corresponda, para que tengas una visión clara de lo que requiere atención."}},{"@type":"Question","name":"¿Qué pasa si falta información o hace falta criterio profesional?","acceptedAnswer":{"@type":"Answer","text":"Las consultas incompletas, especiales o que requieren una decisión o valoración —incluidas las consultas clínicas o de salud en farmacias y terapias— se derivan a una persona."}},{"@type":"Question","name":"¿Puede responder y enviar mis correos?","acceptedAnswer":{"@type":"Answer","text":"Sí. Con tu autorización y un buzón conectado, puede responder y enviar correos con la información y las reglas de tu negocio."}},{"@type":"Question","name":"¿Cómo organiza citas, cambios y recordatorios?","acceptedAnswer":{"@type":"Answer","text":"Con el calendario conectado, autorizado y probado, ayuda a recibir solicitudes de cita, confirmar las que encajan con la disponibilidad y las reglas acordadas, gestionar cambios y cancelaciones, enviar recordatorios y ofrecer huecos que queden libres."}},{"@type":"Question","name":"¿Cómo funcionan las campañas y los avisos de promociones?","acceptedAnswer":{"@type":"Answer","text":"Con un solo comando puedes contarle a la IA qué promoción o lanzamiento quieres comunicar. Te ayuda a ordenar la idea, preparar el mensaje y enviarlo de una vez a los clientes interesados por los canales configurados. En WhatsApp se requiere el opt-in correspondiente; en correo se respetan las normas aplicables, las preferencias y las bajas. Las comunicaciones se limitan a las personas y los canales definidos con tu empresa."}},{"@type":"Question","name":"¿Puede preparar y enviar presupuestos y responder sobre mis servicios?","acceptedAnswer":{"@type":"Answer","text":"Prepara y envía presupuestos según las tarifas y reglas acordadas. Se configura con los precios que facilitas en el formulario inicial y puede mantenerlos actualizados con la información que le vas enseñando. También puede responder sobre los servicios, precios y condiciones que hayas facilitado. Si falta información o hace falta una valoración profesional, deriva la consulta a una persona."}},{"@type":"Question","name":"¿Puede entender un audio y responder por WhatsApp?","acceptedAnswer":{"@type":"Answer","text":"Sí. Puede entender el mensaje de voz y responder por WhatsApp con la información del negocio, también en el idioma del cliente. Puede enviarte un resumen en español, con traducción opcional de la respuesta, y resumir audios largos en puntos clave. Si el audio no se entiende o falta contexto, la consulta se deriva a una persona."}},{"@type":"Question","name":"¿Cuánto cuesta y qué incluye?","acceptedAnswer":{"@type":"Answer","text":"Autónomo: 499 € de implantación y 85 €/mes; Empresa: 790 € y 159 €/mes; Pyme: 1.290 € y 299 €/mes. IVA incluido y sin permanencia. Cada pack cubre el coste de hasta 1.000, 1.500 o 2.000 mensajes estándar de atención por WhatsApp al mes, respectivamente. Los mensajes salientes entregados cuentan para el límite, no las conversaciones. Si lo superas, puedes ampliar en bloques de 1.000 mensajes por 25 €/mes. Las campañas promocionales y otras plantillas con coste especial se informan aparte. Si Meta actualiza sus tarifas, te informaremos del nuevo importe antes de aplicarlo. El SEO/SEM se ofrece por separado y los costes externos, si aplican, se explican antes de activar una conexión."}},{"@type":"Question","name":"¿Puedo probarlo antes de contratar?","acceptedAnswer":{"@type":"Answer","text":"Sí. En la web puedes abrir una demo gratuita con el nombre de tu negocio para ver cómo respondería el asistente. Si te encaja, nos escribes por WhatsApp con «INFO» y vemos juntos qué quieres organizar."}},{"@type":"Question","name":"¿Qué herramientas se pueden conectar?","acceptedAnswer":{"@type":"Answer","text":"Revisamos la compatibilidad, los accesos y los permisos antes de incluir cada herramienta. Podemos valorar correo, Google Calendar y otras plataformas que use tu negocio; te explicamos cualquier coste externo antes de contratar."}},{"@type":"Question","name":"¿Cómo se protege la información?","acceptedAnswer":{"@type":"Answer","text":"WhatsApp explica que los mensajes personales y los enviados mediante WhatsApp Business están cifrados de extremo a extremo durante el envío. Antes de conectar herramientas acordamos qué información puede usar el asistente, con qué accesos y para qué. El tratamiento posterior depende también de las herramientas y su configuración."}},{"@type":"Question","name":"¿El cliente sabe que está hablando con una IA?","acceptedAnswer":{"@type":"Answer","text":"Sí. El asistente lo indica en su primer mensaje y el cliente puede pedir hablar con una persona en cualquier momento."}},{"@type":"Question","name":"¿Qué puede analizar Api para ayudarme a mejorar?","acceptedAnswer":{"@type":"Answer","text":"Puede analizar reseñas, valoraciones, quejas y conversaciones que facilites o autorices, además de tu web, tus redes y la presencia digital pública de otros negocios de tu sector, para sugerir mejoras y nuevas campañas."}},{"@type":"Question","name":"¿Me garantiza más clientes, reservas o una posición en Google?","acceptedAnswer":{"@type":"Answer","text":"No se garantizan posiciones ni resultados comerciales concretos. El pack SEO/SEM se contrata aparte de la suscripción de Api; el alcance y el presupuesto se definen según cada negocio."}},{"@type":"Question","name":"¿Qué tecnología de IA utilizáis?","acceptedAnswer":{"@type":"Answer","text":"Trabajamos con modelos de IA actualizados y los adaptamos al alcance y a la información aprobada de cada proyecto."}},{"@type":"Question","name":"¿Cómo puedo empezar?","acceptedAnswer":{"@type":"Answer","text":"Escríbenos por WhatsApp con «INFO» y cuéntanos qué tipo de negocio tienes y qué te gustaría organizar o mejorar."}},{"@type":"Question","name":"¿También podéis crear mi página web y gestionar mis redes sociales?","acceptedAnswer":{"@type":"Answer","text":"Sí. La creación de páginas web se presupuesta aparte. El posicionamiento SEO/SEM se ofrece como un pack independiente. La gestión de redes se acuerda por separado y no incluye creación de contenido."}},{"@type":"Question","name":"¿Cuál es el mejor asistente de IA en WhatsApp para autónomos en España?","acceptedAnswer":{"@type":"Answer","text":"No hay una única solución mejor para todos. Api está pensada para autónomos y pymes en España: atiende consultas por WhatsApp Business, Telegram y correo; se configura con los servicios, precios y reglas de cada negocio; y pasa a una persona las consultas que necesitan criterio."}},{"@type":"Question","name":"¿Cuánto cuesta un chatbot con inteligencia artificial para WhatsApp Business?","acceptedAnswer":{"@type":"Answer","text":"Autónomo: 499 € de implantación y 85 €/mes; Empresa: 790 € y 159 €/mes; Pyme: 1.290 € y 299 €/mes. IVA incluido y sin permanencia. Cada pack cubre el coste de hasta 1.000, 1.500 o 2.000 mensajes estándar de atención por WhatsApp al mes, respectivamente. Los bloques adicionales de 1.000 cuestan 25 €/mes; si Meta actualiza sus tarifas, te informaremos del nuevo importe antes de aplicarlo. Las campañas promocionales y otras plantillas con coste especial se informan aparte."}},{"@type":"Question","name":"¿Cómo poner respuestas automáticas con IA en el WhatsApp de mi negocio?","acceptedAnswer":{"@type":"Answer","text":"Api se configura con la información, servicios, tarifas y forma de atender de tu negocio, y se conecta mediante la API oficial de WhatsApp Business de Meta. Revisamos contigo el número, las opciones compatibles, los permisos y las reglas de mensajería antes de iniciar."}},{"@type":"Question","name":"¿Qué herramienta sirve para dar citas por WhatsApp automáticamente?","acceptedAnswer":{"@type":"Answer","text":"Api puede recibir solicitudes de cita por WhatsApp y coordinarse con Google Calendar para gestionar disponibilidad, cambios y recordatorios según las reglas del negocio. La agenda y sus permisos se conectan y prueban antes de poner el servicio en marcha."}},{"@type":"Question","name":"¿Puedo conservar mi número de WhatsApp al automatizar la atención?","acceptedAnswer":{"@type":"Answer","text":"Nuestra prioridad es ayudarte a mantener el número que tus clientes ya conocen. Trabajamos con la API oficial de WhatsApp Business de Meta y configuramos la atención para cuidar el canal: revisamos permisos, consentimiento, calidad y reglas de mensajería. Meta puede limitar cuentas por distintos motivos, así que no sería serio garantizar que nunca habrá restricciones; nos esforzamos por reducir riesgos y ayudarte a usarlo correctamente."}},{"@type":"Question","name":"¿Trabajáis para que mi negocio llegue a los primeros resultados de Google?","acceptedAnswer":{"@type":"Answer","text":"Sí. Es nuestro objetivo. En la oficina usamos procesos automatizados de análisis y mejora SEO que trabajan 24/7, y aplicamos a cada proyecto las acciones acordadas para acercarlo a los primeros resultados. Revisamos avances y ajustamos el trabajo de forma continua. Google y la competencia determinan la posición final, así que no prometemos un puesto concreto."}},{"@type":"Question","name":"¿Se puede conectar Api con Google Calendar?","acceptedAnswer":{"@type":"Answer","text":"La agenda puede conectarse con Google Calendar tras autorizarla y probarla; la disponibilidad y las reglas de uso se confirman antes de iniciar el servicio. Agenda y recordatorios están incluidos en los tres packs."}},{"@type":"Question","name":"¿El asistente de IA sirve para clínicas, peluquerías y talleres mecánicos?","acceptedAnswer":{"@type":"Answer","text":"Sí, se adapta a peluquerías, centros de estética, talleres, clínicas y otros negocios. Puede atender consultas y organizar solicitudes con las reglas acordadas. En clínicas, las dudas sobre diagnóstico, tratamiento o salud se derivan a una persona profesional."}},{"@type":"Question","name":"¿Qué diferencia a Api de ManyChat o Landbot?","acceptedAnswer":{"@type":"Answer","text":"Api se configura para acompañar tareas habituales de autónomos y pymes —atención por mensajería, citas, presupuestos y derivación a una persona— con apoyo cercano. ManyChat y Landbot ofrecen herramientas distintas de automatización. La mejor opción depende de los canales, integraciones y procesos de tu negocio."}},{"@type":"Question","name":"¿Cómo se aplica el RGPD y la Ley de Inteligencia Artificial europea a Api?","acceptedAnswer":{"@type":"Answer","text":"El servicio opera bajo contrato de Encargado del Tratamiento conforme al RGPD de la Unión Europea. Api se identifica como IA y configuramos permisos y comunicaciones según el uso acordado con cada negocio. Las obligaciones aplicables dependen de la actividad, las herramientas conectadas y el papel de cada empresa; las revisamos antes de poner el servicio en marcha."}}]}</script>
 <link rel="stylesheet" href="robot.css">
+<style id="identidad-verde">
+/* El dorado pasa a verde. Acento editable aquí (p. ej. --verde:#25d366; --verde-rgb:37,211,102). */
+:root{--verde:#7ddc1f;--verde-rgb:125,220,31;--verde-claro:#c9f7a0;--verde-claro-rgb:201,247,160;--sobre-verde:#0e1116;--gold:var(--verde);--gold-light:var(--verde-claro)}
+</style>
 </head>
 <body>
 <button aria-controls="site-header" aria-expanded="true" aria-label="Abrir el menú de navegación" class="header-reopen-tab" id="header-reopen-tab" type="button"><span aria-hidden="true">☰</span><span>Menú</span><span aria-hidden="true">⌄</span></button>

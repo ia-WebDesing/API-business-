@@ -177,12 +177,12 @@
 html,body{overflow-x:clip}
 
 /* «Tu asistente se paga solo» (bajo la calculadora de packs) */
-.wa-paga{margin-top:16px;padding:16px 16px 12px;border:1px solid rgba(197,161,90,.45);border-radius:15px;background:linear-gradient(160deg,rgba(23,59,120,.22),rgba(10,15,23,.6))}
+.wa-paga{margin-top:16px;padding:16px 16px 12px;border:1px solid rgba(var(--verde-rgb,125,220,31),.45);border-radius:15px;background:linear-gradient(160deg,rgba(23,59,120,.22),rgba(10,15,23,.6))}
 .wa-paga-cab{display:flex;gap:14px;align-items:center}
 .wa-paga-cab .rv{--w:78px}
-.wa-paga-cab strong{display:block;color:var(--gold-light,#ead5a8);font-size:1.15rem;margin:0 0 4px}
+.wa-paga-cab strong{display:block;color:var(--gold-light,var(--verde-claro,#c9f7a0));font-size:1.15rem;margin:0 0 4px}
 .wa-paga-cab p{margin:0;color:var(--muted,#c1c8d1)}
-.wa-paga-cab b{color:var(--gold-light,#ead5a8);font-size:1.1em}
+.wa-paga-cab b{color:var(--gold-light,var(--verde-claro,#c9f7a0));font-size:1.1em}
 .wa-paga-lista{list-style:none;margin:14px 0 8px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .wa-paga-lista li{padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.03)}
 .wa-paga-lista b{display:block;color:var(--white,#f8f8f6);margin-bottom:4px}
@@ -208,8 +208,8 @@ html,body{overflow-x:clip}
 
 /* Botón del banner principal: abre WhatsApp */
 .hero-wa-btn{position:absolute;left:29.4%;top:83.6%;width:41.6%;height:7.4%;border-radius:8px;z-index:2;animation:heroWaBrillo 2.8s ease-in-out infinite}
-.hero-wa-btn:hover,.hero-wa-btn:focus-visible{box-shadow:0 0 0 2px #ead5a8,0 0 22px rgba(234,213,168,.75);outline:0}
-@keyframes heroWaBrillo{0%,100%{box-shadow:0 0 0 0 rgba(234,213,168,0)}50%{box-shadow:0 0 18px 2px rgba(234,213,168,.45)}}
+.hero-wa-btn:hover,.hero-wa-btn:focus-visible{box-shadow:0 0 0 2px var(--verde-claro,#c9f7a0),0 0 22px rgba(var(--verde-claro-rgb,201,247,160),.75);outline:0}
+@keyframes heroWaBrillo{0%,100%{box-shadow:0 0 0 0 rgba(var(--verde-claro-rgb,201,247,160),0)}50%{box-shadow:0 0 18px 2px rgba(var(--verde-claro-rgb,201,247,160),.45)}}
 .hero-wa-btn::before{content:"";position:absolute;inset:-14px -8px}
 @media (prefers-reduced-motion:reduce){.hero-wa-btn{animation:none}}
 
