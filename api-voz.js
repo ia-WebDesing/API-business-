@@ -218,8 +218,8 @@
   var css = [
     '#api-voz-btn,#api-modo{--apimo-acc:var(--verde,#7ddc1f);--apimo-acc2:var(--verde-claro,#c9f7a0);--apimo-fg:#f8f8f6;--apimo-muted:#b9c3cf;--apimo-line:rgba(125,220,31,.45);font-family:inherit}',
     /* Lanzador: Api con presencia, abajo a la izquierda */
-    '#api-voz-btn{position:fixed;left:10px;bottom:84px;z-index:41;display:block;width:140px;height:176px;padding:0;margin:0;border:0;border-radius:22px;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
-    '@media(min-width:900px){#api-voz-btn{left:18px;width:176px;height:220px}}',
+    '#api-voz-btn{position:fixed;left:10px;bottom:14px;z-index:41;display:block;width:62px;height:84px;padding:0;margin:0;border:0;border-radius:22px;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
+    '@media(min-width:900px){#api-voz-btn{left:18px;bottom:18px;width:76px;height:102px}}',
     '#api-voz-btn:focus-visible,#api-modo :focus-visible{outline:2px solid var(--apimo-acc2);outline-offset:3px}',
     '.apimo-r{position:relative;display:block;width:100%;height:100%;pointer-events:none}',
     '.apimo-r::before{content:"";position:absolute;left:12%;right:12%;bottom:2%;height:14%;border-radius:50%;background:radial-gradient(ellipse,rgba(125,220,31,.32),rgba(125,220,31,0) 70%);filter:blur(4px)}',
@@ -228,6 +228,8 @@
     '.apimo-r.con3d .r3d{opacity:1}.apimo-r.con3d .r2d{opacity:0}',
     '.apimo-bur{position:absolute;left:4px;bottom:calc(100% - 6px);width:max-content;max-width:min(232px,calc(100vw - 24px));padding:9px 13px;border:1px solid var(--apimo-line);border-radius:14px 14px 14px 4px;background:#0c1420;color:var(--apimo-fg);font-size:.86rem;line-height:1.3;font-weight:700;text-align:left;opacity:0;visibility:hidden;transform:translateY(6px) scale(.97);transition:opacity .3s,transform .3s,visibility .3s;pointer-events:none;box-shadow:0 8px 22px rgba(0,0,0,.4)}',
     '.apimo-bur.on{opacity:1;visibility:visible;transform:none}',
+    /* Como en la app: solo el robot, pequeño y sin bocadillo */
+    '#api-voz-btn .apimo-bur{display:none}',
     /* Robot 2D animado (respaldo sin WebGL o en equipos lentos) */
     '@media(prefers-reduced-motion:no-preference){',
     '.apimo-r .r2d{animation:apimoResp 4.4s ease-in-out infinite}',
