@@ -805,7 +805,7 @@
   function siguienteTurno(sinVoz) {
     if (!abierto || pausa || !SR || micDenegado) { if (abierto && !pausa && !SR) estatus('Escríbeme tu pregunta'); return; }
     if (recogido) { cerrarModo(); return; }
-    if (!autoEscucha && !unaEscucha) { estatus('Tócame para preguntar otra cosa'); clearTimeout(ocioT); ocioT = setTimeout(function () { if (abierto && estado === 'reposo' && !micro.s) cerrarModo(); }, 12000); return; }
+    if (!autoEscucha && !unaEscucha) { setTimeout(function () { if (estado === 'reposo' && !micro.s) dormirAudio(); }, 600); estatus('Tócame para preguntar otra cosa'); clearTimeout(ocioT); ocioT = setTimeout(function () { if (abierto && estado === 'reposo' && !micro.s) cerrarModo(); }, 12000); return; }
     unaEscucha = false;
     clearTimeout(turnoT); turnoT = setTimeout(escuchar, sinVoz ? 700 : GUARDA_MIC_MS);
   }
@@ -832,7 +832,7 @@
     if (micro.s) microCortar(micro.s);
     parar(true); setEstado('reposo'); paraLluvia(); acc.textContent = ''; botonesAct = [];
     layer.hidden = true; btn.hidden = false; btn.setAttribute('aria-expanded', 'false'); btn.insertBefore(robotEl, bur);
-    clearTimeout(ocioT); recogido = false; layer.classList.remove('apimo-mini');
+    clearTimeout(ocioT); recogido = false; layer.classList.remove('apimo-mini'); setTimeout(dormirAudio, 300);
     try { btn.focus({ preventScroll: true }); } catch (e) {}
   }
   /* Tocar a Api: interrumpe si habla o piensa y pasa a escuchar; si ya escucha, envía lo oído; en pausa, reanuda */
@@ -891,10 +891,13 @@
   });
   /* Pestaña oculta: Api se calla y el micrófono se cierra (nada queda abierto sin que se vea) */
   /* Al salir de la página, cambiar de pestaña o de aplicación: micrófono cerrado del todo y Api callado */
+  /* iPhone mantiene el indicador del micrófono mientras la sesión de audio de la página siga viva: al quedar en reposo se duerme el audio */
+  function dormirAudio() { try { if (ctxA && ctxA.state === 'running') ctxA.suspend(); } catch (e) {} try { if (audEl && audEl.paused) { audEl.removeAttribute('src'); audEl.load(); } } catch (e) {} }
   function soltarTodo() {
     if (micro.s) { var s = micro.s; s.cierre = 'cancelar'; try { s.r.onend = null; s.r.stop(); } catch (e) {} try { s.r.abort(); } catch (e) {} microLiberar(s); }
     clearTimeout(turnoT); unaEscucha = false;
     if (abierto) { parar(true); setEstado('reposo'); pausa = true; actualizaPausa(); estatus('Tócame para preguntar'); }
+    dormirAudio();
   }
   document.addEventListener('visibilitychange', function () { if (document.hidden) soltarTodo(); });
   window.addEventListener('pagehide', soltarTodo);
