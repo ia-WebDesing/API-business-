@@ -292,8 +292,8 @@
      IA_ACTIVA = false: respuestas preparadas (71 respuestas y su mp3). Con true, Api pregunta primero al Worker de IA
      y, si falla, tarda más de IA_TIMEOUT, el interruptor está apagado o se pasa algún límite, usa las respuestas locales sin que se note.
      window.APIVOZ_CFG = {ia:true, url:'https://…', timeout:8000} permite encenderlo en pruebas sin tocar este fichero. */
-  var IA_ACTIVA = false;
-  var IA_URL = 'https://webdesign-api-web.chat-b00.workers.dev'; /* Worker nuevo: aún NO desplegado; el nombre sale de su wrangler.toml */
+  var IA_ACTIVA = true;
+  var IA_URL = 'https://webdesign-api-web.chat-b00.workers.dev'; /* Worker desplegado el 10/12/2026 */
   var IA_TIMEOUT = 8000, VOZ_TIMEOUT = 8000, ESPERA_TEXTO_VOZ = 2500;
   var CFG = window.APIVOZ_CFG || {};
   if (CFG.ia === true) IA_ACTIVA = true;
