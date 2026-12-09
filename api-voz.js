@@ -848,7 +848,7 @@
     var b = Math.round(window.innerHeight - r.bottom - alto * 0.112) + 'px', l = Math.round(Math.max(8, window.innerWidth - r.right) - ancho * 0.2175) + 'px';
     btn.style.bottom = b; layer.style.bottom = b; btn.style.left = l; layer.style.left = l;
   }
-  setTimeout(alinea, 600); window.addEventListener('resize', alinea);
+  alinea(); setTimeout(alinea, 600); setTimeout(alinea, 2500); window.addEventListener('load', alinea); window.addEventListener('resize', alinea);
   btn.addEventListener('click', function () { if (!abierto) abrirModo(); });
   toca.addEventListener('click', tocarApi);
   bCerrar.addEventListener('click', cerrarModo);
