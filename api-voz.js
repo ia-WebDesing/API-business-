@@ -214,8 +214,8 @@
   var css = [
     '#api-voz-btn,#api-modo{--apimo-acc:var(--verde,#7ddc1f);--apimo-acc2:var(--verde-claro,#c9f7a0);--apimo-fg:#f8f8f6;--apimo-muted:#b9c3cf;--apimo-line:rgba(125,220,31,.45);font-family:inherit}',
     /* Lanzador: Api con presencia, abajo a la izquierda */
-    '#api-voz-btn{position:fixed;left:10px;bottom:14px;z-index:41;display:block;width:62px;height:84px;padding:0;margin:0;border:0;border-radius:22px;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
-    '@media(min-width:900px){#api-voz-btn{left:18px;bottom:18px;width:76px;height:102px}}',
+    '#api-voz-btn{position:fixed;left:6px;bottom:86px;z-index:41;display:block;width:186px;height:252px;padding:0;margin:0;border:0;border-radius:22px;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
+    '@media(min-width:900px){#api-voz-btn{left:18px;width:228px;height:306px}}',
     '#api-voz-btn:focus-visible,#api-modo :focus-visible{outline:2px solid var(--apimo-acc2);outline-offset:3px}',
     '.apimo-r{position:relative;display:block;width:100%;height:100%;pointer-events:none}',
     '.apimo-r::before{content:"";position:absolute;left:12%;right:12%;bottom:2%;height:14%;border-radius:50%;background:radial-gradient(ellipse,rgba(125,220,31,.32),rgba(125,220,31,0) 70%);filter:blur(4px)}',
@@ -224,8 +224,6 @@
     '.apimo-r.con3d .r3d{opacity:1}.apimo-r.con3d .r2d{opacity:0}',
     '.apimo-bur{position:absolute;left:4px;bottom:calc(100% - 6px);width:max-content;max-width:min(232px,calc(100vw - 24px));padding:9px 13px;border:1px solid var(--apimo-line);border-radius:14px 14px 14px 4px;background:#0c1420;color:var(--apimo-fg);font-size:.86rem;line-height:1.3;font-weight:700;text-align:left;opacity:0;visibility:hidden;transform:translateY(6px) scale(.97);transition:opacity .3s,transform .3s,visibility .3s;pointer-events:none;box-shadow:0 8px 22px rgba(0,0,0,.4)}',
     '.apimo-bur.on{opacity:1;visibility:visible;transform:none}',
-    /* Como en la app: solo el robot, pequeño y sin bocadillo */
-    '#api-voz-btn .apimo-bur{display:none}',
     /* Robot 2D animado (respaldo sin WebGL o en equipos lentos) */
     '@media(prefers-reduced-motion:no-preference){',
     '.apimo-r .r2d{animation:apimoResp 4.4s ease-in-out infinite}',
@@ -277,7 +275,28 @@
     '.apimo-vt{min-height:44px;padding:0 18px;border:1px solid var(--apimo-line);border-radius:999px;background:rgba(8,14,22,.82);color:var(--apimo-fg);font-size:.92rem;font-weight:700;cursor:pointer}',
     '.apimo-vt[aria-pressed=true]{border-color:var(--apimo-acc);color:var(--apimo-acc2)}',
     '.apimo-nota{margin:0;max-width:34rem;font-size:.72rem;line-height:1.35;color:var(--apimo-muted);text-align:center}',
-    '#api-voz-btn[hidden]{display:none}'
+    '#api-voz-btn[hidden]{display:none}',
+    /* Holograma que proyecta Api */
+    '.apimo-bur,.apimo-est{font-family:inherit}',
+    '.apimo-bur{left:6px;bottom:calc(100% - 4px);max-width:min(250px,calc(100vw - 20px));padding:10px 14px;border:1px solid rgba(125,220,31,.6);border-radius:14px;background:linear-gradient(180deg,rgba(125,220,31,.14),rgba(8,20,14,.42)),repeating-linear-gradient(0deg,rgba(125,220,31,.09) 0 1px,transparent 1px 4px);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#eaffd6;font-size:.95rem;text-shadow:0 0 8px rgba(125,220,31,.75);box-shadow:0 0 18px rgba(125,220,31,.35),inset 0 0 16px rgba(125,220,31,.14)}',
+    '.apimo-bur::after{content:"";position:absolute;left:34px;top:100%;width:46px;height:18px;background:linear-gradient(180deg,rgba(125,220,31,.4),rgba(125,220,31,0));clip-path:polygon(0 0,100% 0,62% 100%,38% 100%)}',
+    '@media(prefers-reduced-motion:no-preference){.apimo-bur.on{animation:apimoHolo 3.2s ease-in-out infinite}@keyframes apimoHolo{0%,100%{opacity:1}48%{opacity:.86}52%{opacity:.97}}}',
+    /* Api contesta en el sitio: sin ventana, sin fondo, la página sigue visible y usable */
+    '#api-modo{inset:auto;left:6px;bottom:86px;width:186px;display:block;background:none;overflow:visible;z-index:41}',
+    '@media(min-width:900px){#api-modo{left:18px;width:228px}}',
+    '#api-modo::after,.apimo-lluvia,.apimo-pie,.apimo-sub,#api-modo .apimo-bar button+button{display:none!important}',
+    '.apimo-centro{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:8px;padding:0;max-width:none;width:max-content;max-width:calc(100vw - 14px)}',
+    '.apimo-escena{order:0;height:252px;width:186px;min-height:0;aspect-ratio:auto;flex:none}',
+    '@media(min-width:900px){.apimo-escena{height:306px;width:228px}}',
+    '.apimo-halo{left:8%;right:8%;top:10%;bottom:4%;border-width:1px}',
+    '.apimo-voz{display:none}',
+    '.apimo-est{order:1;min-height:0;max-width:250px;margin:0 0 0 6px;padding:9px 14px;border:1px solid rgba(125,220,31,.6);border-radius:14px;background:linear-gradient(180deg,rgba(125,220,31,.14),rgba(8,20,14,.42)),repeating-linear-gradient(0deg,rgba(125,220,31,.09) 0 1px,transparent 1px 4px);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#eaffd6;font-size:.95rem;letter-spacing:0;text-align:left;text-shadow:0 0 8px rgba(125,220,31,.75);box-shadow:0 0 18px rgba(125,220,31,.35)}',
+    '.apimo-est:empty{display:none}',
+    '.apimo-acc{order:2;flex-direction:column;align-items:stretch;width:min(250px,calc(100vw - 20px));gap:6px;margin-left:6px}',
+    '.apimo-acc a{flex:none;max-width:none;min-height:46px;font-size:.98rem;box-shadow:0 6px 18px rgba(0,0,0,.5)}',
+    '.apimo-esc{order:3;width:min(300px,calc(100vw - 20px));margin-left:6px}',
+    '.apimo-bar{position:absolute;left:146px;top:auto;bottom:2px;width:auto;padding:0;z-index:3}','@media(min-width:900px){.apimo-bar{left:188px}}',
+    '.apimo-ib{width:36px;height:36px}.apimo-ib svg{width:16px;height:16px}'
   ].join('');
   var st = document.createElement('style'); st.id = 'api-voz-style'; st.textContent = css; document.head.appendChild(st);
 
@@ -347,12 +366,11 @@
   var G3D = { saludo: ['saluda', 2.8], celebra: ['celebra', 3.6], 'senala-demo': ['senala', 2.8, { lado: 'derecha' }], 'niega-amable': ['niega', 2.2], piensa: ['idea', 2.8] };
 
   /* ---------- Lanzador ---------- */
-  var bur = el('span', { class: 'apimo-bur', 'aria-hidden': 'true', text: 'Hola, soy Api. Tócame y háblame' });
-  var btn = el('button', { id: 'api-voz-btn', type: 'button', 'aria-label': 'Hablar con Api, tu asistente. Se abre a pantalla completa', 'aria-haspopup': 'dialog', 'aria-controls': 'api-modo' }, [robotEl, bur]);
+  var bur = el('span', { class: 'apimo-bur', 'aria-hidden': 'true', text: 'Tócame y pregúntame lo que quieras sobre la página o sobre API Business' });
+  var btn = el('button', { id: 'api-voz-btn', type: 'button', 'aria-label': 'Hablar con Api, tu asistente: tócalo y pregúntale por voz', 'aria-haspopup': 'dialog', 'aria-controls': 'api-modo' }, [robotEl, bur]);
   var burT = 0, abierto = false, yaAbierto = false;
-  function burbuja(on) { clearTimeout(burT); bur.classList.toggle('on', !!on && !abierto); if (on) burT = setTimeout(function () { bur.classList.remove('on'); }, 7500); }
-  setTimeout(function () { if (!yaAbierto) burbuja(true); }, 2200);
-  setInterval(function () { if (!yaAbierto && !abierto && !document.hidden) burbuja(true); }, 45000);
+  function burbuja(on) { bur.classList.toggle('on', !!on && !abierto); }
+  setTimeout(function () { burbuja(true); }, 900);
   /* El 3D se prepara en diferido: si la página ya lo usa (index), tras idle; si no, al acercarse al lanzador */
   var paginaCon3d = !!document.querySelector('script[src*="api3d-web.js"]');
   function prepara3d() { (window.requestIdleCallback || setTimeout)(cargar3d, { timeout: 4000 }); }
@@ -442,7 +460,7 @@
   var esc = el('form', { class: 'apimo-esc', hidden: '' }, [inp, el('button', { type: 'submit', text: 'Enviar' })]);
   var bTexto = el('button', { type: 'button', class: 'apimo-vt', 'aria-pressed': 'false', text: 'Ver texto' });
   var nota = el('p', { class: 'apimo-nota', text: IA_ACTIVA ? NOTA_IA : NOTA_LOCAL });
-  layer = el('div', { id: 'api-modo', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Api, tu asistente: conversación por voz', 'data-estado': 'reposo', hidden: '' }, [
+  layer = el('div', { id: 'api-modo', role: 'group', 'aria-label': 'Api, tu asistente: conversación por voz', 'data-estado': 'reposo', hidden: '' }, [
     lluvia, el('div', { class: 'apimo-bar' }, [bCerrar, bPausa]),
     el('div', { class: 'apimo-centro' }, [escena, est, voz, sub, acc, esc]),
     el('div', { class: 'apimo-pie' }, [bTexto, nota])]);
@@ -686,7 +704,7 @@
   /* ---------- Micrófono: máquina de estados única (como la de la app): libre -> abriendo -> escuchando -> cerrando -> libre ----------
      Una sola sesión viva y NUEVA en cada turno; «escuchando» solo cuando el motor lo demuestra; todo camino acaba en «libre». */
   var ARRANQUE_MAX_MS = 8000, ESCUCHA_MAX_MS = 20000, FIN_MAX_MS = 800, GUARDA_MIC_MS = 400;
-  var micro = { s: null, n: 0 }, pausa = false, vacios = 0, micDenegado = false, turnoT = 0, autoEscucha = !ES_IOS;
+  var micro = { s: null, n: 0 }, pausa = false, vacios = 0, micDenegado = false, turnoT = 0, autoEscucha = false, unaEscucha = false;
   function microViva(s) { return micro.s === s && s.estado !== 'cerrando'; }
   function microTimers(s) { ['tArranque', 'tTope', 'tCierre', 'tAbort'].forEach(function (k) { if (s[k]) { clearTimeout(s[k]); s[k] = null; } }); }
   function microLiberar(s) { microTimers(s); if (micro.s === s) micro.s = null; }
@@ -749,7 +767,7 @@
     if (!abierto || pausa) return;
     vacios++;
     if (vacios < 3 && autoEscucha) { turnoT = setTimeout(escuchar, 250); return; }
-    pausarEscucha(autoEscucha ? 'No te oigo. Toca a Api para hablar' : 'Toca a Api para hablar');
+    pausarEscucha('No te he oído. Tócame y pregunta');
   }
   function hSinArranque() { setEstado('reposo'); if (abierto) pausarEscucha('El micrófono no ha arrancado. Toca a Api para intentarlo otra vez'); }
   function hError(cod) {
@@ -783,7 +801,8 @@
   /* Tras hablar Api: de nuevo a escuchar sin tocar nada (salvo iOS, que exige un toque por turno) */
   function siguienteTurno(sinVoz) {
     if (!abierto || pausa || !SR || micDenegado) { if (abierto && !pausa && !SR) estatus('Escríbeme tu pregunta'); return; }
-    if (!autoEscucha) { estatus('Toca a Api para hablar'); return; }
+    if (!autoEscucha && !unaEscucha) { estatus('Tócame para preguntar otra cosa'); return; }
+    unaEscucha = false;
     clearTimeout(turnoT); turnoT = setTimeout(escuchar, sinVoz ? 700 : GUARDA_MIC_MS);
   }
 
@@ -791,11 +810,10 @@
   var antesFoco = null, antesOverflow = '';
   function abrirModo() {
     desbloquear(); setSpk(true);
-    abierto = true; yaAbierto = true; pausa = false; vacios = 0; micDenegado = false; clearTimeout(burT); bur.classList.remove('on');
+    abierto = true; yaAbierto = true; pausa = false; vacios = 0; micDenegado = false; unaEscucha = !ES_IOS; bur.classList.remove('on'); alinea();
     antesFoco = document.activeElement; layer.hidden = false; btn.setAttribute('aria-expanded', 'true'); btn.hidden = true;
     escena.insertBefore(robotEl, toca);
-    antesOverflow = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
-    arrancaLluvia(); cargar3d(); actualizaPausa();
+    cargar3d(); actualizaPausa();
     esc.hidden = !!SR; acc.textContent = ''; botonesAct = []; verTexto = false; bTexto.setAttribute('aria-pressed', 'false'); bTexto.textContent = 'Ver texto';
     ultimoTexto = BY.hola.t; pintaSub();
     setEstado('reposo'); estatus('Api se presenta…');
@@ -810,7 +828,7 @@
     if (micro.s) microCortar(micro.s);
     parar(true); setEstado('reposo'); paraLluvia(); acc.textContent = ''; botonesAct = [];
     layer.hidden = true; btn.hidden = false; btn.setAttribute('aria-expanded', 'false'); btn.insertBefore(robotEl, bur);
-    document.documentElement.style.overflow = antesOverflow;
+    burbuja(true);
     try { btn.focus({ preventScroll: true }); } catch (e) {}
   }
   /* Tocar a Api: interrumpe si habla o piensa y pasa a escuchar; si ya escucha, envía lo oído; en pausa, reanuda */
@@ -821,6 +839,12 @@
     if (!SR || micDenegado) return;
     pausa = false; actualizaPausa(); vacios = 0; finVozT = 0; escuchar();
   }
+  /* Alineado con el botón de WhatsApp: misma base */
+  function alinea() {
+    var w = document.querySelector('.whatsapp-float'); if (!w) return; var r = w.getBoundingClientRect(); if (!r.height) return;
+    var b = Math.max(8, Math.round(window.innerHeight - r.bottom)) + 'px'; btn.style.bottom = b; layer.style.bottom = b;
+  }
+  setTimeout(alinea, 600); window.addEventListener('resize', alinea);
   btn.addEventListener('click', function () { if (!abierto) abrirModo(); });
   toca.addEventListener('click', tocarApi);
   bCerrar.addEventListener('click', cerrarModo);
