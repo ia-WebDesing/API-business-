@@ -40,12 +40,20 @@
 - [Asistente de IA o recepcionista](https://www.apibusiness.app/asistente-ia-o-recepcionista.html).
 - [RGPD y asistentes de IA](https://www.apibusiness.app/rgpd-asistentes-ia.html).
 - [Qué puede y qué no puede hacer una IA](https://www.apibusiness.app/que-puede-y-no-puede-hacer-un-asistente-ia.html).
+- [Cómo preparar tu negocio para un asistente de IA](https://www.apibusiness.app/preparar-negocio-asistente-ia-whatsapp.html).
+- [Qué información necesita un asistente de IA](https://www.apibusiness.app/que-informacion-necesita-un-asistente-ia.html).
 
 ## Páginas por sector
 - [Peluquerías y estética](https://www.apibusiness.app/asistente-ia-para-peluquerias-y-estetica.html).
 - [Talleres mecánicos](https://www.apibusiness.app/asistente-ia-para-talleres-mecanicos.html).
 - [Clínicas y consultas](https://www.apibusiness.app/asistente-ia-para-clinicas.html).
 - [Bicicletas y patinetes](https://www.apibusiness.app/asistente-ia-para-bicicletas-y-patinetes.html).
+- [Clínicas veterinarias](https://www.apibusiness.app/asistente-ia-para-clinicas-veterinarias.html).
+- [Inmobiliarias](https://www.apibusiness.app/asistente-ia-para-inmobiliarias.html).
+- [Gimnasios y entrenadores](https://www.apibusiness.app/asistente-ia-para-gimnasios-y-entrenadores.html).
+
+## Texto completo
+- [llms-full.txt](https://www.apibusiness.app/llms-full.txt): texto de las preguntas frecuentes, guías y sectores en un solo archivo.
 
 ## Entidad y contacto
 - Marca: APIbusiness. Asistente: Api.

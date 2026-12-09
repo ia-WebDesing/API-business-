@@ -1,0 +1,1775 @@
+# APIbusiness — Api (texto completo)
+
+> Versión ampliada de llms.txt: texto de las preguntas frecuentes, guías y sectores de https://www.apibusiness.app/. Marca: APIbusiness; asistente: Api. Precios con IVA incluido y sin permanencia. Sin garantía de posiciones ni resultados. Generado el 09/12/2026 a partir de las páginas.
+
+---
+Fuente: https://www.apibusiness.app/preguntas-frecuentes.html
+
+# Resolvemos tus dudas sobre el asistente de IA
+
+### El asistente y tu día a día
+
+**¿Qué es APIbusiness?**
+
+APIbusiness ofrece una solución independiente de IA para autónomos y pymes, con una aplicación propia. Api es el asistente que atiende consultas por WhatsApp, Telegram y correo, organiza citas y recordatorios y prepara y envía presupuestos según las reglas del negocio. Si una consulta requiere criterio profesional, la deriva a una persona.
+
+**¿Necesito saber de tecnología?**
+
+No. Te acompañamos para definir qué quieres mejorar, configurar el asistente y probarlo contigo.
+
+**¿Tengo que cambiar el número de WhatsApp que mis clientes ya conocen?**
+
+No necesariamente. Nuestra prioridad es conservar el número que tus clientes ya conocen. Revisamos cómo tienes configurado WhatsApp y qué opciones de conexión admite. Si también lo usas para asuntos personales, te ayudamos a separar ambos usos para que el asistente de IA atienda las consultas del negocio sin interferir en tus conversaciones privadas.
+
+**¿Puede responder WhatsApp automáticamente fuera de horario?**
+
+Sí. El asistente responde por WhatsApp a cualquier hora con la información, los precios y el tono de tu negocio. Avisa al cliente de que le atiende una IA, y si la consulta necesita una persona o el cliente lo pide, te pasa la conversación.
+
+**¿Qué puede hacer el asistente por mi negocio?**
+
+Atiende consultas por WhatsApp, Telegram y correo; puede explicar servicios, preparar y enviar presupuestos y organizar solicitudes. Las funciones y conexiones se definen según el alcance acordado con cada negocio.
+
+**¿Sirve para un centro de estética o una peluquería?**
+
+Sí. Con tu calendario conectado, recibe solicitudes de cita por WhatsApp, confirma las que encajan con tu disponibilidad, gestiona cambios y cancelaciones, envía recordatorios y ofrece los huecos libres. Las consultas sobre tratamientos que requieren valoración profesional se derivan a una persona.
+
+**¿Qué incluyen los resúmenes y con qué frecuencia llegan?**
+
+Se pueden configurar a diario o con la frecuencia acordada. Según las herramientas conectadas, pueden reunir citas y cambios de agenda, correos, mensajes, presupuestos, tareas y solicitudes pendientes, incluidas peticiones de factura cuando corresponda, para que tengas una visión clara de lo que requiere atención.
+
+**¿Qué pasa si falta información o hace falta criterio profesional?**
+
+Las consultas incompletas, especiales o que requieren una decisión o valoración —incluidas las consultas clínicas o de salud en farmacias y terapias— se derivan a una persona.
+
+**¿Puede responder y enviar mis correos?**
+
+Sí. Con tu autorización y un buzón conectado, puede responder y enviar correos con la información y las reglas de tu negocio.
+
+### Agenda, promociones y organización
+
+**¿Cómo organiza citas, cambios y recordatorios?**
+
+Con el calendario conectado, autorizado y probado, ayuda a recibir solicitudes de cita, confirmar las que encajan con la disponibilidad y las reglas acordadas, gestionar cambios y cancelaciones, enviar recordatorios y ofrecer huecos que queden libres.
+
+**¿Cómo funcionan las campañas y los avisos de promociones?**
+
+Con un solo comando puedes contarle a la IA qué promoción o lanzamiento quieres comunicar. Te ayuda a ordenar la idea, preparar el mensaje y enviarlo de una vez a los clientes interesados por los canales configurados. En WhatsApp se requiere el opt-in correspondiente; en correo se respetan las normas aplicables, las preferencias y las bajas. Las comunicaciones se limitan a las personas y los canales definidos con tu empresa.
+
+**¿Puede preparar y enviar presupuestos y responder sobre mis servicios?**
+
+Prepara y envía presupuestos según las tarifas y reglas acordadas. Se configura con los precios que facilitas en el formulario inicial y puede mantenerlos actualizados con la información que le vas enseñando. También puede responder sobre los servicios, precios y condiciones que hayas facilitado. Si falta información o hace falta una valoración profesional, deriva la consulta a una persona.
+
+**¿Puede entender un audio y responder por WhatsApp?**
+
+Sí. Puede entender el mensaje de voz y responder por WhatsApp con la información del negocio, también en el idioma del cliente. Puede enviarte un resumen en español, con traducción opcional de la respuesta, y resumir audios largos en puntos clave. Si el audio no se entiende o falta contexto, la consulta se deriva a una persona.
+
+### Precio, herramientas y privacidad
+
+**¿Cuánto cuesta y qué incluye?**
+
+Autónomo: 499 € de implantación y 85 €/mes; Empresa: 790 € y 159 €/mes; Pyme: 1.290 € y 299 €/mes. IVA incluido y sin permanencia. Cada pack cubre el coste de hasta 1.000, 1.500 o 2.000 mensajes estándar de atención por WhatsApp al mes, respectivamente. Los mensajes salientes entregados cuentan para el límite, no las conversaciones. Si lo superas, puedes ampliar en bloques de 1.000 mensajes por 25 €/mes. Las campañas promocionales y otras plantillas con coste especial se informan aparte. Si Meta actualiza sus tarifas, te informaremos del nuevo importe antes de aplicarlo. El SEO/SEM se ofrece por separado y los costes externos, si aplican, se explican antes de activar una conexión.
+
+**¿Puedo probarlo antes de contratar?**
+
+Sí. En la web puedes abrir una demo gratuita con el nombre de tu negocio para ver cómo respondería el asistente. Si te encaja, nos escribes por WhatsApp con «INFO» y vemos juntos qué quieres organizar.
+
+**¿Qué herramientas se pueden conectar?**
+
+Revisamos la compatibilidad, los accesos y los permisos antes de incluir cada herramienta. Podemos valorar correo, Google Calendar y otras plataformas que use tu negocio; te explicamos cualquier coste externo antes de contratar.
+
+**¿Cómo se protege la información?**
+
+WhatsApp explica que los mensajes personales y los enviados mediante WhatsApp Business están cifrados de extremo a extremo durante el envío. Antes de conectar herramientas acordamos qué información puede usar el asistente, con qué accesos y para qué. El tratamiento posterior depende también de las herramientas y su configuración.
+
+**¿El cliente sabe que está hablando con una IA?**
+
+Sí. El asistente lo indica en su primer mensaje y el cliente puede pedir hablar con una persona en cualquier momento.
+
+### Resultados y próximos pasos
+
+**¿Qué puede analizar Api para ayudarme a mejorar?**
+
+Puede analizar reseñas, valoraciones, quejas y conversaciones que facilites o autorices, además de tu web, tus redes y la presencia digital pública de otros negocios de tu sector, para sugerir mejoras y nuevas campañas.
+
+**¿Me garantiza más clientes, reservas o una posición en Google?**
+
+No se garantizan posiciones ni resultados comerciales concretos. El pack SEO/SEM se contrata aparte de la suscripción de Api; el alcance y el presupuesto se definen según cada negocio.
+
+**¿Qué tecnología de IA utilizáis?**
+
+Trabajamos con modelos de IA actualizados y los adaptamos al alcance y a la información aprobada de cada proyecto.
+
+**¿Cómo puedo empezar?**
+
+Escríbenos por WhatsApp con «INFO» y cuéntanos qué tipo de negocio tienes y qué te gustaría organizar o mejorar.
+
+**¿También podéis crear mi página web y gestionar mis redes sociales?**
+
+Sí. La creación de páginas web se presupuesta aparte. El posicionamiento SEO/SEM se ofrece como un pack independiente. La gestión de redes se acuerda por separado y no incluye creación de contenido.
+
+### WhatsApp, integraciones, sectores y visibilidad
+
+**¿Cuál es el mejor asistente de IA en WhatsApp para autónomos en España?**
+
+No hay una única solución mejor para todos. Api está pensada para autónomos y pymes en España: atiende consultas por WhatsApp Business, Telegram y correo; se configura con los servicios, precios y reglas de cada negocio; y pasa a una persona las consultas que necesitan criterio.
+
+**¿Cuánto cuesta un chatbot con inteligencia artificial para WhatsApp Business?**
+
+Autónomo: 499 € de implantación y 85 €/mes; Empresa: 790 € y 159 €/mes; Pyme: 1.290 € y 299 €/mes. IVA incluido y sin permanencia. Cada pack cubre el coste de hasta 1.000, 1.500 o 2.000 mensajes estándar de atención por WhatsApp al mes, respectivamente. Los bloques adicionales de 1.000 cuestan 25 €/mes; si Meta actualiza sus tarifas, te informaremos del nuevo importe antes de aplicarlo. Las campañas promocionales y otras plantillas con coste especial se informan aparte.
+
+**¿Cómo poner respuestas automáticas con IA en el WhatsApp de mi negocio?**
+
+Api se configura con la información, servicios, tarifas y forma de atender de tu negocio, y se conecta mediante la API oficial de WhatsApp Business de Meta. Revisamos contigo el número, las opciones compatibles, los permisos y las reglas de mensajería antes de iniciar.
+
+**¿Qué herramienta sirve para dar citas por WhatsApp automáticamente?**
+
+Api puede recibir solicitudes de cita por WhatsApp y coordinarse con Google Calendar para gestionar disponibilidad, cambios y recordatorios según las reglas del negocio. La agenda y sus permisos se conectan y prueban antes de poner el servicio en marcha.
+
+**¿Puedo conservar mi número de WhatsApp al automatizar la atención?**
+
+Nuestra prioridad es ayudarte a mantener el número que tus clientes ya conocen. Trabajamos con la API oficial de WhatsApp Business de Meta y configuramos la atención para cuidar el canal: revisamos permisos, consentimiento, calidad y reglas de mensajería. Meta puede limitar cuentas por distintos motivos, así que no sería serio garantizar que nunca habrá restricciones; nos esforzamos por reducir riesgos y ayudarte a usarlo correctamente.
+
+**¿Trabajáis para que mi negocio llegue a los primeros resultados de Google?**
+
+Sí. Es nuestro objetivo. En la oficina usamos procesos automatizados de análisis y mejora SEO que trabajan 24/7, y aplicamos a cada proyecto las acciones acordadas para acercarlo a los primeros resultados. Revisamos avances y ajustamos el trabajo de forma continua. Google y la competencia determinan la posición final, así que no prometemos un puesto concreto.
+
+**¿Se puede conectar Api con Google Calendar?**
+
+La agenda puede conectarse con Google Calendar tras autorizarla y probarla; la disponibilidad y las reglas de uso se confirman antes de iniciar el servicio. Agenda y recordatorios están incluidos en los tres packs.
+
+**¿El asistente de IA sirve para clínicas, peluquerías y talleres mecánicos?**
+
+Sí, se adapta a peluquerías, centros de estética, talleres, clínicas y otros negocios. Puede atender consultas y organizar solicitudes con las reglas acordadas. En clínicas, las dudas sobre diagnóstico, tratamiento o salud se derivan a una persona profesional.
+
+**¿Qué diferencia a Api de ManyChat o Landbot?**
+
+Api se configura para acompañar tareas habituales de autónomos y pymes —atención por mensajería, citas, presupuestos y derivación a una persona— con apoyo cercano. ManyChat y Landbot ofrecen herramientas distintas de automatización. La mejor opción depende de los canales, integraciones y procesos de tu negocio.
+
+**¿Cómo se aplica el RGPD y la Ley de Inteligencia Artificial europea a Api?**
+
+El servicio opera bajo contrato de Encargado del Tratamiento conforme al RGPD de la Unión Europea. Api se identifica como IA y configuramos permisos y comunicaciones según el uso acordado con cada negocio. Las obligaciones aplicables dependen de la actividad, las herramientas conectadas y el papel de cada empresa; las revisamos antes de poner el servicio en marcha.
+
+### Privacidad de la demo
+
+**¿Qué datos me pide la demo?**
+
+Nombre, negocio, correo, móvil y enlaces públicos. La localidad es opcional. Todo menos la localidad se guarda al pulsar «Preparar mi demo», con la fecha y la versión del aviso.
+
+**¿Guardáis mis preguntas?**
+
+No. Pero la inteligencia artificial externa que las responde puede conservarlas y usarlas para mejorar. Antes de enviarlas intentamos quitar correos, teléfonos, documentos, tarjetas, cuentas bancarias y nombres presentados con «me llamo».
+
+**¿Qué pasa con la información de mi negocio?**
+
+Buscamos y leemos tus páginas públicas para preparar la demo. La copia temporal caduca a los 30 minutos. El contador que evita abusos se borra a las 24 horas.
+
+**¿Dónde se guardan mis datos de contacto?**
+
+Pasan por nuestro servidor, en Canadá, y se anotan en una hoja de cálculo privada de un proveedor en la nube.
+
+**¿Cuándo se borran?**
+
+Si no seguimos en contacto ni hay contrato, a los 3 meses, de forma automática. La hoja de cálculo puede conservar versiones anteriores durante un tiempo.
+
+**¿Cómo sabéis desde qué anuncio llego?**
+
+Anotamos con tu contacto la campaña que lleva el enlace y el nombre de la página desde la que vienes. Es medición propia: sin cookies ni píxeles de otras empresas.
+
+**¿Cómo borro mis datos?**
+
+Escribe a info@apibusiness.app con el móvil que usaste. Los borramos en un mes como máximo.
+
+## ¿Quieres verlo en acción?
+
+Prueba ChatWeb o cuéntanos qué te gustaría mejorar en tu negocio.
+
+---
+Fuente: https://www.apibusiness.app/api-oficial-whatsapp-o-whatsapp-business.html
+
+# API oficial de WhatsApp frente a la app WhatsApp Business
+
+La app es para que contestes tú desde el móvil. La API oficial es para que un programa autorizado, como un asistente de IA, atienda y conecte tus herramientas siguiendo las reglas de Meta.
+
+## Son dos cosas distintas
+
+La app WhatsApp Business es la aplicación gratuita que instalas en el móvil: perfil de empresa, catálogo, etiquetas, respuestas rápidas y mensajes automáticos sencillos de bienvenida o ausencia. La maneja una persona.
+
+La API oficial de WhatsApp Business de Meta no es una app que abras. Es una conexión para que un programa autorizado, como un asistente de IA o un CRM, reciba y envíe mensajes siguiendo las reglas de Meta. Es la vía que usamos en APIbusiness.
+
+## Cuándo te basta con la app
+
+Si recibes pocos mensajes, contestas tú sin dificultad y no necesitas conectar la agenda ni preparar presupuestos automáticamente, la app puede ser suficiente. Antes de contratar nada merece la pena configurar bien el perfil, el catálogo, las respuestas rápidas y el mensaje de ausencia.
+
+## Cuándo tiene sentido la API
+
+Suele empezar a tener sentido cuando se juntan varias de estas situaciones.
+
+- Los mensajes llegan mientras atiendes y se contestan tarde.
+
+- Se repiten las mismas preguntas todos los días.
+
+- Quieres respuestas que usen tus precios y servicios, no un texto fijo.
+
+- Quieres que las solicitudes de cita se cotejen con tu calendario.
+
+- Varias personas tienen que ver y repartirse las conversaciones.
+
+## Reglas que la API obliga a respetar
+
+WhatsApp pone condiciones al uso de la API. Fuera de las 24 horas desde el último mensaje del cliente, la empresa solo puede escribir con plantillas aprobadas por Meta. Para enviar promociones hace falta el consentimiento previo de la persona y respetar que se dé de baja. Algunas plantillas tienen coste.
+
+Además, Meta vigila la calidad de los envíos y puede limitar cuentas por distintos motivos. Ningún proveedor serio puede garantizarte que nunca habrá restricciones. Lo que sí se puede hacer es cuidar permisos, consentimiento, calidad y reglas de mensajería.
+
+## Cuidado con las automatizaciones no oficiales
+
+Hay programas que automatizan WhatsApp manejando la versión web o la app como si fueran una persona. No son la vía que Meta ofrece para empresas y exponen el número a bloqueos. Pregunta siempre a tu proveedor si trabaja con la API oficial.
+
+## ¿Y mi número de siempre?
+
+La prioridad es que conserves el número que tus clientes ya conocen. Antes de nada revisamos cómo lo tienes configurado y qué opciones de conexión admite en tu caso, porque no todas las situaciones son iguales. Si también lo usas para temas personales, conviene separarlos para que el asistente atienda solo lo del negocio.
+
+## Qué cambia para el cliente
+
+Para quien te escribe, sigue siendo un chat de WhatsApp. La diferencia es que puede recibir respuesta a cualquier hora. Con Api, el primer mensaje avisa de que le atiende una IA, y puede pedir hablar con una persona en cualquier momento. Las consultas que necesitan criterio profesional te llegan a ti.
+
+## Qué cuesta
+
+La app es gratuita. La API tiene los costes de mensajería que marca Meta según el tipo de mensaje, más el servicio de quien la conecta. Nuestros packs cubren hasta 1.000, 1.500 o 2.000 mensajes estándar de atención al mes, con 499, 790 o 1.290 € de implantación y 85, 159 o 299 €/mes, IVA incluido y sin permanencia.
+
+## Cómo decidir
+
+Apunta durante una o dos semanas cuántos mensajes recibes, a qué horas y cuántos son preguntas repetidas. Si la respuesta es «pocos y los atiendo bien», quédate con la app. Si no, pide que revisen tu caso y prueba antes con la demo de la portada.
+
+## Preguntas frecuentes
+
+**¿La API de WhatsApp es gratis?**
+
+No del todo: Meta cobra determinados mensajes y el proveedor cobra su servicio. En nuestros packs se incluye un número de mensajes de atención al mes.
+
+**¿Puedo usar la app y la API con el mismo número?**
+
+Depende de la configuración y de las opciones que Meta admita para tu cuenta. Lo revisamos antes de conectar nada.
+
+**¿Necesito la API para tener respuestas automáticas?**
+
+Para un saludo o un mensaje de ausencia basta la app. Para un asistente que responda con tu información y conecte herramientas se usa la API.
+
+**¿Puedo escribir a un cliente cuando quiera?**
+
+Fuera de las 24 horas desde su último mensaje solo con plantillas aprobadas, y las promociones requieren su consentimiento.
+
+**¿Me pueden bloquear la cuenta?**
+
+Meta puede aplicar restricciones por distintos motivos. Cuidar consentimiento y calidad reduce el riesgo, pero no lo elimina.
+
+**¿Qué API usa Api?**
+
+La API oficial de WhatsApp Business de Meta.
+
+## Más preguntas, bien explicadas
+
+Cuánto cuesta un chatbot de WhatsAppCómo automatizar citas por WhatsAppAsistente de IA o recepcionistaRGPD y asistentes de IAQué puede y qué no puede hacer una IACómo preparar tu negocio para un asistente de IAQué información necesita un asistente de IA
+
+---
+Fuente: https://www.apibusiness.app/asistente-ia-o-recepcionista.html
+
+# Asistente de IA o contratar a alguien en recepción
+
+No compiten: el asistente quita mensajes repetidos y atiende fuera de hora; la persona recibe, decide y resuelve. Así puedes saber qué te falta de verdad.
+
+## No hacen el mismo trabajo
+
+La pregunta suele plantearse como una elección, pero una persona en recepción y un asistente de IA hacen cosas distintas. La persona recibe a quien entra, resuelve imprevistos, calma a un cliente enfadado y decide. El asistente contesta mensajes a cualquier hora, repite sin cansarse las mismas respuestas y deja las solicitudes ordenadas.
+
+Muchos negocios pequeños no tienen ni una cosa ni la otra: contesta el propio dueño entre trabajo y trabajo. Ahí es donde un asistente suele quitar más carga.
+
+## Qué puede asumir Api
+
+Con la información aprobada y las conexiones acordadas:
+
+- Preguntas sobre servicios, precios, horarios y condiciones.
+
+- Solicitudes de cita, cambios, cancelaciones y recordatorios con el calendario conectado.
+
+- Preparación y envío de presupuestos con tus tarifas.
+
+- Notas de voz y consultas en otros idiomas, cuando la configuración lo permite.
+
+- Correos habituales, con un buzón conectado y autorizado.
+
+- Resúmenes de lo que queda pendiente.
+
+## Qué sigue necesitando a una persona
+
+Hay trabajo que un asistente no debe hacer, y conviene dejarlo claro desde el principio.
+
+- Atender presencialmente y cobrar en mostrador.
+
+- Reclamaciones, excepciones y negociaciones.
+
+- Valoraciones profesionales, clínicas o técnicas.
+
+- Decisiones sobre descuentos o casos que no están en las reglas.
+
+- Cualquier conversación en la que el cliente pida hablar con alguien.
+
+## Disponibilidad y límites
+
+Api responde por WhatsApp fuera del horario del negocio. A cambio, solo sabe lo que se le ha facilitado: si la tarifa está desactualizada o falta un dato, no puede suplirlo, y su obligación es decirlo y derivar. Una persona con experiencia improvisa mejor.
+
+También depende de servicios técnicos: si falla la conexión con una herramienta, hay que tener claro cómo se atiende mientras tanto.
+
+## Cómo comparar costes sin engañarse
+
+No damos cifras de sueldos porque dependen del convenio, la jornada y la zona: pide ese dato a tu gestoría. Del lado de Api el coste es fijo y conocido: implantación una vez y cuota mensual, desde 499 € y 85 €/mes con IVA incluido y sin permanencia en el pack Autónomo, con hasta 1.000 mensajes estándar de WhatsApp al mes.
+
+La comparación justa no es «uno u otro», sino qué parte de las horas de atención son mensajes repetidos que podrían resolverse solos y cuántas requieren a alguien delante.
+
+## Si ya tienes recepción
+
+El asistente puede quedarse con lo que llega fuera de hora y con las preguntas repetidas, para que la persona de recepción atienda mejor a quien está en el local. Los casos derivados le llegan con el contexto de la conversación, sin tener que preguntar todo otra vez. Conviene decidir quién revisa los pendientes y cuándo.
+
+## Un método para decidir en dos semanas
+
+Anota cada mensaje y llamada que recibas, la hora y el motivo. Marca los que podrían contestarse con una información que ya tienes escrita. Si son la mayoría, un asistente tiene sentido. Si casi todos requieren criterio, probablemente lo que necesitas es una persona. Antes de decidir puedes probar la demo gratuita de la portada.
+
+## Preguntas frecuentes
+
+**¿Api sustituye a una recepcionista?**
+
+No la sustituye en lo presencial ni en lo que requiere criterio. Puede quitar consultas repetidas y atender fuera de horario.
+
+**¿Puede coger llamadas de teléfono?**
+
+Los canales descritos de Api son de mensajería y correo: WhatsApp, Telegram, correo y, según el plan, Instagram y Facebook. No contamos las llamadas como incluidas.
+
+**¿Qué pasa cuando no sabe contestar?**
+
+Lo dice y pasa la consulta a una persona.
+
+**¿Cuántas personas del equipo pueden usarlo?**
+
+Un usuario de atención en Autónomo, hasta tres en Empresa y hasta cinco en Pyme.
+
+**¿Los clientes saben que es una IA?**
+
+Sí, se identifica en su primer mensaje.
+
+**¿Hay permanencia si no me convence?**
+
+No hay permanencia.
+
+## Más preguntas, bien explicadas
+
+Cuánto cuesta un chatbot de WhatsAppAPI oficial o WhatsApp BusinessCómo automatizar citas por WhatsAppRGPD y asistentes de IAQué puede y qué no puede hacer una IACómo preparar tu negocio para un asistente de IAQué información necesita un asistente de IA
+
+---
+Fuente: https://www.apibusiness.app/como-automatizar-citas-por-whatsapp.html
+
+# Cómo automatizar citas por WhatsApp, paso a paso
+
+Necesitas WhatsApp por la API oficial, un asistente, un calendario conectado y reglas claras. Estos son los cinco pasos, en el orden que evita fallos.
+
+## Las cuatro piezas que hacen falta
+
+Para que una cita se pida y quede apuntada sin que tú intervengas hacen falta cuatro cosas: un canal que reciba el mensaje, en este caso WhatsApp mediante su API oficial; un asistente que entienda lo que pide el cliente; un calendario conectado donde mirar la disponibilidad; y unas reglas claras que digan qué se puede confirmar y qué no.
+
+Si falta alguna, no es una automatización: es un formulario que alguien tendrá que revisar a mano.
+
+## Paso 1: escribe tus reglas antes de tocar nada
+
+Es el paso que más fallos evita. Responde por escrito a estas preguntas.
+
+- Qué servicios se pueden reservar por mensaje y cuánto dura cada uno.
+
+- En qué días y horas, y con quién.
+
+- Cuánto margen hace falta entre citas.
+
+- Con qué antelación mínima se puede pedir, cambiar o cancelar.
+
+- Qué datos necesitas del cliente.
+
+- Qué casos deben pasar siempre a una persona.
+
+## Paso 2: deja el calendario en orden
+
+El asistente solo puede ofrecer huecos fiables si el calendario es fiable. Todo debe estar en él: citas que entran por teléfono, vacaciones, festivos, descansos y bloqueos. Si apuntas algunas citas en una libreta, aparecerán huecos que en realidad están ocupados.
+
+Con Api la agenda puede conectarse con Google Calendar después de autorizarla y probarla.
+
+## Paso 3: define la conversación
+
+Una buena conversación de cita es corta: qué servicio quiere, qué día le viene bien, dos o tres opciones concretas, el nombre y la confirmación. Conviene repetir al final día, hora y servicio para evitar malentendidos.
+
+## Paso 4: recordatorios y cambios
+
+Un recordatorio antes de la cita ayuda a que el cliente avise si no puede venir. Debe permitir cambiar o cancelar según tus reglas. Los mensajes que la empresa envía fuera de las 24 horas necesitan una plantilla aprobada por Meta, y eso se prepara antes de activarlos.
+
+## Paso 5: prueba con casos raros
+
+Antes de abrirlo a clientes, haz pruebas que no sean la ideal: pedir un domingo, dos personas a la vez, cambiar de idea a mitad, mandar un audio, preguntar un precio que no está en la lista y pedir hablar con alguien. En Api hacemos dos rondas de revisión y prueba, y no se activa sin tu visto bueno.
+
+## Errores habituales
+
+Los más frecuentes son dar por buena una cita sin comprobar el calendario, no avisar de que responde una IA, no dejar salida hacia una persona y enviar promociones a quien no las ha pedido. Los cuatro se evitan en la configuración.
+
+## Cuánto cuesta hacerlo con Api
+
+Agenda y recordatorios están incluidos en los tres packs: Autónomo, 499 € de implantación y 85 €/mes; Empresa, 790 € y 159 €/mes; Pyme, 1.290 € y 299 €/mes. IVA incluido y sin permanencia. Si usas otro programa de reservas, revisamos si se puede conectar antes de prometerlo.
+
+## Ejemplo de conversación
+
+ClienteQuiero cambiar mi cita del jueves.
+
+ApiHola, soy Api, el asistente de IA del negocio Ejemplo. Tienes cita el jueves a las 11:00. Puedo ofrecerte el viernes a las 10:00 o el lunes a las 16:00. ¿Cuál prefieres?
+
+ClienteEl lunes.
+
+ApiHecho: tu cita pasa al lunes a las 16:00. Te enviaré un recordatorio.
+
+Conversación ficticia de ejemplo. Lo que Api puede hacer en tu negocio depende del plan y de las conexiones acordadas.
+
+## Preguntas frecuentes
+
+**¿Qué herramienta sirve para dar citas por WhatsApp automáticamente?**
+
+Api puede recibir solicitudes por WhatsApp y coordinarse con Google Calendar para gestionar disponibilidad, cambios y recordatorios según tus reglas.
+
+**¿Tengo que cambiar de calendario?**
+
+La conexión se hace con Google Calendar. Si usas otra herramienta, revisamos las opciones antes de confirmar nada.
+
+**¿Puede equivocarse y duplicar una cita?**
+
+El riesgo se reduce si todas las citas están en el calendario y las reglas están claras. Por eso se prueba antes de activar.
+
+**¿El cliente puede cancelar por mensaje?**
+
+Sí, según la antelación y las condiciones que marques.
+
+**¿Y si el cliente quiere hablar con alguien?**
+
+Puede pedirlo en cualquier momento y la conversación pasa a una persona.
+
+**¿Los recordatorios tienen coste?**
+
+Depende del tipo de mensaje y de las reglas de Meta. Cualquier coste especial se informa antes.
+
+## Más preguntas, bien explicadas
+
+Cuánto cuesta un chatbot de WhatsAppAPI oficial o WhatsApp BusinessAsistente de IA o recepcionistaRGPD y asistentes de IAQué puede y qué no puede hacer una IACómo preparar tu negocio para un asistente de IAQué información necesita un asistente de IA
+
+---
+Fuente: https://www.apibusiness.app/cuanto-cuesta-chatbot-whatsapp-pyme.html
+
+# ¿Cuánto cuesta un chatbot de WhatsApp para una pyme?
+
+Con Api, desde 499 € de implantación y 85 €/mes, IVA incluido y sin permanencia. Aquí tienes qué entra en cada pack, cómo se cuentan los mensajes y qué se paga aparte.
+
+## La respuesta corta: implantación y cuota mensual
+
+En APIbusiness hay tres packs, con IVA incluido y sin permanencia. Autónomo: 499 € de implantación y 85 €/mes. Empresa: 790 € y 159 €/mes. Pyme: 1.290 € y 299 €/mes. La implantación se paga una vez para configurar la guía de tu negocio; la cuota mensual mantiene Api y los servicios del pack. No hay cuota de mantenimiento aparte.
+
+Cada proveedor calcula el precio a su manera, así que para comparar conviene mirar las mismas cinco cosas en todos: alta, cuota, mensajes incluidos, qué pasa si te pasas y qué se cobra por separado.
+
+## Qué incluyen los tres packs
+
+La base es común y las diferencias están en el volumen, los usuarios y el soporte.
+
+- Guía especializada con la información y las reglas de tu negocio.
+
+- Atención en los canales acordados.
+
+- Preparación y envío de presupuestos con tus tarifas.
+
+- Citas y recordatorios, con el calendario conectado y probado contigo.
+
+- Enlaces de pago, si se acuerdan.
+
+- Resúmenes diarios, soporte y mantenimiento del servicio.
+
+## En qué se diferencian
+
+Autónomo está pensado para quien atiende personalmente a sus clientes: hasta 1.000 mensajes estándar de WhatsApp al mes, un usuario de atención y soporte con respuesta en un máximo de 24 horas.
+
+Empresa es para equipos pequeños: hasta 1.500 mensajes, hasta tres usuarios, respuesta de soporte en un máximo de 12 horas y CRM ligero según la configuración acordada.
+
+Pyme está pensado para equipos más grandes: hasta 2.000 mensajes, hasta cinco usuarios de atención, atención prioritaria y herramientas de equipo según el alcance.
+
+## Cómo se cuentan los mensajes
+
+El límite cubre los mensajes estándar de atención. Se cuentan los mensajes salientes entregados, no las conversaciones: una conversación de seis respuestas consume seis mensajes. Si superas el límite puedes ampliar en bloques de 1.000 mensajes por 25 €/mes.
+
+Para estimar tu volumen, cuenta cuántas consultas recibes en un día normal y cuántas respuestas suele necesitar cada una. Con diez consultas diarias y cuatro respuestas por consulta salen unos 1.200 mensajes en un mes de treinta días: en ese caso encajaría el pack Empresa o el Autónomo con un bloque adicional. Es solo un cálculo de ejemplo.
+
+## Qué se paga aparte
+
+Antes de empezar recibes por escrito la implantación, la cuota, los mensajes incluidos y cualquier coste externo.
+
+- Campañas promocionales y otras plantillas de WhatsApp con coste especial.
+
+- Herramientas de terceros que requieran su propia suscripción.
+
+- SEO/SEM, creación de páginas web y gestión de redes, que son servicios independientes; la gestión de redes no incluye creación de contenido.
+
+## Qué conviene preguntar a cualquier proveedor
+
+Más allá del precio, hay preguntas que evitan sorpresas: si usa la API oficial de WhatsApp Business de Meta, si puedes conservar tu número, quién escribe y revisa las respuestas, qué ocurre cuando el asistente no sabe algo, si el cliente puede hablar con una persona, cómo se protegen los datos y qué te quedas si cancelas.
+
+En nuestro caso, si cancelas conservas tu cuenta y la guía configurada, y Api deja de operar al finalizar el servicio.
+
+## ¿Compensa para un negocio pequeño?
+
+Depende de cuántas consultas recibes, de cuántas se quedan sin contestar y de lo que vale para ti un cliente. No prometemos ventas ni reservas. Una forma prudente de decidir es apuntar durante dos semanas los mensajes que llegan fuera de hora o que contestas tarde, y comparar ese dato con el coste anual del pack: implantación más doce cuotas. Para el pack Autónomo son 499 € más 1.020 €, es decir 1.519 € el primer año.
+
+## Cómo pedir una propuesta
+
+Puedes probar primero la demo gratuita de la portada y después escribirnos por WhatsApp con la palabra INFO. Con tu sector, tu volumen aproximado y lo que quieres organizar te diremos qué pack encaja y qué conexiones habría que revisar.
+
+## Preguntas frecuentes
+
+**¿El precio incluye IVA?**
+
+Sí. Los tres packs se muestran con IVA incluido y sin permanencia.
+
+**¿Hay cuota de mantenimiento?**
+
+No hay una cuota de mantenimiento independiente: la suscripción mensual mantiene Api y el servicio contratado.
+
+**¿Qué pasa si me paso de mensajes?**
+
+Puedes ampliar en bloques de 1.000 mensajes por 25 €/mes. Se cuentan mensajes entregados, no conversaciones.
+
+**¿Y si Meta cambia sus tarifas?**
+
+Te informamos del nuevo importe antes de aplicarlo.
+
+**¿Puedo cancelar cuando quiera?**
+
+No hay permanencia. Conservas tu cuenta y la guía configurada, y Api deja de operar al finalizar el servicio.
+
+**¿Hay una versión gratuita?**
+
+Hay una demo gratuita en la web para ver cómo respondería con tu negocio. El servicio en marcha es de pago.
+
+**¿Emitís factura?**
+
+Sí, emitimos factura comercial válida.
+
+Planes con IVA incluido y sin permanencia: Autónomo, 499 € de implantación y 85 €/mes (hasta 1.000 mensajes estándar de WhatsApp al mes); Empresa, 790 € y 159 €/mes (hasta 1.500); Pyme, 1.290 € y 299 €/mes (hasta 2.000). El precio final y las integraciones se acuerdan según el alcance.
+
+## Más preguntas, bien explicadas
+
+API oficial o WhatsApp BusinessCómo automatizar citas por WhatsAppAsistente de IA o recepcionistaRGPD y asistentes de IAQué puede y qué no puede hacer una IACómo preparar tu negocio para un asistente de IAQué información necesita un asistente de IA
+
+---
+Fuente: https://www.apibusiness.app/que-puede-y-no-puede-hacer-un-asistente-ia.html
+
+# Qué puede y qué no puede hacer un asistente de IA
+
+Puede contestar, preparar presupuestos y organizar citas con tus datos y tus herramientas conectadas. No puede inventar, dar consejo profesional ni garantizar resultados.
+
+## La idea clave
+
+Un asistente de IA para un negocio no «sabe» tu negocio por arte de magia. Responde con la información y las reglas que se le dan, y usa las herramientas que se le conectan. Todo lo que queda fuera debería pasar a una persona. Entender esto evita la mayor parte de las decepciones.
+
+## Lo que sí puede hacer Api
+
+Según el pack, las conexiones y el alcance acordado:
+
+- Atender consultas por WhatsApp Business, Telegram y correo; Instagram y Facebook según el plan y la configuración.
+
+- Explicar servicios, precios, horarios y condiciones facilitados por el negocio.
+
+- Preparar y enviar presupuestos con las tarifas y reglas aprobadas.
+
+- Recibir solicitudes de cita y gestionar cambios, cancelaciones y recordatorios con el calendario conectado y probado.
+
+- Entender notas de voz, resumirlas y responder en el idioma del cliente cuando la configuración lo permite.
+
+- Preparar promociones y enviarlas a quien ha dado su consentimiento.
+
+- Preparar resúmenes de actividad y tareas pendientes.
+
+- Analizar reseñas, quejas y conversaciones que autorices para sugerir mejoras.
+
+## Lo que no puede o no debe hacer
+
+Aquí van los límites, sin letra pequeña.
+
+- Dar diagnósticos, consejo médico o valoraciones técnicas que requieren a un profesional.
+
+- Inventar precios, disponibilidad o condiciones que no se le han dado.
+
+- Garantizar ventas, reservas o una posición en Google.
+
+- Conectarse con cualquier programa sin comprobar antes que es compatible.
+
+- Enviar promociones a quien no las ha aceptado.
+
+- Decidir por ti en reclamaciones, excepciones o casos delicados.
+
+- Asegurar que Meta nunca aplicará restricciones a una cuenta.
+
+## Qué ocurre en la zona intermedia
+
+Muchas consultas no son un sí o un no claro. Un cliente pide un descuento, describe un problema raro o mezcla una cita con una queja. Lo correcto es que el asistente resuelva la parte que tiene reglas y derive el resto, explicando que le contestará una persona. La conversación te llega con el contexto.
+
+## Se puede equivocar
+
+Cualquier sistema de IA puede interpretar mal un mensaje. Por eso se limitan las fuentes a la información aprobada, se fijan casos de derivación y se prueban respuestas, precios y reglas antes de activar. Después conviene revisar conversaciones de vez en cuando y corregir lo que haga falta.
+
+## Qué tienes que poner tú
+
+El resultado depende mucho de lo que facilites: una lista de servicios y precios al día, horarios reales, las preguntas que más te hacen, tu tono y qué casos quieres atender personalmente. Y alguien que mire las derivaciones; un asistente que deriva a un buzón que nadie lee no ayuda.
+
+## Cómo comprobarlo antes de pagar
+
+Prueba la demo gratuita de la portada con el nombre de tu negocio y hazle preguntas difíciles: un precio que no exista, una queja, una duda profesional. La demo es orientativa y usa información pública; en el servicio contratado el asistente se configura con tus datos y se revisa en dos rondas antes de ponerlo en línea.
+
+## Cuánto cuesta
+
+Los packs de Api parten de 499 € de implantación y 85 €/mes, IVA incluido y sin permanencia. Empresa son 790 € y 159 €/mes, y Pyme 1.290 € y 299 €/mes.
+
+## Preguntas frecuentes
+
+**¿Puede un asistente de IA contestar de todo?**
+
+No. Contesta con la información y reglas que se le dan y deriva lo que queda fuera.
+
+**¿Puede cobrar?**
+
+Puede enviar enlaces de pago si se acuerdan con tu negocio. Las condiciones se definen en cada proyecto.
+
+**¿Puede hacer llamadas?**
+
+No contamos las llamadas entre las funciones incluidas: los canales descritos son de mensajería y correo.
+
+**¿Aprende solo?**
+
+Se actualiza con la información que le vas enseñando. No debe cambiar por su cuenta tus precios ni tus reglas.
+
+**¿Qué hace cuando alguien está enfadado?**
+
+Las reclamaciones y situaciones delicadas se pasan a una persona.
+
+**¿Funciona en varios idiomas?**
+
+Puede atender en el idioma del cliente cuando la configuración lo permite, con resumen en español.
+
+**¿Puedo apagarlo?**
+
+Sí. No hay permanencia y, si cancelas, conservas tu cuenta y la guía; Api deja de operar al finalizar el servicio.
+
+## Más preguntas, bien explicadas
+
+Cuánto cuesta un chatbot de WhatsAppAPI oficial o WhatsApp BusinessCómo automatizar citas por WhatsAppAsistente de IA o recepcionistaRGPD y asistentes de IACómo preparar tu negocio para un asistente de IAQué información necesita un asistente de IA
+
+---
+Fuente: https://www.apibusiness.app/rgpd-asistentes-ia.html
+
+# RGPD y asistentes de IA que atienden a tus clientes
+
+Tu negocio sigue siendo responsable de los datos de sus clientes. Antes de activar un asistente necesitas contrato de encargado, información clara y reglas sobre qué datos se piden.
+
+## Qué normas entran en juego
+
+Cuando un asistente de IA atiende a tus clientes trata datos personales: al menos su teléfono y lo que escriben. Se aplica el Reglamento General de Protección de Datos (RGPD). Además, el Reglamento europeo de Inteligencia Artificial prevé que las personas sepan cuándo están interactuando con una IA, y la normativa española de comunicaciones comerciales regula el envío de promociones.
+
+Esta página es información general para orientarte. No es asesoramiento legal: revisa tu caso con tu asesor o delegado de protección de datos.
+
+## Quién es responsable de qué
+
+Normalmente tu negocio es el responsable del tratamiento: decide para qué se usan los datos de sus clientes. El proveedor del asistente actúa como encargado del tratamiento y los trata siguiendo tus instrucciones. En APIbusiness el servicio opera bajo contrato de Encargado del Tratamiento conforme al RGPD.
+
+Ese contrato no te quita tus obligaciones: sigues teniendo que informar a tus clientes, tener una base legal y atender sus derechos.
+
+## Qué deberías tener antes de activarlo
+
+Una lista práctica para no empezar a ciegas.
+
+- Contrato de encargado del tratamiento firmado.
+
+- Política de privacidad actualizada que mencione el asistente y los proveedores que intervienen.
+
+- Decidido qué datos puede pedir el asistente y cuáles no.
+
+- Plazos de conservación y forma de borrar a petición del cliente.
+
+- Consentimiento registrado para promociones y baja sencilla.
+
+- Una persona responsable de las derivaciones y de las solicitudes de derechos.
+
+## Avisar de que es una IA
+
+Api indica en su primer mensaje que es una inteligencia artificial y el cliente puede pedir hablar con una persona en cualquier momento. No conviene disfrazar al asistente de empleado.
+
+## Datos sensibles
+
+La salud, entre otras categorías, tiene una protección reforzada. En clínicas, farmacias o terapias, el asistente debe limitarse a lo administrativo y derivar lo clínico. No pidas por chat más datos de los necesarios para dar una cita o responder. Puede hacer falta una evaluación de impacto: pregúntalo a tu asesor antes de empezar.
+
+## Dónde van los datos
+
+En un servicio así intervienen proveedores de alojamiento, mensajería, correo, inteligencia artificial y hojas de cálculo. Algunos pueden estar fuera de la Unión Europea, y la transferencia debe apoyarse en una decisión de adecuación o en cláusulas contractuales tipo. Nuestro servidor está en Canadá, país con decisión de adecuación de la Comisión Europea.
+
+WhatsApp explica que los mensajes están cifrados de extremo a extremo durante el envío; el tratamiento posterior depende de las herramientas conectadas y de su configuración.
+
+## La demo de nuestra web es otra cosa
+
+La demo gratuita pide nombre, negocio, correo, móvil y enlaces públicos para prepararla, y los borra a los 3 meses si no seguimos en contacto ni hay contrato. Las preguntas que escribes en ella las responde una inteligencia artificial externa que puede conservarlas y usarlas para mejorar, así que no escribas datos personales. Esto no describe el servicio contratado, cuyo alcance se acuerda por contrato.
+
+## Preguntas para tu proveedor
+
+Pide respuesta por escrito: qué proveedores intervienen y dónde están, si los datos se usan para entrenar modelos, cuánto se conservan, cómo se borran, qué pasa si hay una brecha de seguridad y qué ocurre con la información cuando se termina el contrato.
+
+## Preguntas frecuentes
+
+**¿Necesito el consentimiento del cliente para que le conteste una IA?**
+
+Depende de la base legal aplicable a tu caso. Sí debes informarle. Para enviar promociones se necesita consentimiento. Consúltalo con tu asesor.
+
+**¿Quién es el responsable de los datos?**
+
+Por regla general tu negocio es el responsable y el proveedor el encargado del tratamiento.
+
+**¿Dónde está vuestro servidor?**
+
+En Canadá, país con decisión de adecuación de la Comisión Europea. Otros proveedores pueden estar fuera de la Unión Europea con las garantías correspondientes.
+
+**¿Puede un cliente pedir que borren sus datos?**
+
+Sí, el RGPD reconoce ese derecho con sus condiciones. Puede escribirnos a info@apibusiness.app y tu negocio debe atenderlo.
+
+**¿Vendéis los datos?**
+
+No vendemos los datos.
+
+**¿Se guardan los audios?**
+
+Cuando nos escriben a nosotros, las notas de voz se pasan a texto y no guardamos el audio. En cada proyecto se acuerda el tratamiento.
+
+**¿Dónde puedo reclamar?**
+
+Ante la Agencia Española de Protección de Datos.
+
+## Más preguntas, bien explicadas
+
+Cuánto cuesta un chatbot de WhatsAppAPI oficial o WhatsApp BusinessCómo automatizar citas por WhatsAppAsistente de IA o recepcionistaQué puede y qué no puede hacer una IACómo preparar tu negocio para un asistente de IAQué información necesita un asistente de IA
+
+---
+Fuente: https://www.apibusiness.app/preparar-negocio-asistente-ia-whatsapp.html
+
+# Cómo preparar tu negocio para un asistente de IA en WhatsApp
+
+Antes de activar nada, conviene tener claras seis cosas. Con esta lista sabes qué decidir tú y qué se resuelve al configurar.
+
+## 1. Qué número de WhatsApp vas a usar
+
+Lo primero es saber desde qué número atiendes hoy y si lo usas también para asuntos personales. La prioridad es conservar el número que tus clientes ya conocen; qué opciones de conexión admite tu configuración se revisa caso por caso, y Meta puede aplicar sus propias condiciones. Si mezclas uso personal y profesional, conviene decidir cómo separarlos.
+
+## 2. Qué quieres que conteste y qué no
+
+Haz dos listas cortas. En la primera, lo que se repite cada semana: horarios, dirección, servicios, cómo se pide una cita. En la segunda, lo que debe pasar siempre a una persona: quejas, precios que dependen de una valoración, decisiones, cualquier cosa delicada.
+
+Un asistente funciona mejor con pocas reglas claras que con muchas ambiguas.
+
+## 3. Qué información tienes por escrito
+
+El asistente solo puede contestar con lo que le des. Reúne, aunque sea en un documento sencillo:
+
+- Servicios y, si tienen tarifa cerrada, su precio.
+
+- Horarios, días cerrados y dónde estáis.
+
+- Preguntas que te hacen siempre, con tu respuesta.
+
+- Cómo se cambia o se cancela una cita.
+
+- El tono con el que te gusta hablar a tus clientes.
+
+## 4. Cómo gestionas hoy las citas
+
+Si usas un calendario, apunta cuál, quién lo mantiene y qué reglas sigues: duración de cada servicio, margen entre citas, antelación mínima. La conexión con el calendario se acuerda y se prueba antes de confirmarla; hasta entonces el asistente solo recoge solicitudes.
+
+## 5. Quién recibe lo que el asistente deriva
+
+Decide quién ve las consultas derivadas y en qué horario. Un asistente que deriva a nadie es peor que no tenerlo. En una microempresa suele ser la propia persona titular, con un aviso en el móvil.
+
+## 6. Cómo se prueba antes de activar
+
+Antes de ponerlo en línea se hacen rondas de prueba contigo: respuestas, precios, reglas y derivaciones. El asistente no se activa sin tu visto bueno. Prueba también lo incómodo: un mensaje de queja, una pregunta que no sabe, un precio que no existe.
+
+Los clientes ven desde el primer mensaje que hablan con una IA y pueden pedir una persona en cualquier momento.
+
+## Y la privacidad
+
+Piensa qué datos de tus clientes llegarán por WhatsApp y cuáles no deberías pedir por mensajería. El servicio opera bajo contrato de Encargado del Tratamiento conforme al RGPD y tú mantienes tus obligaciones como responsable. Esta guía es información general, no asesoramiento legal.
+
+## Preguntas frecuentes
+
+**¿Tengo que cambiar mi número de WhatsApp?**
+
+No necesariamente. Se revisa cómo lo tienes configurado y qué opciones de conexión admite, y se te explican antes de decidir.
+
+**¿Cuánto tiempo hay que dedicarle?**
+
+Lo que tardes en reunir la información de tu negocio y revisar dos rondas de prueba. Te acompañamos en todo el proceso.
+
+**¿Qué pasa si no tengo calendario digital?**
+
+El asistente puede recoger solicitudes de cita y avisarte; la confirmación automática necesita un calendario conectado, autorizado y probado.
+
+**¿Se activa solo?**
+
+No. No se pone en línea sin tu visto bueno.
+
+## Más preguntas, bien explicadas
+
+Cuánto cuesta un chatbot de WhatsAppAPI oficial o WhatsApp BusinessCómo automatizar citas por WhatsAppAsistente de IA o recepcionistaRGPD y asistentes de IAQué puede y qué no puede hacer una IA
+
+---
+Fuente: https://www.apibusiness.app/que-informacion-necesita-un-asistente-ia.html
+
+# Qué información necesita un asistente de IA para responder bien
+
+Un asistente de IA no adivina tu negocio: contesta con lo que le das. Esta guía explica qué datos conviene darle, cuáles no, y qué ocurre cuando falta uno.
+
+## El asistente contesta con tu información, no con la suya
+
+Un asistente de atención bien configurado no inventa precios ni horarios: usa los que tu negocio ha aprobado. Por eso la calidad de sus respuestas depende de la calidad de la ficha que se prepara al empezar.
+
+## Lo imprescindible
+
+- Qué ofreces: servicios o productos, con su descripción corta.
+
+- Precios, solo los que tengan una tarifa cerrada; los que dependen de una valoración se dejan como «según valoración».
+
+- Horarios, días cerrados y ubicación.
+
+- Cómo se pide, cambia o cancela una cita.
+
+- Las diez preguntas que más te hacen, con tu respuesta.
+
+## Lo que mejora las respuestas
+
+- El tono: cercano, formal, con o sin tuteo.
+
+- Qué no debe decir nunca (por ejemplo, consejo médico o legal).
+
+- Casos tipo con su solución: un cambio de cita, una reclamación, un presupuesto.
+
+- Quién debe recibir cada tipo de consulta derivada.
+
+## Qué pasa cuando falta un dato
+
+Si el asistente no tiene un dato, debe decirlo y pasar la consulta a una persona, no rellenar el hueco. Es una de las cosas que se comprueban en las pruebas: se le pregunta algo que no está en la ficha y se verifica que no se lo inventa.
+
+## Lo que no hace falta darle
+
+No necesita tus datos fiscales ni contraseñas. Los datos de clientes que llegan por mensajería se tratan según lo acordado y bajo contrato de Encargado del Tratamiento conforme al RGPD. Conviene no pedir por WhatsApp datos de salud o de otro tipo sensible que no hagan falta para la gestión. Esta guía es información general, no asesoramiento legal.
+
+## Mantenerla al día
+
+Cuando cambian tus precios, horarios o servicios, hay que actualizar la ficha. Una buena costumbre: revisarla cuando cambie algo y, si no cambia, una vez cada trimestre.
+
+## Preguntas frecuentes
+
+**¿Tengo que escribirlo todo desde cero?**
+
+No. Se parte de lo que ya tienes (web, tarifas, mensajes que sueles enviar) y se prepara un formulario rellenado para que lo corrijas.
+
+**¿Y si cambian mis precios?**
+
+Se actualiza la ficha y se comprueba en una prueba. El asistente solo da los precios aprobados.
+
+**¿Puede contestar sobre cosas que no le he dado?**
+
+No debería: sin dato, lo dice y avisa a una persona.
+
+**¿Cuánta información hace falta para empezar?**
+
+Lo imprescindible de la lista; el resto se mejora con el uso y las revisiones.
+
+## Más preguntas, bien explicadas
+
+Cuánto cuesta un chatbot de WhatsAppAPI oficial o WhatsApp BusinessCómo automatizar citas por WhatsAppAsistente de IA o recepcionistaRGPD y asistentes de IAQué puede y qué no puede hacer una IACómo preparar tu negocio para un asistente de IA
+
+---
+Fuente: https://www.apibusiness.app/asistente-ia-para-clinicas.html
+
+# Asistente de IA para clínicas y consultas en España
+
+Organiza consultas administrativas, solicitudes de cita y recordatorios mediante WhatsApp Business. Api se configura con tus reglas y deriva al personal sanitario cualquier pregunta clínica o decisión profesional.
+
+## La recepción no puede estar en todo
+
+En una clínica o consulta, buena parte de los mensajes son administrativos: horarios, dirección, si se atiende por las tardes, cómo preparar la visita o cómo cambiar una cita. Mientras la persona de recepción atiende en el mostrador o por teléfono, esos mensajes esperan.
+
+Api puede encargarse de esa parte administrativa por WhatsApp Business con la información que apruebe el centro, y dejar para el personal lo que de verdad requiere a una persona.
+
+## Una línea clara: nada de consejo clínico
+
+Api no diagnostica, no interpreta resultados, no recomienda tratamientos ni medicación y no valora síntomas. Cualquier pregunta clínica, de salud o que requiera criterio profesional se deriva al personal sanitario.
+
+Un asistente de mensajería no es un servicio de urgencias. En la configuración conviene dejar por escrito qué debe contestar ante una situación urgente, remitiendo al teléfono de emergencias o al de la clínica, y comprobarlo en las pruebas.
+
+## Citas y recordatorios
+
+Con el calendario conectado, autorizado y probado, Api puede recibir solicitudes de cita, confirmar las que encajan con la disponibilidad y las reglas de la consulta, gestionar cambios y cancelaciones y enviar recordatorios.
+
+- Qué tipos de visita se pueden pedir por mensaje y cuáles no.
+
+- Duración de cada visita y márgenes entre ellas.
+
+- Con cuánta antelación se admite un cambio o una cancelación.
+
+- Qué indicaciones administrativas se envían antes de la visita.
+
+- Quién recibe los casos derivados y en qué horario.
+
+## Datos de pacientes: lo mínimo necesario
+
+La información sobre la salud tiene una protección especial en el RGPD. Antes de empezar se define qué datos puede usar el asistente, con qué permisos y para qué. El servicio opera bajo contrato de Encargado del Tratamiento y cada clínica mantiene sus obligaciones como responsable del tratamiento.
+
+Recomendamos no pedir por mensajería datos de salud que no hagan falta para dar la cita, y consultar con vuestro delegado o asesor de protección de datos cómo informar a los pacientes. Esta página es información general, no asesoramiento legal.
+
+## Idiomas y notas de voz
+
+Api puede entender notas de voz y responder en el idioma del paciente cuando la configuración lo permite, con un resumen en español para el equipo. Si el audio no se entiende o falta contexto, la consulta pasa a una persona.
+
+## Correo y resúmenes para el equipo
+
+Con un buzón conectado y tu autorización, Api puede responder y enviar correos administrativos con las mismas reglas. Además puede preparar resúmenes diarios, o con la frecuencia acordada, con las citas, los cambios y las solicitudes pendientes, para que el equipo empiece el día sabiendo qué requiere atención.
+
+## Presupuestos de servicios con precio definido
+
+Si la clínica tiene servicios con tarifa cerrada, Api puede preparar y enviar el presupuesto con esas condiciones. Los que dependan de una valoración profesional se quedan en manos del equipo, sin cifras orientativas inventadas.
+
+## Cómo se pone en marcha, paso a paso
+
+No necesitas saber de tecnología. Nos cuentas cómo trabajas y montamos el asistente contigo. Api no se pone en línea sin tu visto bueno.
+
+- Conocemos tu negocio: servicios, tarifas, horarios, preguntas habituales y tono de atención.
+
+- Decidimos contigo qué puede resolver Api y qué debe pasar siempre a una persona.
+
+- Configuramos el asistente y conectamos solo las herramientas acordadas y autorizadas.
+
+- Primera ronda de revisión: recibes un formulario ya rellenado con tus datos para corregirlo.
+
+- Segunda ronda: probamos juntos respuestas, precios, reglas y derivaciones antes de activarlo.
+
+## Qué pack encaja con tu negocio
+
+Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, citas y recordatorios, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
+
+- Autónomo: para quien atiende personalmente a sus clientes. Un usuario de atención y respuesta de soporte en un máximo de 24 horas.
+
+- Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas y CRM ligero según la configuración acordada.
+
+- Pyme: para equipos más grandes. Hasta cinco usuarios de atención, atención prioritaria y herramientas de equipo según el alcance.
+
+## Ejemplo de conversación
+
+ClienteHola, quería pedir una primera visita. ¿Atendéis por las tardes?
+
+ApiHola, soy Api, el asistente de IA de la consulta Ejemplo. Sí, hay consulta de lunes a jueves por la tarde. ¿Te viene bien el miércoles a las 17:00 o a las 18:30?
+
+ClienteEl miércoles a las 17:00. Llevo dos días con dolor, ¿qué me tomo?
+
+ApiNo puedo darte indicaciones sobre medicación ni sobre síntomas. Aviso al personal de la consulta para que te contacte. Si es urgente o empeora, llama al 112.
+
+ClienteVale, gracias.
+
+ApiDejo pedida la cita del miércoles a las 17:00 y la derivación al equipo.
+
+Conversación ficticia de ejemplo. Lo que Api puede hacer en tu negocio depende del plan y de las conexiones acordadas.
+
+## Preguntas frecuentes
+
+**¿Puede responder consultas médicas o recomendar tratamientos?**
+
+No. Api ayuda con información administrativa aprobada. Las preguntas clínicas, diagnósticos, tratamientos y decisiones sanitarias se derivan al personal profesional.
+
+**¿Puede organizar citas por WhatsApp?**
+
+Puede recibir solicitudes y coordinarse con un calendario conectado, autorizado y probado, siguiendo las reglas de la clínica.
+
+**¿Cómo se trata la información personal?**
+
+La configuración define qué información se utiliza, con qué permisos y para qué. El servicio opera bajo contrato de Encargado del Tratamiento conforme al RGPD y cada clínica mantiene sus responsabilidades como responsable.
+
+**¿El paciente sabe que habla con una IA?**
+
+Sí. Api lo indica en su primer mensaje y se puede pedir hablar con una persona en cualquier momento.
+
+**¿Sustituye a la persona de recepción?**
+
+No. Quita parte de las consultas repetitivas. Las situaciones delicadas, las dudas y las decisiones siguen siendo del equipo.
+
+**¿Se conecta con el programa de la clínica?**
+
+Hay que revisarlo: comprobamos el programa, los accesos y las opciones antes de confirmar cualquier conexión.
+
+**¿Qué pasa si supero los mensajes del pack?**
+
+Se cuentan los mensajes de atención entregados, no las conversaciones. Si superas el límite puedes ampliar en bloques de 1.000 mensajes por 25 €/mes. Las campañas y plantillas con coste especial se informan aparte.
+
+**¿Podemos probarlo antes de decidir?**
+
+Sí, con la demo gratuita de la portada, que usa información pública del centro. No escribas en ella datos de pacientes.
+
+Planes con IVA incluido y sin permanencia: Autónomo, 499 € de implantación y 85 €/mes (hasta 1.000 mensajes estándar de WhatsApp al mes); Empresa, 790 € y 159 €/mes (hasta 1.500); Pyme, 1.290 € y 299 €/mes (hasta 2.000). El precio final y las integraciones se acuerdan según el alcance.
+
+## Más preguntas, bien explicadas
+
+Cuánto cuesta un chatbot de WhatsAppAPI oficial o WhatsApp BusinessCómo automatizar citas por WhatsAppAsistente de IA o recepcionistaRGPD y asistentes de IAQué puede y qué no puede hacer una IACómo preparar tu negocio para un asistente de IAQué información necesita un asistente de IA
+
+---
+Fuente: https://www.apibusiness.app/asistente-ia-para-peluquerias-y-estetica.html
+
+# IA para peluquerías y centros de estética
+
+Atiende consultas de WhatsApp Business, organiza solicitudes de cita y ayuda a mantener activa la agenda. Api se adapta a los servicios, horarios y forma de trabajar de tu salón.
+
+## Descubre Api para peluquerías y centros de estética
+
+Mira cómo Api puede ayudar a atender las consultas de tu negocio.
+
+Al reproducir el vídeo, se conectará con YouTube. Ver también en YouTube.
+
+## El problema de contestar con las manos ocupadas
+
+En un salón de peluquería o en un centro de estética, los mensajes llegan justo cuando no se pueden contestar: con un tinte puesto, en mitad de un masaje o al cerrar la caja. Las preguntas se repiten mucho: si hay hueco el sábado, cuánto cuesta un corte con mechas, si se puede cambiar la hora o hasta qué hora se atiende.
+
+Api recibe esos mensajes por WhatsApp Business y responde con la información que tú has aprobado. Tú sigues atendiendo a quien tienes delante y revisas después lo que ha quedado pendiente.
+
+## Lo que Api puede hacer en tu salón
+
+Las funciones concretas se acuerdan contigo según el pack y las herramientas que conectes.
+
+- Contestar sobre servicios, duración orientativa, precios, horarios y cómo llegar, con los datos que facilites.
+
+- Recibir solicitudes de cita y, con Google Calendar conectado, autorizado y probado, confirmar las que encajan con tu disponibilidad y tus reglas.
+
+- Gestionar cambios y cancelaciones y enviar recordatorios.
+
+- Ofrecer huecos que queden libres a clientes que hayan aceptado recibir avisos.
+
+- Entender notas de voz y responder en el idioma del cliente cuando la configuración lo permite.
+
+- Preparar y enviar presupuestos de servicios con precio definido, por ejemplo un pack de novia con las condiciones que tú marques.
+
+## Lo que no hace, a propósito
+
+Api no valora una piel, un cabello ni un tratamiento. Si alguien pregunta si un producto le conviene, si puede teñirse tras una reacción o si un tratamiento es adecuado para su caso, la conversación pasa a una persona profesional de tu equipo.
+
+Tampoco inventa precios ni disponibilidad. Cuando falta un dato, lo dice y te avisa para que contestes tú. Las reclamaciones y los casos especiales también te llegan a ti, con el contexto de la conversación.
+
+## Cancelaciones y huecos libres
+
+Una cancelación de última hora suele quedarse sin cubrir porque nadie tiene tiempo de escribir a la lista de espera. Con el calendario conectado, Api puede avisar a las personas interesadas que hayan dado su consentimiento y coger la primera respuesta que encaje con tus reglas. No garantizamos que el hueco se llene: depende de tus clientes.
+
+## Promociones sin molestar
+
+Puedes contarle a la IA qué promoción quieres lanzar y te ayuda a ordenar la idea y a preparar el mensaje. Solo se envía a clientes interesados: en WhatsApp hace falta su consentimiento previo y en correo se respetan las preferencias y las bajas. Las plantillas promocionales de WhatsApp pueden tener un coste aparte, que se explica antes.
+
+## Tu número de siempre y tus herramientas
+
+La prioridad es que conserves el número que tus clientes ya conocen. Trabajamos con la API oficial de WhatsApp Business de Meta y revisamos contigo las opciones compatibles. Si usas ese número también para temas personales, te ayudamos a separarlos. Las integraciones con Booksy, Fresha y Treatwell están en desarrollo: revisamos cada caso antes de confirmar nada.
+
+## Cómo se pone en marcha, paso a paso
+
+No necesitas saber de tecnología. Nos cuentas cómo trabajas y montamos el asistente contigo. Api no se pone en línea sin tu visto bueno.
+
+- Conocemos tu negocio: servicios, tarifas, horarios, preguntas habituales y tono de atención.
+
+- Decidimos contigo qué puede resolver Api y qué debe pasar siempre a una persona.
+
+- Configuramos el asistente y conectamos solo las herramientas acordadas y autorizadas.
+
+- Primera ronda de revisión: recibes un formulario ya rellenado con tus datos para corregirlo.
+
+- Segunda ronda: probamos juntos respuestas, precios, reglas y derivaciones antes de activarlo.
+
+## Qué pack encaja con tu negocio
+
+Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, citas y recordatorios, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
+
+- Autónomo: para quien atiende personalmente a sus clientes. Un usuario de atención y respuesta de soporte en un máximo de 24 horas.
+
+- Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas y CRM ligero según la configuración acordada.
+
+- Pyme: para equipos más grandes. Hasta cinco usuarios de atención, atención prioritaria y herramientas de equipo según el alcance.
+
+## Ejemplo de conversación
+
+ClienteHola, ¿tenéis hueco el viernes para cortar y color?
+
+ApiHola, soy Api, el asistente de IA del salón Ejemplo. Para corte y color hacen falta unas dos horas. El viernes veo libre a las 10:00 y a las 16:30. ¿Cuál te viene mejor?
+
+ClienteA las 16:30. ¿Cuánto sería?
+
+ApiSegún la tarifa del salón, corte y color desde 55 € (precio de ejemplo). ¿Me dices tu nombre para dejar la cita?
+
+ClienteMarta Prueba. Y una cosa: el último tinte me picó mucho, ¿me puedo teñir?
+
+ApiGracias, Marta. Eso no puedo valorarlo yo: se lo paso a una profesional del salón para que te conteste antes de la cita.
+
+Conversación ficticia de ejemplo. Lo que Api puede hacer en tu negocio depende del plan y de las conexiones acordadas.
+
+## Preguntas frecuentes
+
+**¿Puede organizar citas desde WhatsApp?**
+
+Sí. Recibe solicitudes y se coordina con Google Calendar conectado, autorizado y probado. Las confirmaciones, cambios y recordatorios siguen las reglas de tu salón.
+
+**¿Puedo conservar el número que ya usan mis clientes?**
+
+Es nuestra prioridad. Revisamos tu configuración y las opciones de la API oficial de Meta. Nos esforzamos por reducir riesgos, sin prometer que Meta nunca pueda aplicar restricciones.
+
+**¿Funciona con Booksy, Fresha o Treatwell?**
+
+Estamos trabajando para ampliar esas conexiones. Revisamos las opciones de cada plataforma, los permisos y el alcance antes de confirmar una integración.
+
+**¿Contesta fuera del horario del salón?**
+
+Sí, responde por WhatsApp a cualquier hora con la información y el tono de tu negocio, y te pasa lo que requiera una persona.
+
+**¿Puede recomendar un tratamiento?**
+
+No valora si un tratamiento es adecuado para una persona. Esas consultas se derivan a tu equipo.
+
+**¿Sabrá el cliente que habla con una IA?**
+
+Sí. Api lo dice en su primer mensaje y el cliente puede pedir hablar con una persona en cualquier momento.
+
+**¿Qué pasa si supero los mensajes del pack?**
+
+Se cuentan los mensajes de atención entregados, no las conversaciones. Si superas el límite puedes ampliar en bloques de 1.000 mensajes por 25 €/mes. Las campañas y plantillas con coste especial se informan aparte.
+
+**¿Puedo probarlo antes de contratar?**
+
+Sí. En la portada hay una demo gratuita en la que escribes el nombre de tu negocio y ves cómo respondería el asistente. Es orientativa y no confirma reservas.
+
+Planes con IVA incluido y sin permanencia: Autónomo, 499 € de implantación y 85 €/mes (hasta 1.000 mensajes estándar de WhatsApp al mes); Empresa, 790 € y 159 €/mes (hasta 1.500); Pyme, 1.290 € y 299 €/mes (hasta 2.000). El precio final y las integraciones se acuerdan según el alcance.
+
+## Más preguntas, bien explicadas
+
+Cuánto cuesta un chatbot de WhatsAppAPI oficial o WhatsApp BusinessCómo automatizar citas por WhatsAppAsistente de IA o recepcionistaRGPD y asistentes de IAQué puede y qué no puede hacer una IACómo preparar tu negocio para un asistente de IAQué información necesita un asistente de IA
+
+---
+Fuente: https://www.apibusiness.app/asistente-ia-para-talleres-mecanicos.html
+
+# Chatbot con IA para talleres mecánicos y presupuestos por WhatsApp
+
+Atiende consultas de clientes, organiza los datos del vehículo y prepara y envía presupuestos según los servicios y tarifas reales que apruebe el taller. Los precios se facilitan en el formulario inicial y el taller puede actualizarlos enseñando los cambios a Api. Las solicitudes incompletas o especiales y las decisiones que requieren criterio técnico se derivan al equipo.
+
+## El teléfono suena cuando estás debajo de un coche
+
+En un taller las consultas llegan a todas horas: cuánto cuesta el cambio de aceite, si hay hueco para la revisión antes de la ITV, si el coche ya está o cuánto saldrían las pastillas de freno. Contestar interrumpe la reparación, y no contestar hace que el cliente llame a otro.
+
+Api atiende esas consultas por WhatsApp Business, recoge los datos del vehículo y deja la solicitud ordenada para que tu equipo la vea cuando pueda.
+
+## Presupuestos con tus tarifas reales
+
+Api prepara y envía presupuestos con los servicios, precios y reglas que tú facilitas en el formulario inicial. Cuando cambian, se los enseñas y los mantiene al día. No calcula precios por su cuenta ni usa tarifas de otros talleres.
+
+Si la solicitud está incompleta, es especial o necesita ver el coche, no se inventa una cifra: pasa el caso al equipo con lo que ya ha recogido.
+
+- Matrícula o marca, modelo y año del vehículo.
+
+- Kilómetros aproximados y síntoma que describe el cliente.
+
+- Servicio que pide y cuándo le viene bien traer el coche.
+
+- Datos de contacto para responderle.
+
+## Citas, avisos y seguimiento
+
+Con un calendario conectado, autorizado y probado, Api puede recibir solicitudes de cita, confirmar las que encajan con tus reglas, gestionar cambios y enviar recordatorios. También reúne en un resumen las solicitudes, presupuestos y tareas pendientes, con la frecuencia que acordemos.
+
+La conexión con el programa de gestión del taller no se da por hecha: revisamos el programa, los accesos y las opciones disponibles antes de confirmarla. Sin esa conexión, Api no sabe en qué estado está una reparación y lo deriva a una persona.
+
+## Audios y clientes que no escriben
+
+Muchos clientes mandan una nota de voz explicando el ruido que hace el coche. Api puede entenderla, responder por WhatsApp con la información del taller y darte un resumen en español con los puntos clave, también si el audio llega en otro idioma. Si no se entiende bien o falta contexto, te la pasa.
+
+## Dónde decides tú
+
+El diagnóstico, la valoración técnica, las garantías y las reclamaciones son del taller. Api no dice qué avería tiene un coche ni promete plazos de entrega que no le hayas dado. Recoge, informa con lo aprobado y avisa.
+
+## Tu número de siempre
+
+La prioridad es que conserves el número que tus clientes ya tienen guardado. Trabajamos con la API oficial de WhatsApp Business de Meta y revisamos contigo la configuración, los permisos y las reglas de mensajería. Meta puede limitar cuentas por distintos motivos, así que no prometemos que nunca habrá restricciones.
+
+## Cómo se pone en marcha, paso a paso
+
+No necesitas saber de tecnología. Nos cuentas cómo trabajas y montamos el asistente contigo. Api no se pone en línea sin tu visto bueno.
+
+- Conocemos tu negocio: servicios, tarifas, horarios, preguntas habituales y tono de atención.
+
+- Decidimos contigo qué puede resolver Api y qué debe pasar siempre a una persona.
+
+- Configuramos el asistente y conectamos solo las herramientas acordadas y autorizadas.
+
+- Primera ronda de revisión: recibes un formulario ya rellenado con tus datos para corregirlo.
+
+- Segunda ronda: probamos juntos respuestas, precios, reglas y derivaciones antes de activarlo.
+
+## Qué pack encaja con tu negocio
+
+Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, citas y recordatorios, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
+
+- Autónomo: para quien atiende personalmente a sus clientes. Un usuario de atención y respuesta de soporte en un máximo de 24 horas.
+
+- Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas y CRM ligero según la configuración acordada.
+
+- Pyme: para equipos más grandes. Hasta cinco usuarios de atención, atención prioritaria y herramientas de equipo según el alcance.
+
+## Ejemplo de conversación
+
+ClienteBuenas, ¿cuánto cuesta cambiar el aceite y el filtro de un utilitario?
+
+ApiHola, soy Api, el asistente de IA del taller Ejemplo. Según la tarifa del taller, el cambio de aceite y filtro cuesta desde 69 € (precio de ejemplo). ¿Me dices marca, modelo y año?
+
+ClienteUn Modelo Prueba de 2018. También hace un ruido al frenar.
+
+ApiAnotado. El ruido al frenar tiene que revisarlo un mecánico, así que no te doy precio de eso todavía. ¿Te viene bien dejar el coche el martes por la mañana?
+
+ClienteSí, a las 9.
+
+ApiQueda pedida la cita del martes a las 9:00. El equipo la verá con la nota del ruido y te confirmará el presupuesto después de revisarlo.
+
+Conversación ficticia de ejemplo. Lo que Api puede hacer en tu negocio depende del plan y de las conexiones acordadas.
+
+## Preguntas frecuentes
+
+**¿Puede preparar y enviar presupuestos automáticamente?**
+
+Sí, con los precios y reglas que facilite el taller. Las solicitudes incompletas o especiales y las decisiones que requieren criterio técnico pasan al equipo.
+
+**¿Atiende WhatsApp con el taller cerrado?**
+
+Sí, responde a cualquier hora con la información que apruebes. Las reclamaciones, dudas técnicas y solicitudes incompletas se pasan a una persona.
+
+**¿Se integra con el programa de gestión de mi taller?**
+
+Revisamos el programa, los accesos y las opciones disponibles antes de confirmar la conexión. La integración y su alcance se acuerdan antes de empezar.
+
+**¿Puede decirle al cliente qué avería tiene?**
+
+No. El diagnóstico lo hace el taller. Api recoge el síntoma y los datos para que tu equipo lo valore.
+
+**¿Cómo actualizo los precios?**
+
+Se los facilitas a Api cuando cambian. Los presupuestos usan las tarifas y reglas que tengas aprobadas.
+
+**¿Sabrá el cliente que habla con una IA?**
+
+Sí. Api lo dice en su primer mensaje y el cliente puede pedir hablar con una persona en cualquier momento.
+
+**¿Qué pasa si supero los mensajes del pack?**
+
+Se cuentan los mensajes de atención entregados, no las conversaciones. Si superas el límite puedes ampliar en bloques de 1.000 mensajes por 25 €/mes. Las campañas y plantillas con coste especial se informan aparte.
+
+**¿Puedo probarlo antes de contratar?**
+
+Sí. La demo gratuita de la portada muestra cómo respondería con la información pública de tu negocio. Es orientativa.
+
+Planes con IVA incluido y sin permanencia: Autónomo, 499 € de implantación y 85 €/mes (hasta 1.000 mensajes estándar de WhatsApp al mes); Empresa, 790 € y 159 €/mes (hasta 1.500); Pyme, 1.290 € y 299 €/mes (hasta 2.000). El precio final y las integraciones se acuerdan según el alcance.
+
+## Más preguntas, bien explicadas
+
+Cuánto cuesta un chatbot de WhatsAppAPI oficial o WhatsApp BusinessCómo automatizar citas por WhatsAppAsistente de IA o recepcionistaRGPD y asistentes de IAQué puede y qué no puede hacer una IACómo preparar tu negocio para un asistente de IAQué información necesita un asistente de IA
+
+---
+Fuente: https://www.apibusiness.app/asistente-ia-para-bicicletas-y-patinetes.html
+
+# IA para talleres de bicicletas y patinetes
+
+Atiende las consultas de WhatsApp, organiza solicitudes de reparación y prepara y envía presupuestos con los precios reales que facilitas en el formulario inicial y mantienes actualizados enseñándole a Api los cambios. Los casos incompletos o especiales pasan al equipo. Api se adapta a tu taller.
+
+## Descubre cómo Api ayuda a tu taller
+
+Conoce cómo un asistente de IA puede ayudarte a atender consultas, organizar citas y preparar y enviar presupuestos.
+
+Al reproducir el vídeo, se conectará con YouTube. Ver también en YouTube.
+
+## Consultas cortas que interrumpen el trabajo
+
+En un taller de bicicletas y patinetes llegan mensajes como estos: cuánto cuesta una puesta a punto, si se arreglan patinetes de cualquier marca, si hay recambio de una rueda o cuándo se puede dejar la bici. Cada uno son pocos minutos, pero cortan la reparación que tienes en el banco.
+
+Api responde por WhatsApp Business con la información que apruebes y ordena las solicitudes de reparación para que las revises cuando puedas.
+
+## Los datos que necesitas, sin ir y venir
+
+Puedes definir qué debe preguntar Api antes de pasarte un caso, y así no empiezas la conversación desde cero.
+
+- Si es bicicleta, bicicleta eléctrica o patinete.
+
+- Marca y modelo, si el cliente los sabe.
+
+- Qué le pasa: pinchazo, frenos, cambio, batería, ruido u otro.
+
+- Una foto o una nota de voz, que el equipo podrá revisar.
+
+- Cuándo le viene bien traerlo.
+
+## Presupuestos para reparaciones habituales
+
+Api prepara y envía presupuestos con tus tarifas y reglas, facilitadas en el formulario inicial y actualizadas por el taller. Las piezas con precio y condiciones definidos pueden incluirse. Lo que necesite ver el vehículo, como un fallo eléctrico o un cuadro dañado, pasa al equipo sin cifra inventada.
+
+## Citas y temporada alta
+
+Con un calendario conectado y autorizado, Api puede ayudar a coordinar solicitudes de cita según tu forma de trabajar, gestionar cambios y enviar recordatorios. En primavera y verano, cuando todo el mundo saca la bici a la vez, tener las solicitudes ordenadas evita que alguna se pierda entre mensajes.
+
+También puede preparar resúmenes con las solicitudes, presupuestos y tareas pendientes, con la frecuencia que acordemos.
+
+## Avisos a quien lo ha pedido
+
+Si quieres anunciar la revisión de primavera, Api te ayuda a preparar el mensaje y a enviarlo a los clientes interesados. En WhatsApp hace falta su consentimiento previo, y en correo se respetan las bajas. Las plantillas promocionales pueden tener un coste aparte, que se informa antes.
+
+## Lo que se queda en tu banco
+
+El diagnóstico, la seguridad del vehículo, las garantías del fabricante y las reclamaciones son cosa tuya. Api no asegura que una batería tenga arreglo ni promete fechas de entrega que no le hayas dado.
+
+## Visitantes y clientes de fuera
+
+Si te escriben en otro idioma, Api puede responder en ese idioma cuando la configuración lo permite y dejarte el resumen en español. Lo mismo con los audios: los entiende, contesta con tu información y te resume lo importante.
+
+## Tu número y tus herramientas
+
+La prioridad es mantener el número que tus clientes ya conocen, usando la API oficial de WhatsApp Business de Meta. Si usas un programa para las órdenes de reparación, revisamos la compatibilidad y los permisos antes de prometer ninguna conexión.
+
+## Cómo se pone en marcha, paso a paso
+
+No necesitas saber de tecnología. Nos cuentas cómo trabajas y montamos el asistente contigo. Api no se pone en línea sin tu visto bueno.
+
+- Conocemos tu negocio: servicios, tarifas, horarios, preguntas habituales y tono de atención.
+
+- Decidimos contigo qué puede resolver Api y qué debe pasar siempre a una persona.
+
+- Configuramos el asistente y conectamos solo las herramientas acordadas y autorizadas.
+
+- Primera ronda de revisión: recibes un formulario ya rellenado con tus datos para corregirlo.
+
+- Segunda ronda: probamos juntos respuestas, precios, reglas y derivaciones antes de activarlo.
+
+## Qué pack encaja con tu negocio
+
+Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, citas y recordatorios, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
+
+- Autónomo: para quien atiende personalmente a sus clientes. Un usuario de atención y respuesta de soporte en un máximo de 24 horas.
+
+- Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas y CRM ligero según la configuración acordada.
+
+- Pyme: para equipos más grandes. Hasta cinco usuarios de atención, atención prioritaria y herramientas de equipo según el alcance.
+
+## Ejemplo de conversación
+
+ClienteHola, tengo un patinete que no carga. ¿Lo miráis?
+
+ApiHola, soy Api, el asistente de IA del taller Ejemplo. Sí, revisamos patinetes. ¿Qué marca y modelo es? ¿Se enciende la luz del cargador?
+
+ClienteModelo Prueba, y no se enciende.
+
+ApiAnotado. Un fallo de carga tiene que verlo el técnico, así que no puedo darte precio de la reparación todavía. La revisión inicial es de 15 € (precio de ejemplo). ¿Lo traes mañana?
+
+ClienteSí, por la tarde.
+
+ApiQueda pedida la entrega mañana por la tarde. El taller te dirá el presupuesto después de revisarlo.
+
+Conversación ficticia de ejemplo. Lo que Api puede hacer en tu negocio depende del plan y de las conexiones acordadas.
+
+## Preguntas frecuentes
+
+**¿Puede preparar presupuestos para reparar bicicletas y patinetes?**
+
+Sí, con tus tarifas reales y las reglas que marques. Las solicitudes incompletas o especiales y las que requieren criterio técnico pasan al taller.
+
+**¿Puede ayudar a organizar las citas?**
+
+Sí. Recibe solicitudes y, con el calendario conectado, autorizado y probado, ayuda a coordinarlas según tus reglas.
+
+**¿Puedo conservar mi número de WhatsApp?**
+
+Es nuestra prioridad. Revisamos la configuración y las opciones de conexión para tu caso.
+
+**¿Contesta cuando el taller está cerrado?**
+
+Sí, a cualquier hora, con la información que apruebes, y te deja pendiente lo que necesite una persona.
+
+**¿Sabe si tengo una pieza en el almacén?**
+
+Solo si esa información está disponible a través de una conexión acordada y probada. Si no, la consulta pasa al taller.
+
+**¿Sabrá el cliente que habla con una IA?**
+
+Sí. Api lo dice en su primer mensaje y el cliente puede pedir hablar con una persona en cualquier momento.
+
+**¿Qué pasa si supero los mensajes del pack?**
+
+Se cuentan los mensajes de atención entregados, no las conversaciones. Si superas el límite puedes ampliar en bloques de 1.000 mensajes por 25 €/mes. Las campañas y plantillas con coste especial se informan aparte.
+
+**¿Puedo probarlo antes de contratar?**
+
+Sí. La demo gratuita de la portada enseña cómo respondería con la información pública de tu taller.
+
+Planes con IVA incluido y sin permanencia: Autónomo, 499 € de implantación y 85 €/mes (hasta 1.000 mensajes estándar de WhatsApp al mes); Empresa, 790 € y 159 €/mes (hasta 1.500); Pyme, 1.290 € y 299 €/mes (hasta 2.000). El precio final y las integraciones se acuerdan según el alcance.
+
+## Más preguntas, bien explicadas
+
+Cuánto cuesta un chatbot de WhatsAppAPI oficial o WhatsApp BusinessCómo automatizar citas por WhatsAppAsistente de IA o recepcionistaRGPD y asistentes de IAQué puede y qué no puede hacer una IACómo preparar tu negocio para un asistente de IAQué información necesita un asistente de IA
+
+---
+Fuente: https://www.apibusiness.app/asistente-ia-para-clinicas-veterinarias.html
+
+# Asistente de IA para clínicas veterinarias
+
+Organiza consultas administrativas, solicitudes de cita y recordatorios mediante WhatsApp Business. Api se configura con las reglas de tu clínica y deriva al equipo veterinario cualquier duda sobre la salud de un animal.
+
+## Los mensajes llegan mientras estás en consulta
+
+En una clínica veterinaria buena parte de los mensajes son repetidos: horarios, si se atiende sin cita, cómo pedir una vacunación o un control, cuánto dura una visita o cómo cambiar una cita. Mientras el equipo atiende en consulta o en quirófano, esos mensajes esperan.
+
+Api puede encargarse de esa parte administrativa por WhatsApp Business con la información que apruebe la clínica y dejar para el equipo lo que de verdad necesita a una persona.
+
+## Una línea clara: nada de consejo veterinario
+
+Api no diagnostica, no valora síntomas, no recomienda tratamientos ni dosis de medicación y no dice si algo es o no urgente. Cualquier pregunta sobre la salud de un animal se deriva al equipo veterinario.
+
+Un asistente de mensajería no es un servicio de urgencias. Conviene dejar por escrito qué debe contestar cuando alguien describe una situación que parece urgente, remitiendo al teléfono de la clínica o al servicio de urgencias veterinarias que uséis, y comprobarlo en las pruebas.
+
+## Citas y recordatorios
+
+Con el calendario conectado, autorizado y probado, Api puede recibir solicitudes de cita, confirmar las que encajan con la disponibilidad y las reglas de la clínica, gestionar cambios y cancelaciones y enviar recordatorios.
+
+- Qué tipos de visita se pueden pedir por mensaje (primera visita, revisión, vacunación) y cuáles se piden por teléfono.
+
+- Duración de cada visita y márgenes entre ellas.
+
+- Con cuánta antelación se admite un cambio o una cancelación.
+
+- Qué indicaciones administrativas se envían antes de la visita.
+
+- Quién recibe los casos derivados y en qué horario.
+
+## Datos de clientes y de sus animales
+
+Se trabaja con datos personales del tutor (nombre, teléfono) y datos de su animal. Antes de empezar se define qué datos puede usar el asistente, con qué permisos y para qué. El servicio opera bajo contrato de Encargado del Tratamiento conforme al RGPD y cada clínica mantiene sus obligaciones como responsable.
+
+Esta página es información general, no asesoramiento legal.
+
+## Presupuestos con precio definido
+
+Si la clínica tiene servicios con tarifa cerrada, Api puede preparar y enviar el presupuesto con esas condiciones. Los que dependan de una valoración veterinaria se quedan en manos del equipo, sin cifras orientativas inventadas.
+
+## Cómo se pone en marcha, paso a paso
+
+No necesitas saber de tecnología. Nos cuentas cómo trabajas y montamos el asistente contigo. Api no se pone en línea sin tu visto bueno.
+
+- Conocemos tu negocio: servicios, tarifas, horarios, preguntas habituales y tono de atención.
+
+- Decidimos contigo qué puede resolver Api y qué debe pasar siempre a una persona.
+
+- Configuramos el asistente y conectamos solo las herramientas acordadas y autorizadas.
+
+- Primera ronda de revisión: recibes un formulario ya rellenado con tus datos para corregirlo.
+
+- Segunda ronda: probamos juntos respuestas, precios, reglas y derivaciones antes de activarlo.
+
+## Qué pack encaja con tu negocio
+
+Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, citas y recordatorios, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
+
+- Autónomo: para quien atiende personalmente a sus clientes. Un usuario de atención y respuesta de soporte en un máximo de 24 horas.
+
+- Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas y CRM ligero según la configuración acordada.
+
+- Pyme: para equipos más grandes. Hasta cinco usuarios de atención, atención prioritaria y herramientas de equipo según el alcance.
+
+## Ejemplo de conversación
+
+ClienteHola, quería pedir hora para vacunar a mi perro. ¿Atendéis por las tardes?
+
+ApiHola, soy Api, el asistente de IA de la clínica Ejemplo. Sí, hay consulta de lunes a viernes por la tarde. ¿Te viene bien el jueves a las 17:30 o a las 18:15?
+
+ClienteEl jueves a las 17:30. Por cierto, hoy no quiere comer, ¿qué le doy?
+
+ApiNo puedo darte indicaciones sobre su salud ni sobre qué darle. Aviso al equipo veterinario para que te contacte. Si lo ves grave o empeora, llama ahora al teléfono de la clínica.
+
+ClienteVale, gracias.
+
+ApiDejo pedida la cita del jueves a las 17:30 y la derivación al equipo.
+
+Conversación ficticia de ejemplo. Lo que Api puede hacer en tu negocio depende del plan y de las conexiones acordadas.
+
+## Preguntas frecuentes
+
+**¿Puede responder consultas sobre la salud de un animal o recomendar tratamientos?**
+
+No. Api ayuda con información administrativa aprobada. Los síntomas, diagnósticos, tratamientos y dosis se derivan al equipo veterinario.
+
+**¿Puede organizar citas por WhatsApp?**
+
+Puede recibir solicitudes y coordinarse con un calendario conectado, autorizado y probado, siguiendo las reglas de la clínica.
+
+**¿El tutor sabe que habla con una IA?**
+
+Sí. Api lo indica en su primer mensaje y se puede pedir hablar con una persona en cualquier momento.
+
+**¿Qué hace si alguien describe una urgencia?**
+
+Api no valora si algo es urgente. Responde con el mensaje que la clínica haya definido (por ejemplo, llamar al teléfono de urgencias) y avisa al equipo.
+
+**¿Se conecta con el programa de gestión de la clínica?**
+
+Hay que revisarlo: comprobamos el programa, los accesos y las opciones antes de confirmar cualquier conexión.
+
+**¿Sustituye a la persona de recepción?**
+
+No. Quita parte de las consultas repetitivas. Las situaciones delicadas, las dudas y las decisiones siguen siendo del equipo.
+
+**¿Qué pasa si supero los mensajes del pack?**
+
+Se cuentan los mensajes de atención entregados, no las conversaciones. Si superas el límite puedes ampliar en bloques de 1.000 mensajes por 25 €/mes. Las campañas y plantillas con coste especial se informan aparte.
+
+**¿Podemos probarlo antes de decidir?**
+
+Sí, con la demo gratuita de la portada, que usa información pública del negocio. No escribas en ella datos de clientes.
+
+Planes con IVA incluido y sin permanencia: Autónomo, 499 € de implantación y 85 €/mes (hasta 1.000 mensajes estándar de WhatsApp al mes); Empresa, 790 € y 159 €/mes (hasta 1.500); Pyme, 1.290 € y 299 €/mes (hasta 2.000). El precio final y las integraciones se acuerdan según el alcance.
+
+## Más preguntas, bien explicadas
+
+Cuánto cuesta un chatbot de WhatsAppAPI oficial o WhatsApp BusinessCómo automatizar citas por WhatsAppAsistente de IA o recepcionistaRGPD y asistentes de IAQué puede y qué no puede hacer una IACómo preparar tu negocio para un asistente de IAQué información necesita un asistente de IA
+
+---
+Fuente: https://www.apibusiness.app/asistente-ia-para-inmobiliarias.html
+
+# Asistente de IA para inmobiliarias
+
+Responde las preguntas repetidas sobre cada inmueble, recoge solicitudes de visita y las pasa ordenadas al agente. Api trabaja solo con la información que aprueba la agencia y deriva a una persona todo lo que implique negociar o decidir.
+
+## Mismas preguntas, a todas horas
+
+Quien busca piso escribe cuando ve el anuncio, también por la noche o en fin de semana: si sigue disponible, qué gastos tiene, si admite mascotas, cuándo se puede ver. Esas preguntas se repiten para cada inmueble y compiten con las visitas y las llamadas del agente.
+
+Api puede contestar por WhatsApp Business lo que la agencia haya aprobado y dejar anotado quién ha preguntado y qué quiere.
+
+## Qué responde y qué no
+
+Api contesta con los datos que la agencia le facilita de cada inmueble. Si un dato no está, no lo inventa: lo dice y avisa a una persona. No compara precios de mercado, no valora inmuebles, no negocia ofertas ni da asesoramiento jurídico o fiscal.
+
+- Datos del inmueble que figuran en el anuncio aprobado (superficie, habitaciones, zona, condiciones publicadas).
+
+- Horario de visitas y cómo se solicitan.
+
+- Documentación que suele pedir la agencia, tal como la agencia la defina.
+
+- Todo lo que implique una oferta, un precio distinto del publicado o una decisión pasa al agente.
+
+## Solicitudes de visita
+
+Con el calendario conectado, autorizado y probado, Api puede recoger la solicitud de visita, proponer las franjas que el agente haya dejado libres, confirmar las que encajan y avisar al agente. Los cambios y las cancelaciones siguen las mismas reglas.
+
+## Datos personales de quien pregunta
+
+Se tratan datos de contacto de personas interesadas. Antes de empezar se define qué datos recoge el asistente, para qué y durante cuánto tiempo. El servicio opera bajo contrato de Encargado del Tratamiento conforme al RGPD y cada agencia mantiene sus obligaciones como responsable. Esta página es información general, no asesoramiento legal.
+
+## Resúmenes para el equipo
+
+Con un buzón conectado y tu autorización, Api puede enviar correos administrativos con las mismas reglas y preparar resúmenes con las visitas pedidas, los cambios y las consultas pendientes, para que el equipo empiece el día sabiendo qué requiere atención.
+
+## Cómo se pone en marcha, paso a paso
+
+No necesitas saber de tecnología. Nos cuentas cómo trabajas y montamos el asistente contigo. Api no se pone en línea sin tu visto bueno.
+
+- Conocemos tu negocio: servicios, tarifas, horarios, preguntas habituales y tono de atención.
+
+- Decidimos contigo qué puede resolver Api y qué debe pasar siempre a una persona.
+
+- Configuramos el asistente y conectamos solo las herramientas acordadas y autorizadas.
+
+- Primera ronda de revisión: recibes un formulario ya rellenado con tus datos para corregirlo.
+
+- Segunda ronda: probamos juntos respuestas, precios, reglas y derivaciones antes de activarlo.
+
+## Qué pack encaja con tu negocio
+
+Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, citas y recordatorios, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
+
+- Autónomo: para quien atiende personalmente a sus clientes. Un usuario de atención y respuesta de soporte en un máximo de 24 horas.
+
+- Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas y CRM ligero según la configuración acordada.
+
+- Pyme: para equipos más grandes. Hasta cinco usuarios de atención, atención prioritaria y herramientas de equipo según el alcance.
+
+## Ejemplo de conversación
+
+ClienteHola, ¿el piso de la calle Ejemplo sigue disponible? ¿Se puede ver este sábado?
+
+ApiHola, soy Api, el asistente de IA de la agencia Ejemplo. Según el anuncio sigue publicado. Para visitas el sábado tengo libres las 10:00 y las 12:00. ¿Cuál te va mejor?
+
+ClienteLas 12:00. Y ¿podríamos negociar el precio?
+
+ApiEl precio lo habla directamente el agente. Le aviso para que te contacte. Dejo pedida la visita del sábado a las 12:00.
+
+Conversación ficticia de ejemplo. Lo que Api puede hacer en tu negocio depende del plan y de las conexiones acordadas.
+
+## Preguntas frecuentes
+
+**¿Api da precios o valora inmuebles?**
+
+No. Solo comunica los datos que la agencia haya aprobado para cada inmueble. Las ofertas, la negociación y cualquier valoración pasan al agente.
+
+**¿Puede organizar visitas por WhatsApp?**
+
+Puede recoger solicitudes y coordinarse con un calendario conectado, autorizado y probado, con las franjas que deje libres el agente.
+
+**¿Qué hace si no tiene un dato del inmueble?**
+
+Lo dice, no lo inventa y avisa a una persona del equipo.
+
+**¿El interesado sabe que habla con una IA?**
+
+Sí. Api lo indica en su primer mensaje y se puede pedir hablar con una persona en cualquier momento.
+
+**¿Se conecta con el portal o el programa de la agencia?**
+
+Hay que revisarlo: comprobamos el programa, los accesos y las opciones antes de confirmar cualquier conexión.
+
+**¿Sustituye al agente?**
+
+No. Quita preguntas repetidas y ordena las solicitudes. La relación con el cliente, la negociación y las decisiones siguen siendo de personas.
+
+**¿Qué pasa si supero los mensajes del pack?**
+
+Se cuentan los mensajes de atención entregados, no las conversaciones. Si superas el límite puedes ampliar en bloques de 1.000 mensajes por 25 €/mes. Las campañas y plantillas con coste especial se informan aparte.
+
+**¿Podemos probarlo antes de decidir?**
+
+Sí, con la demo gratuita de la portada, que usa información pública del negocio. No escribas en ella datos de clientes.
+
+Planes con IVA incluido y sin permanencia: Autónomo, 499 € de implantación y 85 €/mes (hasta 1.000 mensajes estándar de WhatsApp al mes); Empresa, 790 € y 159 €/mes (hasta 1.500); Pyme, 1.290 € y 299 €/mes (hasta 2.000). El precio final y las integraciones se acuerdan según el alcance.
+
+## Más preguntas, bien explicadas
+
+Cuánto cuesta un chatbot de WhatsAppAPI oficial o WhatsApp BusinessCómo automatizar citas por WhatsAppAsistente de IA o recepcionistaRGPD y asistentes de IAQué puede y qué no puede hacer una IACómo preparar tu negocio para un asistente de IAQué información necesita un asistente de IA
+
+---
+Fuente: https://www.apibusiness.app/asistente-ia-para-gimnasios-y-entrenadores.html
+
+# Asistente de IA para gimnasios y entrenadores personales
+
+Responde horarios, tarifas y dudas de inscripción, y recoge solicitudes de sesión o clase de prueba por WhatsApp Business. Api trabaja con tus reglas y deriva al profesional cualquier consulta sobre salud, lesiones o planes de entrenamiento.
+
+## Las preguntas llegan mientras entrenas
+
+Un entrenador o un pequeño estudio recibe mensajes todo el día: cuánto cuesta, qué horarios hay, si se puede probar una clase, cómo se cancela una sesión. Se contestan entre clase y clase, o tarde.
+
+Api puede encargarse de esa parte por WhatsApp Business con la información que apruebes y dejarte las conversaciones que sí necesitan a una persona.
+
+## Una línea clara: nada de consejo de salud
+
+Api no valora lesiones, no recomienda ejercicios para un problema físico, no da pautas de alimentación ni de suplementos y no interpreta datos médicos. Las preguntas de salud y de planificación del entrenamiento se derivan al profesional.
+
+## Sesiones, clases de prueba y recordatorios
+
+Con el calendario conectado, autorizado y probado, Api puede recibir solicitudes de sesión o de clase de prueba, confirmar las que encajan con tu agenda, gestionar cambios y cancelaciones y enviar recordatorios.
+
+- Qué sesiones o clases se pueden pedir por mensaje.
+
+- Duración y margen entre sesiones.
+
+- Con cuánta antelación se admite una cancelación.
+
+- Qué se indica antes de la primera sesión (qué llevar, cómo llegar).
+
+- Quién recibe los casos derivados.
+
+## Tarifas y bonos con precio definido
+
+Si tienes cuotas, bonos o sesiones con tarifa cerrada, Api puede informar de ellas y preparar un presupuesto con esas condiciones. Lo que dependa de una valoración tuya se queda contigo, sin cifras orientativas inventadas.
+
+## Datos personales
+
+Se tratan datos de contacto de las personas que escriben. Antes de empezar se define qué datos puede usar el asistente y para qué; conviene no pedir por mensajería datos de salud que no hagan falta. El servicio opera bajo contrato de Encargado del Tratamiento conforme al RGPD y cada negocio mantiene sus obligaciones como responsable. Esta página es información general, no asesoramiento legal.
+
+## Cómo se pone en marcha, paso a paso
+
+No necesitas saber de tecnología. Nos cuentas cómo trabajas y montamos el asistente contigo. Api no se pone en línea sin tu visto bueno.
+
+- Conocemos tu negocio: servicios, tarifas, horarios, preguntas habituales y tono de atención.
+
+- Decidimos contigo qué puede resolver Api y qué debe pasar siempre a una persona.
+
+- Configuramos el asistente y conectamos solo las herramientas acordadas y autorizadas.
+
+- Primera ronda de revisión: recibes un formulario ya rellenado con tus datos para corregirlo.
+
+- Segunda ronda: probamos juntos respuestas, precios, reglas y derivaciones antes de activarlo.
+
+## Qué pack encaja con tu negocio
+
+Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, citas y recordatorios, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
+
+- Autónomo: para quien atiende personalmente a sus clientes. Un usuario de atención y respuesta de soporte en un máximo de 24 horas.
+
+- Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas y CRM ligero según la configuración acordada.
+
+- Pyme: para equipos más grandes. Hasta cinco usuarios de atención, atención prioritaria y herramientas de equipo según el alcance.
+
+## Ejemplo de conversación
+
+ClienteHola, ¿tenéis clase de prueba esta semana? ¿Y cuánto cuesta la cuota?
+
+ApiHola, soy Api, el asistente de IA del estudio Ejemplo. Hay clase de prueba el miércoles a las 19:00 o el viernes a las 10:00. La cuota la tengo publicada en la tarifa del estudio: te la confirmo con el detalle. ¿Qué día te viene mejor?
+
+ClienteEl miércoles. Tengo una lesión de rodilla, ¿puedo hacer la clase?
+
+ApiNo puedo valorar lesiones. Aviso a la entrenadora para que te contacte antes de la clase. Dejo pedida la clase del miércoles a las 19:00.
+
+Conversación ficticia de ejemplo. Lo que Api puede hacer en tu negocio depende del plan y de las conexiones acordadas.
+
+## Preguntas frecuentes
+
+**¿Puede recomendar ejercicios o dietas?**
+
+No. Api no da consejo de salud, de lesiones ni de alimentación. Esas consultas se derivan al profesional.
+
+**¿Puede gestionar reservas de clases o sesiones?**
+
+Puede recoger solicitudes y coordinarse con un calendario conectado, autorizado y probado, siguiendo tus reglas de cancelación y aforo.
+
+**¿Puede informar de tarifas y bonos?**
+
+Sí, con las tarifas que apruebes. Si un precio no está, no lo inventa y avisa a una persona.
+
+**¿El cliente sabe que habla con una IA?**
+
+Sí. Api lo indica en su primer mensaje y se puede pedir hablar con una persona en cualquier momento.
+
+**¿Se conecta con el programa de reservas del gimnasio?**
+
+Hay que revisarlo: comprobamos el programa, los accesos y las opciones antes de confirmar cualquier conexión.
+
+**¿Sustituye al entrenador o a recepción?**
+
+No. Quita mensajes repetidos. El trato, la valoración y las decisiones siguen siendo de personas.
+
+**¿Qué pasa si supero los mensajes del pack?**
+
+Se cuentan los mensajes de atención entregados, no las conversaciones. Si superas el límite puedes ampliar en bloques de 1.000 mensajes por 25 €/mes. Las campañas y plantillas con coste especial se informan aparte.
+
+**¿Podemos probarlo antes de decidir?**
+
+Sí, con la demo gratuita de la portada, que usa información pública del negocio. No escribas en ella datos de clientes.
+
+Planes con IVA incluido y sin permanencia: Autónomo, 499 € de implantación y 85 €/mes (hasta 1.000 mensajes estándar de WhatsApp al mes); Empresa, 790 € y 159 €/mes (hasta 1.500); Pyme, 1.290 € y 299 €/mes (hasta 2.000). El precio final y las integraciones se acuerdan según el alcance.
+
+## Más preguntas, bien explicadas
+
+Cuánto cuesta un chatbot de WhatsAppAPI oficial o WhatsApp BusinessCómo automatizar citas por WhatsAppAsistente de IA o recepcionistaRGPD y asistentes de IAQué puede y qué no puede hacer una IACómo preparar tu negocio para un asistente de IAQué información necesita un asistente de IA
