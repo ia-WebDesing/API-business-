@@ -214,8 +214,8 @@
   var css = [
     '#api-voz-btn,#api-modo{--apimo-acc:var(--verde,#7ddc1f);--apimo-acc2:var(--verde-claro,#c9f7a0);--apimo-fg:#f8f8f6;--apimo-muted:#b9c3cf;--apimo-line:rgba(125,220,31,.45);font-family:inherit}',
     /* Lanzador: Api con presencia, abajo a la izquierda */
-    '#api-voz-btn{position:fixed;left:6px;bottom:86px;z-index:41;display:block;width:186px;height:252px;padding:0;margin:0;border:0;border-radius:22px;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
-    '@media(min-width:900px){#api-voz-btn{left:18px;width:228px;height:306px}}',
+    '#api-voz-btn{position:fixed;left:0;bottom:70px;z-index:41;display:block;width:124px;height:155px;padding:0;margin:0;border:0;border-radius:22px;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
+    '@media(min-width:900px){#api-voz-btn{width:152px;height:190px}}',
     '#api-voz-btn:focus-visible,#api-modo :focus-visible{outline:2px solid var(--apimo-acc2);outline-offset:3px}',
     '.apimo-r{position:relative;display:block;width:100%;height:100%;pointer-events:none}',
     '.apimo-r::before{content:"";position:absolute;left:12%;right:12%;bottom:2%;height:14%;border-radius:50%;background:radial-gradient(ellipse,rgba(125,220,31,.32),rgba(125,220,31,0) 70%);filter:blur(4px)}',
@@ -278,24 +278,24 @@
     '#api-voz-btn[hidden]{display:none}',
     /* Holograma que proyecta Api */
     '.apimo-bur,.apimo-est{font-family:inherit}',
-    '.apimo-bur{left:6px;bottom:calc(100% - 4px);max-width:min(250px,calc(100vw - 20px));padding:10px 14px;border:1px solid rgba(125,220,31,.6);border-radius:14px;background:linear-gradient(180deg,rgba(125,220,31,.14),rgba(8,20,14,.42)),repeating-linear-gradient(0deg,rgba(125,220,31,.09) 0 1px,transparent 1px 4px);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#eaffd6;font-size:.95rem;text-shadow:0 0 8px rgba(125,220,31,.75);box-shadow:0 0 18px rgba(125,220,31,.35),inset 0 0 16px rgba(125,220,31,.14)}',
+    '.apimo-bur{left:22%;bottom:calc(100% - 12px);max-width:min(250px,calc(100vw - 20px));padding:10px 14px;border:1px solid rgba(125,220,31,.6);border-radius:14px;background:linear-gradient(180deg,rgba(125,220,31,.14),rgba(8,20,14,.42)),repeating-linear-gradient(0deg,rgba(125,220,31,.09) 0 1px,transparent 1px 4px);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#eaffd6;font-size:.95rem;text-shadow:0 0 8px rgba(125,220,31,.75);box-shadow:0 0 18px rgba(125,220,31,.35),inset 0 0 16px rgba(125,220,31,.14)}',
     '.apimo-bur::after{content:"";position:absolute;left:34px;top:100%;width:46px;height:18px;background:linear-gradient(180deg,rgba(125,220,31,.4),rgba(125,220,31,0));clip-path:polygon(0 0,100% 0,62% 100%,38% 100%)}',
     '@media(prefers-reduced-motion:no-preference){.apimo-bur.on{animation:apimoHolo 3.2s ease-in-out infinite}@keyframes apimoHolo{0%,100%{opacity:1}48%{opacity:.86}52%{opacity:.97}}}',
     /* Api contesta en el sitio: sin ventana, sin fondo, la página sigue visible y usable */
-    '#api-modo{inset:auto;left:6px;bottom:86px;width:186px;display:block;background:none;overflow:visible;z-index:41}',
-    '@media(min-width:900px){#api-modo{left:18px;width:228px}}',
+    '#api-modo{inset:auto;left:0;bottom:70px;width:124px;display:block;background:none;overflow:visible;z-index:41}',
+    '@media(min-width:900px){#api-modo{width:152px}}',
     '#api-modo::after,.apimo-lluvia,.apimo-pie,.apimo-sub,#api-modo .apimo-bar button+button{display:none!important}',
     '.apimo-centro{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:8px;padding:0;max-width:none;width:max-content;max-width:calc(100vw - 14px)}',
-    '.apimo-escena{order:0;height:252px;width:186px;min-height:0;aspect-ratio:auto;flex:none}',
-    '@media(min-width:900px){.apimo-escena{height:306px;width:228px}}',
+    '.apimo-escena{order:0;height:155px;width:124px;min-height:0;aspect-ratio:auto;flex:none}',
+    '@media(min-width:900px){.apimo-escena{height:190px;width:152px}}',
     '.apimo-halo{left:8%;right:8%;top:10%;bottom:4%;border-width:1px}',
     '.apimo-voz{display:none}',
-    '.apimo-est{order:1;min-height:0;max-width:250px;margin:0 0 0 6px;padding:9px 14px;border:1px solid rgba(125,220,31,.6);border-radius:14px;background:linear-gradient(180deg,rgba(125,220,31,.14),rgba(8,20,14,.42)),repeating-linear-gradient(0deg,rgba(125,220,31,.09) 0 1px,transparent 1px 4px);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#eaffd6;font-size:.95rem;letter-spacing:0;text-align:left;text-shadow:0 0 8px rgba(125,220,31,.75);box-shadow:0 0 18px rgba(125,220,31,.35)}',
+    '.apimo-est{order:1;min-height:0;max-width:250px;margin:0 0 -8px 22%;padding:9px 14px;border:1px solid rgba(125,220,31,.6);border-radius:14px;background:linear-gradient(180deg,rgba(125,220,31,.14),rgba(8,20,14,.42)),repeating-linear-gradient(0deg,rgba(125,220,31,.09) 0 1px,transparent 1px 4px);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#eaffd6;font-size:.95rem;letter-spacing:0;text-align:left;text-shadow:0 0 8px rgba(125,220,31,.75);box-shadow:0 0 18px rgba(125,220,31,.35)}',
     '.apimo-est:empty{display:none}',
-    '.apimo-acc{order:2;flex-direction:column;align-items:stretch;width:min(250px,calc(100vw - 20px));gap:6px;margin-left:6px}',
+    '.apimo-acc{order:2;flex-direction:column;align-items:stretch;width:min(250px,calc(100vw - 20px));gap:6px;margin-left:22%}',
     '.apimo-acc a{flex:none;max-width:none;min-height:46px;font-size:.98rem;box-shadow:0 6px 18px rgba(0,0,0,.5)}',
-    '.apimo-esc{order:3;width:min(300px,calc(100vw - 20px));margin-left:6px}',
-    '.apimo-bar{position:absolute;left:146px;top:auto;bottom:2px;width:auto;padding:0;z-index:3}','@media(min-width:900px){.apimo-bar{left:188px}}',
+    '.apimo-esc{order:3;width:min(300px,calc(100vw - 20px));margin-left:22%}',
+    '.apimo-bar{position:absolute;left:100px;top:auto;bottom:14px;width:auto;padding:0;z-index:3}','@media(min-width:900px){.apimo-bar{left:124px}}',
     '.apimo-ib{width:36px;height:36px}.apimo-ib svg{width:16px;height:16px}'
   ].join('');
   var st = document.createElement('style'); st.id = 'api-voz-style'; st.textContent = css; document.head.appendChild(st);
@@ -841,8 +841,12 @@
   }
   /* Alineado con el botón de WhatsApp: misma base */
   function alinea() {
+    /* La imagen del robot trae margen transparente: 11,2 % bajo los pies y 21,75 % a cada lado. Se descuenta para que los pies
+       queden a la altura de la base del botón de WhatsApp y el cuerpo guarde el mismo margen lateral que él. */
     var w = document.querySelector('.whatsapp-float'); if (!w) return; var r = w.getBoundingClientRect(); if (!r.height) return;
-    var b = Math.max(8, Math.round(window.innerHeight - r.bottom)) + 'px'; btn.style.bottom = b; layer.style.bottom = b;
+    var grande = window.innerWidth >= 900, ancho = grande ? 152 : 124, alto = grande ? 190 : 155;
+    var b = Math.round(window.innerHeight - r.bottom - alto * 0.112) + 'px', l = Math.round(Math.max(8, window.innerWidth - r.right) - ancho * 0.2175) + 'px';
+    btn.style.bottom = b; layer.style.bottom = b; btn.style.left = l; layer.style.left = l;
   }
   setTimeout(alinea, 600); window.addEventListener('resize', alinea);
   btn.addEventListener('click', function () { if (!abierto) abrirModo(); });
