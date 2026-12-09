@@ -296,7 +296,8 @@
     '.apimo-acc a{flex:none;max-width:none;min-height:46px;font-size:.98rem;box-shadow:0 6px 18px rgba(0,0,0,.5)}',
     '.apimo-esc{order:3;width:min(300px,calc(100vw - 20px));margin-left:22%}',
     '.apimo-bar{position:absolute;left:100px;top:auto;bottom:14px;width:auto;padding:0;z-index:3}','@media(min-width:900px){.apimo-bar{left:124px}}',
-    '.apimo-ib{width:36px;height:36px}.apimo-ib svg{width:16px;height:16px}'
+    '.apimo-ib{width:36px;height:36px}.apimo-ib svg{width:16px;height:16px}',
+    '#api-modo.apimo-mini .apimo-est,#api-modo.apimo-mini .apimo-acc,#api-modo.apimo-mini .apimo-esc,#api-modo.apimo-mini .apimo-bar{display:none}'
   ].join('');
   var st = document.createElement('style'); st.id = 'api-voz-style'; st.textContent = css; document.head.appendChild(st);
 
@@ -803,19 +804,20 @@
   /* Tras hablar Api: de nuevo a escuchar sin tocar nada (salvo iOS, que exige un toque por turno) */
   function siguienteTurno(sinVoz) {
     if (!abierto || pausa || !SR || micDenegado) { if (abierto && !pausa && !SR) estatus('Escríbeme tu pregunta'); return; }
-    if (!autoEscucha && !unaEscucha) { estatus('Tócame para preguntar otra cosa'); return; }
+    if (recogido) { cerrarModo(); return; }
+    if (!autoEscucha && !unaEscucha) { estatus('Tócame para preguntar otra cosa'); clearTimeout(ocioT); ocioT = setTimeout(function () { if (abierto && estado === 'reposo' && !micro.s) cerrarModo(); }, 12000); return; }
     unaEscucha = false;
     clearTimeout(turnoT); turnoT = setTimeout(escuchar, sinVoz ? 700 : GUARDA_MIC_MS);
   }
 
   /* ---------- Abrir y cerrar el Modo asistente ---------- */
-  var antesFoco = null, antesOverflow = '';
+  var antesFoco = null, antesOverflow = '', recogido = false, ocioT = 0, scroll0 = 0;
   function abrirModo() {
     desbloquear(); setSpk(true);
     abierto = true; yaAbierto = true; pausa = false; vacios = 0; micDenegado = false; unaEscucha = !ES_IOS; bur.classList.remove('on'); alinea();
     antesFoco = document.activeElement; layer.hidden = false; btn.setAttribute('aria-expanded', 'true'); btn.hidden = true;
     escena.insertBefore(robotEl, toca);
-    cargar3d(); actualizaPausa();
+    cargar3d(); actualizaPausa(); recogido = false; layer.classList.remove('apimo-mini'); clearTimeout(ocioT); scroll0 = window.pageYOffset;
     esc.hidden = !!SR; acc.textContent = ''; botonesAct = []; verTexto = false; bTexto.setAttribute('aria-pressed', 'false'); bTexto.textContent = 'Ver texto';
     ultimoTexto = BY.hola.t; pintaSub();
     setEstado('reposo'); estatus('Api se presenta…');
@@ -830,12 +832,12 @@
     if (micro.s) microCortar(micro.s);
     parar(true); setEstado('reposo'); paraLluvia(); acc.textContent = ''; botonesAct = [];
     layer.hidden = true; btn.hidden = false; btn.setAttribute('aria-expanded', 'false'); btn.insertBefore(robotEl, bur);
-    burbuja(true);
+    clearTimeout(ocioT); recogido = false; layer.classList.remove('apimo-mini');
     try { btn.focus({ preventScroll: true }); } catch (e) {}
   }
   /* Tocar a Api: interrumpe si habla o piensa y pasa a escuchar; si ya escucha, envía lo oído; en pausa, reanuda */
   function tocarApi() {
-    desbloquear();
+    desbloquear(); clearTimeout(ocioT); recogido = false; layer.classList.remove('apimo-mini'); scroll0 = window.pageYOffset;
     if (estado === 'hablando' || estado === 'pensando') { pet++; if (abIA) { try { abIA.abort(); } catch (e) {} abIA = null; } parar(true); finVozT = 0; setEstado('reposo'); pausa = false; actualizaPausa(); vacios = 0; if (SR && !micDenegado) escuchar(); else estatus('Escríbeme tu pregunta'); return; }
     if (micro.s && micro.s.estado !== 'cerrando') { microSoltar(micro.s); return; }
     if (!SR || micDenegado) return;
@@ -851,6 +853,18 @@
     btn.style.bottom = b; layer.style.bottom = b; btn.style.left = l; layer.style.left = l;
   }
   alinea(); setTimeout(alinea, 600); setTimeout(alinea, 2500); window.addEventListener('load', alinea); window.addEventListener('resize', alinea);
+  /* Poco invasivo: si el visitante sigue navegando (desliza la página o toca fuera), los botones y el aviso se recogen.
+     Si Api está hablando termina la frase y se cierra; si no, se cierra al momento. El micrófono se suelta siempre. */
+  function recoger() {
+    if (!abierto || recogido) return;
+    if (document.activeElement === inp) return;
+    if (micro.s) { var s = micro.s; s.cierre = 'cancelar'; microCortar(s); }
+    clearTimeout(turnoT); unaEscucha = false;
+    if (estado === 'hablando' || estado === 'pensando') { recogido = true; layer.classList.add('apimo-mini'); return; }
+    cerrarModo();
+  }
+  window.addEventListener('scroll', function () { if (abierto && Math.abs(window.pageYOffset - scroll0) > 60) recoger(); }, { passive: true });
+  document.addEventListener('click', function (e) { if (abierto && !layer.contains(e.target) && !btn.contains(e.target)) recoger(); }, true);
   btn.addEventListener('click', function () { if (!abierto) abrirModo(); });
   toca.addEventListener('click', tocarApi);
   bCerrar.addEventListener('click', cerrarModo);
