@@ -94,13 +94,11 @@
   }
   SUG.forEach(function (q) { var b = el('button', { type: 'button', text: q }); b.addEventListener('click', function () { ask(q); }); sug.appendChild(b); });
 
-  var synth = window.speechSynthesis, speakOn = false, voice = null;
-  function pickVoice() { if (!synth) return; var v = synth.getVoices(); voice = v.filter(function (x) { return /^es[-_]ES/i.test(x.lang); })[0] || v.filter(function (x) { return /^es/i.test(x.lang); })[0] || null; }
-  if (synth) { pickVoice(); if (synth.addEventListener) synth.addEventListener('voiceschanged', pickVoice); } else spk.hidden = true;
-  function stopSpeech() { if (synth) synth.cancel(); }
-  function speak(t) {
-    if (!synth || !speakOn) return; stopSpeech();
-    var u = new SpeechSynthesisUtterance(t); u.lang = 'es-ES'; if (voice) u.voice = voice; synth.speak(u);
+  var aud = null, speakOn = false;
+  function stopSpeech() { if (aud) { try { aud.pause(); } catch (e) {} aud = null; } }
+  function speak(id) {
+    stopSpeech(); if (!speakOn || !id) return;
+    try { aud = new Audio('voz/api-' + id + '.mp3'); var p = aud.play(); if (p && p.catch) p.catch(function () {}); } catch (e) { aud = null; }
   }
   function setSpk(on) { speakOn = on; spk.setAttribute('aria-pressed', on ? 'true' : 'false'); spk.textContent = on ? '🔊' : '🔇'; if (!on) stopSpeech(); }
   setSpk(false);
@@ -109,10 +107,10 @@
   function ask(q, viaVoice) {
     q = (q || '').trim(); if (!q) return;
     stopSpeech(); say(q, 'me');
-    if (viaVoice && synth && !speakOn) setSpk(true);
+    if (viaVoice && !speakOn) setSpk(true);
     var it = match(q), t = it ? it.t : NOENT;
     say(t, 'bot', it ? it.l : ['wa']);
-    speak(t);
+    speak(it ? it.id : 'noent');
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); var v = inp.value; inp.value = ''; ask(v); });
 
