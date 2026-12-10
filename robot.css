@@ -177,7 +177,7 @@
 html,body{overflow-x:clip}
 
 /* «Tu asistente se paga solo» (bajo la calculadora de packs) */
-.wa-paga{margin-top:16px;padding:16px 16px 12px;border:1px solid rgba(var(--verde-rgb,125,220,31),.45);border-radius:15px;background:linear-gradient(160deg,rgba(23,59,120,.22),rgba(10,15,23,.6))}
+.wa-paga{margin-top:16px;padding:16px 16px 12px;border:1px solid rgba(var(--verde-rgb,57,255,20),.45);border-radius:15px;background:linear-gradient(160deg,rgba(23,59,120,.22),rgba(10,15,23,.6))}
 .wa-paga-cab{display:flex;gap:14px;align-items:center}
 .wa-paga-cab .rv{--w:78px}
 .wa-paga-cab strong{display:block;color:var(--gold-light,var(--verde-claro,#c9f7a0));font-size:1.15rem;margin:0 0 4px}
