@@ -355,7 +355,7 @@
   var img2d = el('img', { class: 'r2d', src: base + 'marca/api3d-frente.webp', alt: '', width: '400', height: '500', decoding: 'async' });
   var host3d = el('span', { class: 'r3d', 'aria-hidden': 'true' });
   var robotEl = el('span', { class: 'apimo-r', 'data-estado': 'reposo', 'aria-hidden': 'true' }, [img2d, host3d]);
-  var api3d = null, cargando3d = false, sin3d = redLenta || equipoJusto || reducido || CFG.sin3d === true, intentos3d = 0, FPS_MIN = CFG.fpsMin != null ? +CFG.fpsMin : 20;
+  var api3d = null, cargando3d = false, sin3d = redLenta || equipoJusto || reducido || CFG.sin3d === true, intentos3d = 0, FPS_MIN = CFG.fpsMin != null ? +CFG.fpsMin : 12;
   function cargar3d() {
     if (api3d || cargando3d || sin3d) return;
     cargando3d = true;
@@ -370,13 +370,14 @@
     a.listo.then(function (v) {
       if (!v) { a.destruir(); falla3d(); return; }
       /* Comprobación de rendimiento: ~1,2 s de fotogramas tras 0,8 s de calentamiento (compilar sombreadores y la carga de la página no cuentan).
-         Menos de 20 fps = se quita el 3D y se reintenta a los 6 s, hasta 3 veces; solo entonces se queda el 2D. */
+         Menos de 12 fps = se quita el 3D y se reintenta (a los 6, 12, 18… s), hasta 6 veces; solo entonces se queda el 2D.
+         En equipos con gráfica integrada la página ronda los 30 fps y con el ordenador ocupado bajaba de 20: el robot se quedaba en la imagen fija. */
       var n = 0, t0 = performance.now(), fin = function () {
         var fps = n / ((performance.now() - t0) / 1000);
         if (!reducido && !document.hidden && fps < FPS_MIN) {
           a.destruir(); window.__apivozFps = fps; intentos3d++;
-          if (intentos3d >= 3) { falla3d(); return; }
-          cargando3d = false; setTimeout(cargar3d, 6000); return;
+          if (intentos3d >= 6) { falla3d(); return; }
+          cargando3d = false; setTimeout(cargar3d, 6000 * intentos3d); return;
         }
         api3d = a; cargando3d = false; robotEl.classList.add('con3d'); aplica3d();
       };
