@@ -569,6 +569,9 @@
   /* Orden de reserva: 1) audio de IA con la voz de Api · 2) mp3 local · 3) voz del navegador (es-ES) · 4) solo texto.
      listo() se llama cuando suena la voz (o cuando se sabe que no sonará) para enseñar el texto a la vez.
      Al acabar, el turno pasa a la escucha (siguienteTurno). */
+  /* iPhone/iPad: con el micrófono usado, iOS deja la sesión de audio en «reproducir y grabar» y la voz suena más baja.
+     Mientras Api habla se pide sesión de solo reproducción y al abrir el micrófono se devuelve a automática (Safari 16.4+; en el resto no hace nada). */
+  function sesionAudio(tipo) { try { if (navigator.audioSession && navigator.audioSession.type !== tipo) navigator.audioSession.type = tipo; } catch (e) {} }
   function hablar(texto, id, token, listo) {
     var mi = ++llamada, ya = false; rutaVoz = '';
     function arranca() { if (mi !== llamada) return; if (!ya) { ya = true; setEstado('hablando'); } if (listo) { var l = listo; listo = null; l(); } }
@@ -585,6 +588,7 @@
       pasos[i]().then(function () {}, function () { intenta(pasos, i + 1); });
     }
     if (!speakOn || !texto) { termina(); return; }
+    sesionAudio('playback');
     var pasos = [];
     if (token && IA_ACTIVA) pasos.push(function () { return pasoIA(token, mi, arranca, termina); });
     if (id) pasos.push(function () { return pasoMp3(id, mi, arranca, termina); });
@@ -858,7 +862,7 @@
     var espera = GUARDA_MIC_MS - (Date.now() - finVozT);
     if (espera > 0) { turnoT = setTimeout(escuchar, espera); return; }
     if (micro.s && micro.s.estado === 'cerrando') { turnoT = setTimeout(escuchar, 150); return; }
-    estatus('Abriendo el micrófono…');
+    estatus('Abriendo el micrófono…'); sesionAudio('auto');
     if (!microAbrir()) { setEstado('reposo'); pausarEscucha('No he podido usar el micrófono. Toca a Api para reintentar'); }
   }
   /* Tras hablar Api: de nuevo a escuchar sin tocar nada (salvo iOS, que exige un toque por turno) */
