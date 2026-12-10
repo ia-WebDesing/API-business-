@@ -1,6 +1,6 @@
 # APIbusiness — Api
 
-> Api es el asistente de inteligencia artificial de APIbusiness para autónomos y pymes en España. Ayuda a atender consultas de clientes, organizar solicitudes de cita, preparar y enviar presupuestos y mantener el seguimiento de tareas habituales. Se configura con la información y las reglas aprobadas por cada negocio; las consultas que requieren criterio profesional, están incompletas o necesitan una decisión humana se derivan a una persona.
+> Api es el asistente de inteligencia artificial de APIbusiness para autónomos y pymes. Ayuda a atender consultas de clientes, organizar solicitudes de cita, preparar y enviar presupuestos y mantener el seguimiento de tareas habituales. Se configura con la información y las reglas aprobadas por cada negocio; las consultas que requieren criterio profesional, están incompletas o necesitan una decisión humana se derivan a una persona.
 
 ## Qué ofrece
 - Atención de consultas por WhatsApp Business, Telegram y correo; otros canales, como Instagram y Facebook, dependen del plan y de la configuración acordada.
@@ -61,6 +61,6 @@
 
 ## Entidad y contacto
 - Marca: APIbusiness. Asistente: Api.
-- Titular: Blackservice S.A.S., sociedad constituida el 31 de enero de 2019, NIT 901.250.979-5, con domicilio social en Calle 18 No. 103B-43, oficina 202, Bogotá, Colombia; opera comercialmente en España bajo la marca APIbusiness.
+- Titular: Blackservice S.A.S., sociedad constituida el 31 de enero de 2019, NIT 901.250.979-5, con domicilio social en Calle 18 No. 103B-43, oficina 202, Bogotá, Colombia; opera comercialmente bajo la marca APIbusiness.
 - WhatsApp: +34 685 75 83 21 (escribe «INFO»).
 - Correo: [info@apibusiness.app](mailto:info@apibusiness.app).
