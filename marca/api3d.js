@@ -742,7 +742,7 @@ export function montar(elemento, opciones = {}) {
   const urlModelo = opciones.modelo || new URL('./api-modelo.glb', import.meta.url).href;
   const listo = (async () => {
     const datos = leerGLB(await (await fetch(urlModelo)).arrayBuffer());
-    const imagen = datos.imagen ? await createImageBitmap(new Blob([datos.imagen.bytes], { type: datos.imagen.tipo }), { imageOrientation: 'none' }) : null;
+    const imagen = datos.imagen ? await createImageBitmap(new Blob([datos.imagen.bytes], { type: datos.imagen.tipo })) : null;
     if (destruido) { imagen?.close?.(); return false; }
     const tactil = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
     const tamLuz = opciones.tamLuz || Math.min(tactil ? 2048 : 4096, renderer.capabilities.maxTextureSize || 4096);

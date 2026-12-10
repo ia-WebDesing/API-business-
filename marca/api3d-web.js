@@ -3,6 +3,9 @@
 (function () {
   const red = navigator.connection;
   if (red && (red.saveData || /(^|-)2g$/.test(red.effectiveType || ''))) return;
+  // Equipos justos o con "reducir movimiento": se queda la foto del robot, sin cargar three.js ni el modelo.
+  if ((navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2)) return;
+  if (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const robots = [...document.querySelectorAll('.rv:not(.rv-logo)')];
   if (!robots.length || !('IntersectionObserver' in window)) return;
   const GESTOS = { saluda: 'saluda', aprende: 'idea', piensa: 'piensa', cuenta: 'pensativo' };
@@ -44,6 +47,23 @@
     });
   }
 
-  const luego = () => (window.requestIdleCallback || setTimeout)(() => arranca().catch(() => {}), { timeout: 3000 });
-  if (document.readyState === 'complete') luego(); else window.addEventListener('load', luego);
+  // La foto fija ya está pintada (mismo robot, mismo sitio). El 3D (three.js + api3d.js + .glb, ~3 MB) se carga cuando:
+  // el visitante hace algo (toque, scroll, puntero, tecla) o, si no hace nada, tras 5 s de reposo; y solo si algún robot está a la vista.
+  let pedido = false, hecho = false;
+  const alguno = new Set();
+  const intenta = () => {
+    if (hecho || !pedido || !alguno.size) return;
+    hecho = true;
+    (window.requestIdleCallback || setTimeout)(() => arranca().catch(() => {}), { timeout: 2000 });
+  };
+  const EVENTOS = ['pointerdown', 'pointermove', 'touchstart', 'scroll', 'keydown', 'wheel'];
+  const pide = () => { pedido = true; EVENTOS.forEach((e) => removeEventListener(e, pide)); intenta(); };
+  const visibles = new IntersectionObserver((es) => {
+    es.forEach((e) => (e.isIntersecting ? alguno.add(e.target) : alguno.delete(e.target)));
+    intenta();
+  });
+  robots.forEach((r) => visibles.observe(r));
+  EVENTOS.forEach((e) => addEventListener(e, pide, { passive: true }));
+  const reposo = () => setTimeout(pide, 5000);
+  if (document.readyState === 'complete') reposo(); else window.addEventListener('load', reposo);
 })();

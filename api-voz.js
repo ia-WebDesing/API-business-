@@ -335,7 +335,7 @@
   var img2d = el('img', { class: 'r2d', src: base + 'marca/api3d-frente.webp', alt: '', width: '400', height: '500', decoding: 'async' });
   var host3d = el('span', { class: 'r3d', 'aria-hidden': 'true' });
   var robotEl = el('span', { class: 'apimo-r', 'data-estado': 'reposo', 'aria-hidden': 'true' }, [img2d, host3d]);
-  var api3d = null, cargando3d = false, sin3d = redLenta || equipoJusto || CFG.sin3d === true, FPS_MIN = CFG.fpsMin != null ? +CFG.fpsMin : 20;
+  var api3d = null, cargando3d = false, sin3d = redLenta || equipoJusto || reducido || CFG.sin3d === true, FPS_MIN = CFG.fpsMin != null ? +CFG.fpsMin : 20;
   function cargar3d() {
     if (api3d || cargando3d || sin3d) return;
     cargando3d = true;
@@ -376,7 +376,13 @@
   else { var burS = function () { if (window.scrollY > window.innerHeight * 0.8) { window.removeEventListener('scroll', burS); burbuja(true); clearTimeout(burT); burT = setTimeout(function () { burbuja(false); }, 7000); } }; window.addEventListener('scroll', burS, { passive: true }); setTimeout(burS, 1200); }
   /* El 3D se prepara en diferido: si la página ya lo usa (index), tras idle; si no, al acercarse al lanzador */
   var paginaCon3d = !!document.querySelector('script[src*="api3d-web.js"]');
-  function prepara3d() { (window.requestIdleCallback || setTimeout)(cargar3d, { timeout: 4000 }); }
+  /* En la portada el 3D (~3 MB) espera al primer gesto del visitante o, si no hace nada, a 5 s de reposo; antes se ve la foto del robot. */
+  function prepara3d() {
+    var ev = ['pointerdown', 'pointermove', 'touchstart', 'scroll', 'keydown', 'wheel'], hecho = false;
+    function ya() { if (hecho) return; hecho = true; ev.forEach(function (e) { window.removeEventListener(e, ya); }); (window.requestIdleCallback || setTimeout)(cargar3d, { timeout: 2000 }); }
+    ev.forEach(function (e) { window.addEventListener(e, ya, { passive: true }); });
+    setTimeout(ya, 5000);
+  }
   if (paginaCon3d) { if (document.readyState === 'complete') prepara3d(); else window.addEventListener('load', prepara3d); }
   btn.addEventListener('pointerdown', function () { var c = ctxAudio(); if (c && c.state === 'suspended') { try { c.resume(); } catch (e) {} } }, { passive: true });
   ['pointerenter', 'touchstart', 'focus'].forEach(function (ev) { btn.addEventListener(ev, cargar3d, { passive: true, once: true }); });
