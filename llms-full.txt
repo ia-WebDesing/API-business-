@@ -1938,7 +1938,7 @@ Fuente: https://www.apibusiness.app/mas-funciones-de-api.html
 Más sobre Api
 
 # Todo lo que Api puede hacer por tu negocio
-Api es el asistente de IA y agente de voz de APIbusiness (Blackservice S.A.S.) para autónomos y pymes en España: atiende WhatsApp, redes, correo y llamadas, gestiona citas, presupuestos y pedidos, y pasa a una persona lo que necesita criterio.
+Api es el asistente de IA y agente de voz de APIbusiness para autónomos y pymes: atiende WhatsApp, redes, correo y llamadas, gestiona citas, presupuestos y pedidos, y pasa a una persona lo que necesita criterio.
 Estas son las funciones de Api que no caben en la portada: la app de tu empresa, la atención telefónica, el catálogo de WhatsApp, la agenda y la forma de empezar. Si prefieres verlas con tu negocio, prueba la demo gratis: no necesitas registrarte.
 Prueba la demo gratis con tu negocio
 
@@ -2381,7 +2381,7 @@ Fuente: https://www.apibusiness.app/resultados-whatsapp-y-voz.html
 Resultados publicados
 
 # Resultados publicados de WhatsApp y agentes de voz, por sector
-Api es el asistente de IA y agente de voz de APIbusiness (Blackservice S.A.S.) para autónomos y pymes en España: atiende WhatsApp, redes, correo y llamadas, gestiona citas, presupuestos y pedidos, y pasa a una persona lo que necesita criterio.
+Api es el asistente de IA y agente de voz de APIbusiness para autónomos y pymes: atiende WhatsApp, redes, correo y llamadas, gestiona citas, presupuestos y pedidos, y pasa a una persona lo que necesita criterio.
 Casos y estudios que han publicado terceros sobre WhatsApp y agentes de voz en clínicas, estética, talleres y restauración. No son resultados de Api: te los mostramos para que veas qué se ha medido en cada sector.
 Prueba la demo gratis con tu negocio
 
