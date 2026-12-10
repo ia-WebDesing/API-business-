@@ -605,8 +605,8 @@
         }
         audEl = a; blobUrl = url;
         a.onended = function () { if (blobUrl === url) { URL.revokeObjectURL(url); blobUrl = ''; } termina(); };
-        a.play().then(function () { if (mi !== llamada) { res(); return; } rutaVoz = usado ? 'ia' : 'ia-sin-efecto'; arranca(); res(); },
-          function (e) { if (audEl === a) audEl = null; if (blobUrl === url) { try { URL.revokeObjectURL(url); } catch (x) {} blobUrl = ''; } analyser = null; ampBuf = null; rej(e); });
+        a.play().then(function () { if (mi !== llamada) { try { a.pause(); } catch (e) {} res(); return; } rutaVoz = usado ? 'ia' : 'ia-sin-efecto'; arranca(); res(); },
+          function (e) { if (audEl === a) audEl = null; if (blobUrl === url) { try { URL.revokeObjectURL(url); } catch (x) {} blobUrl = ''; } analyser = null; ampBuf = null; if (mi !== llamada) { res(); return; } rej(e); });
       });
     });
   }
