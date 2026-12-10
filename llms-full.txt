@@ -1029,7 +1029,7 @@ Cuánto cuesta un chatbot de WhatsAppAPI oficial o WhatsApp BusinessCómo automa
 ---
 Fuente: https://www.apibusiness.app/asistente-ia-para-centros-de-estetica.html
 
-# IA para centros de estética
+# Asistente de IA y agente de voz para centros de estética
 
 Atiende consultas de WhatsApp Business, organiza solicitudes de cita y ayuda a mantener activa la agenda. Api se adapta a los tratamientos, horarios y forma de trabajar de tu centro.
 
@@ -1127,7 +1127,7 @@ Volver a la portada Cómo funciona Api Preguntas frecuentes Salud con cita Resta
 ---
 Fuente: https://www.apibusiness.app/asistente-ia-para-salud-con-cita.html
 
-# Asistente de IA por WhatsApp y voz para consultas con cita
+# Asistente de IA y agente de voz para consultas con cita
 
 Organiza citas, cambios, cancelaciones y recordatorios de odontología, fisioterapia y rehabilitación, quiropráctica, podología, psicología y ortopedias. Api se limita a la gestión administrativa y deriva al equipo cualquier duda clínica o urgente.
 
@@ -1226,7 +1226,7 @@ Volver a la portada Cómo funciona Api Preguntas frecuentes Centros de estética
 ---
 Fuente: https://www.apibusiness.app/asistente-ia-para-restaurantes-y-pizzerias.html
 
-# Asistente de IA para restaurantes y pizzerías: pedidos por teléfono y WhatsApp
+# Asistente de IA y agente de voz para restaurantes y pizzerías: pedidos por teléfono y WhatsApp
 
 Toma pedidos para recoger o a domicilio, informa de la carta y los horarios, recibe reservas de mesa y deja un resumen para que una persona del local confirme. En alérgenos solo informa de lo que el local haya cargado y deriva si falta el dato.
 
@@ -1320,7 +1320,7 @@ Volver a la portada Cómo funciona Api Preguntas frecuentes Salud con cita Centr
 ---
 Fuente: https://www.apibusiness.app/asistente-ia-para-talleres-mecanicos.html
 
-# Chatbot con IA para talleres mecánicos y presupuestos por WhatsApp
+# Asistente de IA y agente de voz para talleres mecánicos: presupuestos por WhatsApp y teléfono
 
 Atiende consultas de clientes, organiza los datos del vehículo y prepara y envía presupuestos según los servicios y tarifas reales que apruebe el taller. Los precios se facilitan en el formulario inicial y el taller puede actualizarlos enseñando los cambios a Api. Las solicitudes incompletas o especiales y las decisiones que requieren criterio técnico se derivan al equipo.
 
@@ -1445,7 +1445,7 @@ Cuánto cuesta un chatbot de WhatsAppAPI oficial o WhatsApp BusinessCómo automa
 ---
 Fuente: https://www.apibusiness.app/asistente-ia-para-bicicletas-y-patinetes.html
 
-# IA para talleres de bicicletas y patinetes
+# Asistente de IA y agente de voz para talleres de bicicletas y patinetes
 
 Atiende las consultas de WhatsApp, organiza solicitudes de reparación y prepara y envía presupuestos con los precios reales que facilitas en el formulario inicial y mantienes actualizados enseñándole a Api los cambios. Los casos incompletos o especiales pasan al equipo. Api se adapta a tu taller.
 
