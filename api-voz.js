@@ -373,7 +373,7 @@
   function burbuja(on) { bur.classList.toggle('on', !!on && !abierto); }
   /* En el móvil el bocadillo no sale al cargar (tapaba el botón principal): aparece al bajar más de una pantalla y se oculta a los 7 s */
   if (!(window.matchMedia && matchMedia('(max-width: 700px)').matches)) setTimeout(function () { burbuja(true); }, 900);
-  else { var burS = function () { if (window.scrollY > window.innerHeight * 0.8) { window.removeEventListener('scroll', burS); burbuja(true); setTimeout(function () { burbuja(false); }, 7000); } }; window.addEventListener('scroll', burS, { passive: true }); }
+  else { var burS = function () { if (window.scrollY > window.innerHeight * 0.8) { window.removeEventListener('scroll', burS); burbuja(true); clearTimeout(burT); burT = setTimeout(function () { burbuja(false); }, 7000); } }; window.addEventListener('scroll', burS, { passive: true }); setTimeout(burS, 1200); }
   /* El 3D se prepara en diferido: si la página ya lo usa (index), tras idle; si no, al acercarse al lanzador */
   var paginaCon3d = !!document.querySelector('script[src*="api3d-web.js"]');
   function prepara3d() { (window.requestIdleCallback || setTimeout)(cargar3d, { timeout: 4000 }); }
