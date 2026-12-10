@@ -1931,3 +1931,525 @@ Planes con IVA incluido y sin permanencia: Autónomo, 499 € de implantación y
 ## Más preguntas, bien explicadas
 
 Cuánto cuesta un chatbot de WhatsAppAPI oficial o WhatsApp BusinessCómo automatizar citas por WhatsAppAsistente de IA o recepcionistaRGPD y asistentes de IAQué puede y qué no puede hacer una IACómo preparar tu negocio para un asistente de IAQué información necesita un asistente de IA
+
+---
+Fuente: https://www.apibusiness.app/mas-funciones-de-api.html
+
+Más sobre Api
+
+# Todo lo que Api puede hacer por tu negocio
+Api es el asistente de IA y agente de voz de APIbusiness (Blackservice S.A.S.) para autónomos y pymes en España: atiende WhatsApp, redes, correo y llamadas, gestiona citas, presupuestos y pedidos, y pasa a una persona lo que necesita criterio.
+Estas son las funciones de Api que no caben en la portada: la app de tu empresa, la atención telefónica, el catálogo de WhatsApp, la agenda y la forma de empezar. Si prefieres verlas con tu negocio, prueba la demo gratis: no necesitas registrarte.
+Prueba la demo gratis con tu negocio
+
+Responde a tus clientes 24/7 por WhatsApp, Instagram, Facebook, Telegram y correo, y contesta el teléfono con voz cuando tú no puedes. Reserva citas, da presupuestos y gestiona tu negocio con la API oficial de Meta y con un tratamiento de datos conforme al RGPD.
+Cuando una conversación necesita criterio, tacto o una decisión, Api no improvisa: la pasa a una persona de tu equipo, con todo el contexto. Así no pierdes ningún cliente, ni siquiera cuando no puedes coger el móvil.
+Tú le enseñas una vez cómo atiendes: tus servicios, tus precios y tu forma de hablar. A partir de ahí, Api responde siempre como tú lo harías.
+Tú decides hasta dónde llega: desde atender y reservar citas, hasta hacer seguimiento de clientes y coordinar a tu equipo según tu plan.
+
+Una IA especializada que aprende contigo
+
+## Agente de IA para atención al cliente, citas y presupuestos
+La adaptamos a tu empresa y va aprendiendo a medida que le das información sobre tus servicios, tarifas, procesos y forma de atender. Atiende también fuera del horario habitual, de noche, los domingos y festivos, para que tus clientes reciban respuesta mientras tú atiendes a alguien o descansas.
+
+### Respuestas 24/7, también fuera de horario
+Atiende por WhatsApp, Telegram y tu correo de forma natural, con el mismo tono que usas con tus clientes: atención personalizada sin perderte de nada.
+
+### Agenda y recordatorios
+Organiza citas, cambios y avisos; ayuda a recordar la cita de mañana y a ofrecer los huecos que se liberan.
+
+### Presupuestos sin rehacerlos a mano
+La configuramos con los precios reales de tu negocio que facilitas en el formulario inicial; puedes mantenerlos al día enseñándole a Api las actualizaciones. Recoge los datos y prepara y envía cada presupuesto según tus reglas. Los casos incompletos o especiales pasan a una persona.
+
+### Cobro y seguimiento de facturas
+Ayuda a recordar facturas pendientes, dar seguimiento a los pagos y registrar el estado del cobro en las herramientas acordadas. La emisión se realiza desde el sistema de facturación del negocio.
+
+### Información de servicios y productos
+Responde con los datos de tu oferta, precios y condiciones que hayas facilitado. Si falta información, deriva la consulta a una persona.
+
+### Resúmenes a tu medida
+Recibe a diario o con la frecuencia acordada un resumen de citas, correos, mensajes, presupuestos y tareas pendientes, según las herramientas conectadas.
+
+### Cuando hace falta, te pasa la consulta
+Si llega una reclamación, falta información, es un caso especial o el audio no se entiende, no improvisa: deriva la consulta a una persona designada, según el proceso acordado con el negocio.
+
+### Aprendizaje progresivo, con tu conocimiento
+Cada vez que compartes información correcta y actualizada, la IA amplía su conocimiento del negocio para responder mejor sobre tus productos, servicios y procesos.
+
+Tu asistente se configura contigo y evoluciona a medida que le enseñas cómo funciona tu negocio.
+
+
+
+API PARA TU NEGOCIO 
+
+### Una IA que conoce tu negocio, no solo respuestas genéricas
+
+Api se configura con la información, los precios y la forma de trabajar de tu empresa. Puede ayudar con consultas, citas y presupuestos según el plan y las herramientas conectadas. Y cuando falta información o hace falta criterio, la conversación pasa a la persona que tú designes.
+
+Encontrar la solución para mi negocio → 
+
+
+
+
+Ver en YouTube 
+
+
+
+
+
+API PARA TU NEGOCIO 
+
+### Pruébalo con tu negocio antes de decidir
+
+La demo permite probar respuestas de ejemplo con información pública del negocio. Es orientativa: no equivale a configurar Api para tu empresa ni confirma reservas.
+
+Probar la demo gratis → 
+
+
+
+
+Ver en YouTube 
+
+
+
+
+
+
+MÁS QUE UN CHATBOT
+
+
+## Api vive en la app de tu empresa.
+
+Api trabaja por ti, automáticamente, las 24 horas. Pero nunca sola: desde la app en tu móvil mantienes el control de lo que ocurre en tu negocio.
+
+MODO ASISTENTE · «OYE API» Toca a Api, habla y te responde por voz; el micrófono solo se abre cuando lo tocas. Pídele el resumen del día, que prepare un mensaje o apunte una cita: tú lo confirmas con una frase («sí», «confirmo») o con los botones, y nada sale sin tu confirmación.
+
+
+
+- Avisos en tu móvil Recibe un aviso en el móvil cuando se añade una cita o alguien la cancela.
+- Tú sigues al mando Si una consulta requiere tu atención, Api te avisa para que puedas intervenir.
+- Todo en tu bolsillo Consulta el resumen del día y gestiona mensajes y agenda desde la app. 
+Descubre el pack para tu negocio → 
+
+
+
+«Oye Api» Tu asistente, a una llamada de voz. 
+
+
+TODA LA ACTIVIDAD, EN UN MISMO LUGAR
+
+### Y en la app, lo tienes todo a mano.
+Desliza para ver las pantallas de la app de tu empresa.
+
+
+
+API EN TU APP ApiTu asistente y lo que importa ahora
+
+API EN TU APP ConversacionesLo que escriben tus clientes
+
+API EN TU APP AgendaCitas y calendario
+
+API EN TU APP ClientesInformación de clientes
+
+API EN TU APP Mi empresaConexiones, pack y cuenta
+
+API EN TU APP ConexionesCalendar, correo y Telegram conectados
+
+API EN TU APP Oye ApiPropone la cita y tú la apruebas
+
+
+LA APP, PESTAÑA A PESTAÑA
+
+- Api Habla con tu asistente y mira lo que importa ahora: clientes que esperan a una persona y citas de hoy.
+- Agenda Las citas y el calendario de tu negocio.
+- Conversaciones Lo que escriben tus clientes y lo que ha contestado Api.
+- Clientes La ficha de cada cliente.
+- Mi empresa Conexiones, tu pack, usuarios y cuenta; y, en «Este dispositivo», los avisos, la voz de Api y los límites de Oye Api. Cada pestaña aparece según el pack contratado.
+
+
+
+
+
+Atención telefónica
+
+## Api también atiende el teléfono de tu negocio
+Api atiende las llamadas con voz, adaptado a las necesidades de cada empresa. Estos son ejemplos de lo que configuramos según tu negocio.
+
+### Centro de estética
+Citas por teléfono: reservar, cambiar la hora o cancelar, con las reglas de tu agenda.
+
+### Taller de bicicletas o patinetes
+Respuestas sobre reparaciones, plazos y fecha estimada de entrega.
+
+### Clínica dental o fisioterapia
+Pedir, cambiar o cancelar cita, con las reglas de la clínica. No da consejos médicos.
+
+### Taller de coches
+Estado de la reparación y presupuestos, con respuestas por voz.
+
+### Restaurante
+Toma de pedidos por teléfono, según la carta y el sistema de cada local.
+
+### Cuando hace falta, una persona
+Api avisa de que es una inteligencia artificial y pasa la llamada a quien tú decidas.
+
+El alcance se acuerda con cada empresa antes de empezar. Pregunta por tu caso
+
+Tu negocio, en el WhatsApp que ya conocen
+
+## Chatbot con IA para WhatsApp Business y API oficial de Meta
+El catálogo de WhatsApp muestra productos y servicios de forma clara y facilita que cada consulta avance hacia una compra o reserva.
+
+Menos interrupciones para que puedas atender a las personas que tienes delante.
+
+### Catálogo de productos y servicios
+Presenta tu oferta, precios e imágenes en una vitrina virtual dentro de WhatsApp, pensada para un pequeño negocio o para quien trabaja desde casa.
+
+### Respuestas con el mismo tono que usas con tus clientes
+La IA aprende cómo te comunicas con ellos, resuelve sus dudas y puede compartir precios e imágenes de tu catálogo.
+
+### Conversaciones organizadas
+Mantén a la vista nuevas consultas y seguimientos, sin perder el trato personal.
+
+Un canal familiar para mostrar lo que ofreces y atender con la personalidad de tu negocio.
+
+
+
+API PARA TU NEGOCIO 
+
+### Tus clientes ya conocen tu número. Revisemos cómo aprovecharlo.
+
+Antes de cambiar la forma de atender por WhatsApp, revisamos contigo tu cuenta y las opciones disponibles para conectar Api. Nuestra prioridad es estudiar cómo conservar el número que tus clientes ya conocen y separar el uso personal y profesional si hace falta.
+
+Revisar mi WhatsApp Business → 
+
+
+
+
+Ver en YouTube 
+
+
+
+Agenda y nuevas oportunidades
+
+## Automatiza citas por WhatsApp y organiza tu agenda con Google Calendar
+La agenda se adapta a las reglas de tu negocio para coordinar citas, cambios y avisos. Api puede conectarse con Google Calendar según el alcance acordado.
+La agenda se adapta a las reglas y al funcionamiento de cada negocio. Imagen ilustrativa creada con IA.
+
+
+
+API PARA TU NEGOCIO 
+
+### Dedícate a tu cliente. No pierdas de vista la siguiente cita.
+
+Entre un tratamiento y otro, responder mensajes y coordinar citas puede convertirse en otra jornada dentro de la jornada. Api puede ayudarte a organizar consultas, citas y recordatorios según las reglas de tu negocio y las herramientas que utilices.
+
+Organizar mi agenda → 
+
+
+
+
+Ver en YouTube 
+
+
+
+### Tu agenda y comunicación, mejor aprovechadas
+
+### Recordatorios
+Recuerdan la cita en el momento oportuno y ayudan a que tus clientes la tengan presente.
+
+### Cambios y cancelaciones
+Gestiona cambios y cancelaciones para que puedas reorganizar tu agenda con más facilidad.
+
+### Huecos disponibles
+Cuando se libera una cita, avisa a clientes interesados y te ayuda a aprovechar ese hueco.
+
+### Campañas y lanzamientos en un solo comando
+Con un solo comando, cuéntale a la IA tu promoción o lanzamiento. Te ayuda a ordenar la idea, preparar el mensaje y comunicarlo de una vez a tus clientes interesados, siguiendo las normas de comunicación de tu empresa.
+
+Agenda y huecos libres
+
+### ¿Se libera un hueco?
+Api puede ayudarte a avisar a clientes interesados que hayan aceptado recibir esos avisos, y a coordinar recordatorios según las reglas de tu negocio.
+Avisos con permiso Recordatorios Cambios y cancelaciones
+Planes para autónomos, empresas y pymes · desde 85 €/mes
+El alcance se acuerda contigo antes de empezar.
+Consultar planes
+Imagen ilustrativa creada con IA.
+
+Vitrina virtual y una IA a medida para el autónomo que trabaja desde casa.Apoyo al emprendedor y al pequeño autónomo
+
+## Tu catálogo de WhatsApp: una vitrina virtual para tu negocio desde casa.
+Ayudamos a quienes trabajan desde casa a mostrar y ofrecer sus productos o servicios en WhatsApp, como en un escaparate, para que sus clientes puedan descubrirlos y contactarles fácilmente.
+
+Opciones para acompañar el crecimiento de tu negocio
+
+## Más tiempo para lo importante.
+Organiza el trabajo a tu manera y cuenta con herramientas que se adaptan a las necesidades de tu negocio.
+
+
+
+
+API PARA TU NEGOCIO 
+
+### Más actividad no debería significar más desorden
+
+Cuando aumentan las consultas, también aumentan las tareas que interrumpen tu trabajo. Empieza por delegar las respuestas y gestiones repetitivas que más tiempo te quitan. Api se adapta a la información y los procesos que acordéis; los casos especiales siguen en manos de tu equipo.
+
+Ver cómo puede ayudarme Api → 
+
+
+
+
+Ver en YouTube 
+
+
+
+01 · A TU RITMO
+
+### Empieza por organizar tu día
+Dedica tu tiempo a atender a tus clientes y a las decisiones que requieren tu experiencia.
+
+02 · CON APOYO
+
+### Refuerza la atención
+Cuando lo necesites, reparte tareas y ayuda a que cada consulta reciba una respuesta cercana.
+
+03 · CON API
+
+### Automatiza tareas repetitivas
+Api puede atender consultas, organizar citas y preparar y enviar presupuestos con las reglas acordadas. Los casos especiales pasan a una persona.
+
+Ver planes y packs Imágenes ilustrativas.
+
+
+
+Sectores
+
+## Asistente de IA para estética, salud con cita, talleres y restaurantes
+Centros de estética, clínicas y consultas con cita, talleres mecánicos, restaurantes y pizzerías: adaptamos el asistente a los servicios, preguntas frecuentes y reglas de cada negocio.
+
+
+Centros de estética IA para WhatsApp, citas y recordatorios Salud con cita Citas, recordatorios y derivación al equipo Restaurantes y pizzerías Pedidos por teléfono y WhatsApp Talleres mecánicos Consultas, presupuestos y seguimiento Clínicas y consultas Atención administrativa con derivación humana Talleres de bicicletas y patinetes Consultas, citas y presupuestos Clínicas veterinarias Atención administrativa con derivación al equipo Inmobiliarias Consultas de inmuebles y visitas Gimnasios y entrenadores Horarios, sesiones y clases de prueba
+Centros de estética
+
+### Más tiempo de calidad para tus clientes.
+Organiza las citas y apoya la captación y el seguimiento de clientes para que puedas centrarte en atenderles.
+
+Talleres y empresas de transporte
+
+### De la consulta al presupuesto, con menos pasos.
+Con tus servicios, tarifas y condiciones como referencia, la IA recoge los datos necesarios, prepara y envía presupuestos según las tarifas y reglas de tu negocio, ayudándote a agilizar la venta.
+
+Microempresas y pymes
+
+### Más apoyo en las tareas de cada día.
+Los packs reúnen funciones adicionales —como agenda, CRM ligero y coordinación del equipo— para ayudarte a organizar el trabajo, según las necesidades de tu empresa.
+
+
+
+
+API PARA TU NEGOCIO 
+
+### Tú reparas en tu taller. Api puede ayudar a que cada consulta avance.
+
+No hace falta dejar una reparación a medias para responder las mismas preguntas una y otra vez. Con tus servicios, tarifas y condiciones como referencia, Api puede ayudar a recoger la información necesaria y preparar una respuesta. Si la consulta requiere valoración, la deriva a una persona.
+
+Mejorar la atención de mi taller → 
+
+
+
+
+Ver en YouTube 
+
+
+
+
+Creatividad para estética y masajes sobre organización de consultas y atención por WhatsApp.
+
+### Especialmente recomendado
+Centros de estética
+Clínicas y consultas con cita
+Restaurantes y pizzerías
+Tratamientos y terapias
+Farmacias
+Talleres mecánicos
+
+
+
+### Somos tan versátiles que trabajamos también con:
+Restaurantes y cafeterías
+Agencias de viajes
+Librerías
+Empresas de transporte
+Otros servicios
+
+
+Trabajamos con pymes y autónomos de toda España.
+
+
+
+
+
+Ejemplos reales e ilustrativos
+
+## Mira cómo puede trabajar tu IA especializada.
+Toca cualquier ejemplo para verlo ampliado.
+Las imágenes de ejemplo son ilustrativas; algunas se han creado con IA.
+
+Ejemplo gráfico del Pack Autónomo: implantación de 499 € y suscripción de 85 €/mes, IVA incluido y sin permanencia.
+La misma idea en cada caso: respuestas claras para tus clientes y menos tareas repetidas para ti. Los siguientes ejemplos son ilustrativos; sus precios y condiciones no son tarifas vigentes.
+Ejemplo ilustrativo de presupuesto para taller; los precios y condiciones son de muestra.Ejemplo ilustrativo de confirmación de cita para un centro de estética en WhatsApp.
+
+Respuestas claras antes de empezar
+
+## Preguntas frecuentes sobre IA para WhatsApp Business
+Precios, citas, API oficial de Meta, cuidado del número e impulso SEO hacia los primeros resultados.
+
+¿Cuánto cuesta un chatbot con inteligencia artificial para WhatsApp Business?
+Autónomo: 499 € de implantación y 85 €/mes; Empresa: 790 € y 159 €/mes; Pyme: 1.290 € y 299 €/mes. Los precios incluyen IVA y no tienen permanencia. La suscripción cubre el coste de los mensajes estándar de atención por WhatsApp hasta 1.000 al mes en Autónomo, 1.500 en Empresa y 2.000 en Pyme. Si se supera el límite, se puede ampliar en bloques de 1.000 mensajes por 25 €/mes. Las campañas promocionales y otras plantillas con coste especial se informan aparte; el importe de los bloques puede variar si Meta actualiza sus tarifas y avisaremos antes de aplicarlo.
+
+¿Cómo poner respuestas automáticas con IA en el WhatsApp de mi negocio?
+Api se configura con la información, servicios, tarifas y forma de atender de tu negocio, y se conecta mediante la API oficial de WhatsApp Business de Meta. Revisamos contigo el número, las opciones compatibles, los permisos y las reglas de mensajería antes de iniciar.
+
+¿Puedo conservar mi número de WhatsApp al automatizar la atención?
+Nuestra prioridad es ayudarte a mantener el número que tus clientes ya conocen. Trabajamos con la API oficial de WhatsApp Business de Meta y configuramos la atención para cuidar el canal: revisamos permisos, consentimiento, calidad y reglas de mensajería. Meta puede limitar cuentas por distintos motivos, así que no sería serio garantizar que nunca habrá restricciones; nos esforzamos por reducir riesgos y ayudarte a usarlo correctamente.
+
+¿Se puede conectar Api con Google Calendar?
+La agenda puede conectarse con Google Calendar para organizar citas, con permisos y reglas que se configuran y prueban antes de iniciar el servicio.
+
+Ver todas las preguntas frecuentes
+
+
+Más oportunidades. Más tiempo para ti.
+
+
+## Una guía de atención especializada para tu negocio
+
+Api conversa con tus clientes, ayuda a avanzar ventas, prepara y envía presupuestos y comparte enlaces de pago. También te envía resúmenes diarios, te da ideas para tus redes y pone a tu alcance un asistente financiero personal en su propia aplicación.
+
+
+
+La implantación crea la guía. La suscripción mantiene Api trabajando. Conocemos cómo funciona tu empresa y configuramos una guía de atención propia: tus servicios, procesos, tono y criterios para responder o pasar la consulta a una persona. La suscripción mantiene activo el asistente, sus canales, el coste de los mensajes estándar de atención por WhatsApp hasta el límite del plan, los resúmenes, el mantenimiento y el soporte.
+
+
+
+### Elige el pack que encaja contigo
+
+Los tres packs incluyen el coste de los mensajes estándar de atención por WhatsApp hasta el límite mensual del plan. El nivel cambia según ese volumen, las personas que atienden y la prioridad del soporte. La implantación se configura para cada negocio. Precios con IVA incluido y sin permanencia.
+
+
+
+
+Un proceso contigo
+
+## Empezar es más sencillo de lo que parece.
+Te acompañamos desde la primera conversación hasta que el asistente encaja con el día a día de tu negocio.
+
+
+
+### 1. Conocemos tu negocio
+Conocemos tus servicios, tu forma de atender y lo que quieres mejorar.
+
+### 2. Diseñamos y configuramos tu asistente
+Preparamos respuestas, funciones y una atención con la personalidad de tu negocio.
+
+### 3. Empiezas con acompañamiento
+Probamos la solución contigo y te acompañamos con soporte y mejoras continuas.
+
+
+Un proceso cercano para crear un asistente a la medida de tu negocio.
+
+
+
+
+Servicio adicional
+
+## Más visibilidad. Más oportunidades.
+Posicionamiento SEO/SEM y gestión de redes, con un plan de trabajo adaptado a tu negocio.
+Conoce el servicio
+
+Conoce el proceso
+
+## ¿Qué ocurre antes de que Api atienda?
+Descubre cómo adaptamos el asistente, revisamos contigo las respuestas y esperamos tu visto bueno antes de ponerlo en línea.
+Ver cómo funciona Api
+
+---
+Fuente: https://www.apibusiness.app/resultados-whatsapp-y-voz.html
+
+Resultados publicados
+
+# Resultados publicados de WhatsApp y agentes de voz, por sector
+Api es el asistente de IA y agente de voz de APIbusiness (Blackservice S.A.S.) para autónomos y pymes en España: atiende WhatsApp, redes, correo y llamadas, gestiona citas, presupuestos y pedidos, y pasa a una persona lo que necesita criterio.
+Casos y estudios que han publicado terceros sobre WhatsApp y agentes de voz en clínicas, estética, talleres y restauración. No son resultados de Api: te los mostramos para que veas qué se ha medido en cada sector.
+Prueba la demo gratis con tu negocio
+
+## Resultados con WhatsApp: clínicas, estética, talleres y restauración
+
+Ver más ejemplos publicados
+
+12 → 95 citas al mes por WhatsApp en un taller mecánico en España, y las llamadas al día bajaron de 40 a 15.
+Taller · tres meses · caso publicado por Inbox IA.
+
+0 → 38 reservas de taller por WhatsApp a la semana en una tienda de bicicletas en España; las llamadas bajaron de 45 a 12 al día.
+Bicicletería con taller · tres meses · caso publicado por Inbox IA.
+
+×2 instalaciones al día en un taller de cinco personas, con respuesta en menos de 10 segundos.
+Taller pequeño · seis meses · caso publicado por Zelix Labs.
+
+×40 de retorno de lo invertido en mensajes con recordatorios de revisión por WhatsApp en un concesionario.
+Posventa · un año · caso publicado por WhatsApp.
+
+×6 reservas de citas en un año en una marca dental al pasar a WhatsApp, con un 38 % menos de coste por contacto.
+Odontología · un año · caso publicado por WhatsApp.
+
++34 % de citas en un centro odontológico: de 300 a 400 al mes con recordatorios y mensajes automáticos.
+Odontología · un trimestre · caso publicado por Spoki.
+
+31 % → 54 % de contactos convertidos en cita en una clínica estética; las ausencias bajaron del 23 % al 11 %.
+Estética · respuesta de 6 horas a 5 minutos · caso publicado por QuickReply.ai.
+
++25 % de reservas y +18 % de asistencia a las citas en un centro de estética médica.
+Estética médica · asistente 24 horas · caso publicado por OmniChat.
+
++21 % de reservas de tratamientos y +17 % de ventas totales con un asistente en WhatsApp.
+Belleza y cosmética · tres meses · caso publicado por WhatsApp.
+
++72 % de ventas en un año con campañas y fidelización por WhatsApp en una cadena de pizzerías; 6,3 veces lo invertido en mensajes.
+Restauración · 2023 frente a 2022 · caso publicado por WhatsApp.
++30 % de reservas de servicios de cejas y labio atribuibles a WhatsApp.
+Belleza · dos meses · caso publicado por WhatsApp.
+
+×6 citas al mes con anuncios que abren WhatsApp y un agente de IA que contesta al instante, también de noche.
+Equipo comercial · tres meses · caso publicado por WhatsApp.
+
++8 % de reservas y +36 % de registro automático de pacientes en una red de hospitales.
+Salud · dos meses · caso publicado por WhatsApp.
+
+
+Resultados concretos de otros negocios. Varían según el sector, el periodo y la estrategia; no son resultados de Api. Los resultados los declaró cada empresa.
+
+## Resultados con agentes de voz
+
+Llamadas que ya no se pierden · casos publicados
+
+### Una llamada sin contestar suele ser un cliente que llama a otro.
+
+
+
+CLÍNICA DENTAL · ESPAÑA 38 % → 0 % de llamadas perdidas en 90 días con un agente de voz, y un 42 % más de citas al mes.
+Tres sedes y un solo número · caso publicado por Optimuscall.
+
+TALLERES · ESPAÑA 1.200 citas al mes gestionadas por voz en cinco talleres, sin que ningún mecánico deje el motor para coger el teléfono.
+Cadena de cinco talleres · caso publicado por Optimuscall.
+
+QUIROPRÁCTICA · VOZ 44 % de las citas reservadas por el agente de voz llegaron fuera de horario: noches y fines de semana.
+364 llamadas contestadas en 12 meses · caso publicado por Small Biz Strategy.
+
+
+
+Resultados que publicó cada empresa citada sobre su cliente; no son resultados de Api. En un análisis de 16,7 millones de llamadas perdidas (2026), el 69 % nunca se devolvió en 48 horas.
+
+
+Calcula lo que supondría en tu negocio · Prueba la demo gratis con tu negocio
