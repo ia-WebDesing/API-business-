@@ -315,6 +315,7 @@
   var IA_ACTIVA = true;
   var IA_URL = 'https://webdesign-api-web.chat-b00.workers.dev'; /* Worker desplegado el 10/12/2026 */
   var IA_TIMEOUT = 8000, VOZ_TIMEOUT = 8000, ESPERA_TEXTO_VOZ = 2500;
+  var VEL = 1.2; /* velocidad de la voz de Api en las cuatro rutas (IA, mp3, navegador y texto); el tono no cambia */
   var CFG = window.APIVOZ_CFG || {};
   if (CFG.ia === true) IA_ACTIVA = true;
   if (typeof CFG.url === 'string' && /^https?:\/\//.test(CFG.url)) IA_URL = CFG.url.replace(/\/$/, '');
@@ -326,8 +327,27 @@
   var reducido = !!(mq && mq.matches);
   var ES_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  /* iPhone/iPad: el dictado de Safari comparte la sesión de audio con la voz de Api y deja de oír tras la primera respuesta hablada.
+     Si el Worker tiene encendida la transcripción, el motor pasa a ser una grabadora (voz-grabadora.js): micrófono abierto y soltado en cada turno,
+     corte solo al callar o a los 10 s, y el audio se transcribe en el Worker (no se guarda). Sin eso se sigue con el dictado del navegador. */
+  var GRAB = null;
+  function subirAudio(bytes, tipo) {
+    return fetch(IA_URL + '/v1/api-web/transcribir?tipo=' + encodeURIComponent(tipo), { method: 'POST', headers: { 'content-type': 'application/octet-stream' }, body: bytes, credentials: 'omit', cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('transcripcion'); return r.json(); })
+      .then(function (j) { return String(j && j.texto || ''); });
+  }
+  function prepararGrabadora() {
+    if (!ES_IOS || !IA_ACTIVA || typeof fetch !== 'function' || !window.MediaRecorder || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+    fetch(IA_URL + '/config', { credentials: 'omit', cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
+      if (!c || c.transcribir !== true) return;
+      var sc = document.createElement('script'); sc.src = base + 'voz-grabadora.js'; sc.async = true;
+      sc.onload = function () { if (window.VozGrabadora && window.VozGrabadora.disponible()) { GRAB = window.VozGrabadora.crear(subirAudio); SR = GRAB; } };
+      document.head.appendChild(sc);
+    }).catch(function () {});
+  }
   var redLenta = !!(navigator.connection && (navigator.connection.saveData || /(^|-)2g$/.test(navigator.connection.effectiveType || '')));
   var equipoJusto = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) || (navigator.deviceMemory && navigator.deviceMemory <= 2);
+  prepararGrabadora();
 
   /* ---------- Robot: 3D si el equipo lo aguanta; si no, el robot 2D animado ----------
      El 3D (marca/api3d.js, el mismo de la web) se carga en diferido: tras idle si la página ya lo usa (se aprovecha su caché),
@@ -418,11 +438,11 @@
         analyser.getByteTimeDomainData(ampBuf); var s = 0;
         for (var i = 0; i < ampBuf.length; i++) { var v = (ampBuf[i] - 128) / 128; s += v * v; }
         amp = Math.min(1, Math.sqrt(s / ampBuf.length) * 4); real = true;
-      } else { amp = 0.4 + 0.25 * Math.sin(t * 6.1); }
+      } else { amp = 0.4 + 0.25 * Math.sin(t * 6.1 * VEL); }
       ampVal = amp; ampReal = real;
       if (api3d) { try { api3d.energia(real ? amp : null); } catch (e) {} }
-      robotEl.style.setProperty('--g-rot', (Math.sin(t * 5.2) * amp * 6 + Math.sin(t * 2.3) * amp * 2).toFixed(2) + 'deg');
-      robotEl.style.setProperty('--g-y', (-Math.abs(Math.sin(t * 5.2)) * amp * 6).toFixed(2) + 'px');
+      robotEl.style.setProperty('--g-rot', (Math.sin(t * 5.2 * VEL) * amp * 6 + Math.sin(t * 2.3 * VEL) * amp * 2).toFixed(2) + 'deg');
+      robotEl.style.setProperty('--g-y', (-Math.abs(Math.sin(t * 5.2 * VEL)) * amp * 6).toFixed(2) + 'px');
       robotEl.style.setProperty('--g-s', (1 + amp * 0.035).toFixed(3));
       if (layer) layer.style.setProperty('--amp', amp.toFixed(2));
       rafAmp = requestAnimationFrame(f);
@@ -566,6 +586,44 @@
     pasos.push(function () { return pasoNavegador(texto, mi, arranca, termina); });
     intenta(pasos, 0);
   }
+  /* Velocidad sin subir el tono: playbackRate de un <audio> conserva el tono (preservesPitch); en un AudioBufferSource lo subiría. */
+  function sinCambioDeTono(a) { try { a.preservesPitch = true; a.webkitPreservesPitch = true; a.mozPreservesPitch = true; } catch (e) {} }
+  /* Voz de IA a VEL con un <audio>. Fuera de iOS pasa por el efecto de voz y el medidor (solo si el contexto de audio está activo); en iOS suena sin efecto, como el mp3 local. */
+  function viaElemento(datos, mi, arranca, termina) {
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(new Blob([datos], { type: 'audio/mpeg' })), a = new Audio(url), c = ES_IOS ? null : ctxAudio(), usado = false;
+      a.preload = 'auto'; a.defaultPlaybackRate = VEL; a.playbackRate = VEL; sinCambioDeTono(a);
+      var listo = c && c.state !== 'running' && c.resume ? Promise.race([c.resume(), new Promise(function (r) { setTimeout(r, 800); })]).catch(function () {}) : Promise.resolve();
+      listo.then(function () {
+        if (mi !== llamada) { try { URL.revokeObjectURL(url); } catch (e) {} res(); return; }
+        if (c && c.state === 'running') {
+          try {
+            if (!cadena || cadena.c !== c) { cadena = montarCadena(c); cadena.c = c; }
+            c.createMediaElementSource(a).connect(cadena.ent); usado = true;
+            analyser = cadena.an; ampBuf = new Uint8Array(analyser.fftSize);
+          } catch (e) { analyser = null; ampBuf = null; }
+        }
+        audEl = a; blobUrl = url;
+        a.onended = function () { if (blobUrl === url) { URL.revokeObjectURL(url); blobUrl = ''; } termina(); };
+        a.play().then(function () { if (mi !== llamada) { res(); return; } rutaVoz = usado ? 'ia' : 'ia-sin-efecto'; arranca(); res(); },
+          function (e) { if (audEl === a) audEl = null; if (blobUrl === url) { try { URL.revokeObjectURL(url); } catch (x) {} blobUrl = ''; } analyser = null; ampBuf = null; rej(e); });
+      });
+    });
+  }
+  /* Reserva: Web Audio a velocidad normal (si el <audio> no puede sonar). */
+  function viaBuffer(datos, mi, arranca, termina) {
+    var c = ctxAudio();
+    if (!c) return Promise.reject(new Error('sin audio'));
+    return new Promise(function (res, rej) { var p = c.decodeAudioData(datos, res, rej); if (p && p.catch) p.catch(rej); }).then(function (buf) {
+      if (mi !== llamada) return;
+      if (!cadena || cadena.c !== c) { cadena = montarCadena(c); cadena.c = c; }
+      var s = c.createBufferSource(); s.buffer = buf; s.connect(cadena.ent); srcActual = s;
+      analyser = cadena.an; ampBuf = new Uint8Array(analyser.fftSize);
+      s.onended = function () { if (srcActual === s) srcActual = null; termina(); };
+      if (c.state === 'suspended') c.resume();
+      s.start(0); rutaVoz = 'ia'; arranca();
+    });
+  }
   function pasoIA(token, mi, arranca, termina) {
     return new Promise(function (ok, ko) {
       var ab = typeof AbortController === 'function' ? new AbortController() : null, t = setTimeout(function () { if (ab) ab.abort(); }, VOZ_TIMEOUT);
@@ -574,21 +632,7 @@
         .then(function (r) { if (!r.ok || !/^audio\//.test(r.headers.get('content-type') || '')) throw new Error('voz'); return r.arrayBuffer(); })
         .then(function (datos) {
           clearTimeout(t); if (mi !== llamada) { ok(); return; }
-          var c = ctxAudio();
-          if (c) {
-            return new Promise(function (res, rej) { var p = c.decodeAudioData(datos, res, rej); if (p && p.catch) p.catch(rej); }).then(function (buf) {
-              if (mi !== llamada) { ok(); return; }
-              if (!cadena || cadena.c !== c) { cadena = montarCadena(c); cadena.c = c; }
-              var s = c.createBufferSource(); s.buffer = buf; s.connect(cadena.ent); srcActual = s;
-              analyser = cadena.an; ampBuf = new Uint8Array(analyser.fftSize);
-              s.onended = function () { if (srcActual === s) srcActual = null; termina(); };
-              if (c.state === 'suspended') c.resume();
-              s.start(0); rutaVoz = 'ia'; arranca(); ok();
-            });
-          }
-          var url = URL.createObjectURL(new Blob([datos], { type: 'audio/mpeg' })), a = new Audio(url); audEl = a; blobUrl = url;
-          a.onended = function () { if (blobUrl === url) { URL.revokeObjectURL(url); blobUrl = ''; } termina(); };
-          return a.play().then(function () { rutaVoz = 'ia-sin-efecto'; arranca(); ok(); });
+          return viaElemento(datos, mi, arranca, termina).then(function () { ok(); }, function () { return viaBuffer(datos, mi, arranca, termina).then(function () { ok(); }); });
         })
         .catch(function () { clearTimeout(t); ko(); });
     });
@@ -607,6 +651,7 @@
       var a = new Audio(base + 'voz/api-' + id + '.mp3'), listo = false; audEl = a;
       a.addEventListener('error', function () { if (!listo) ko(); });
       a.onended = function () { termina(); };
+      a.defaultPlaybackRate = VEL; a.playbackRate = VEL; sinCambioDeTono(a);
       medirElemento(a);
       var p = a.play();
       if (p && p.then) p.then(function () { if (mi !== llamada) { ok(); return; } listo = true; rutaVoz = 'mp3'; arranca(); ok(); }, function () { analyser = null; ampBuf = null; ko(); }); else { listo = true; rutaVoz = 'mp3'; arranca(); ok(); }
@@ -618,7 +663,7 @@
       if (!window.speechSynthesis || typeof SpeechSynthesisUtterance !== 'function') { ko(); return; }
       try {
         var u = new SpeechSynthesisUtterance(textoHablado(texto)), vs = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
-        u.lang = 'es-ES'; for (var i = 0; i < vs.length; i++) { if (/^es(-|_)ES/i.test(vs[i].lang)) { u.voice = vs[i]; break; } }
+        u.lang = 'es-ES'; u.rate = VEL; for (var i = 0; i < vs.length; i++) { if (/^es(-|_)ES/i.test(vs[i].lang)) { u.voice = vs[i]; break; } }
         var empezado = false;
         u.onstart = function () { empezado = true; rutaVoz = 'navegador'; arranca(); ok(); };
         u.onend = function () { termina(); }; u.onerror = function () { if (!empezado) ko(); else termina(); };
@@ -730,7 +775,7 @@
     if (!s || !microViva(s)) return;
     microTimers(s); s.estado = 'cerrando'; s.cierre = 'enviar';
     try { s.r.stop(); } catch (e) {}
-    s.tCierre = setTimeout(function () { s.tCierre = null; if (micro.s !== s) return; try { s.r.abort(); } catch (e) {} s.tAbort = setTimeout(function () { s.tAbort = null; if (micro.s !== s) return; entrega(s); }, 400); }, FIN_MAX_MS);
+    s.tCierre = setTimeout(function () { s.tCierre = null; if (micro.s !== s) return; try { s.r.abort(); } catch (e) {} s.tAbort = setTimeout(function () { s.tAbort = null; if (micro.s !== s) return; entrega(s); }, 400); }, s.grab ? (s.r.esperaFinal || 14000) : FIN_MAX_MS);
   }
   function entrega(s) {
     var t = (s.final || s.parcial || '').trim(); microLiberar(s);
@@ -739,13 +784,14 @@
   }
   function microAbrir() {
     if (micro.s && micro.s.estado !== 'cerrando') microCortar(micro.s);
-    var s = { n: ++micro.n, r: null, estado: 'abriendo', fin: false, final: '', parcial: '', cierre: '', t0: Date.now() };
+    var s = { n: ++micro.n, r: null, estado: 'abriendo', fin: false, final: '', parcial: '', cierre: '', t0: Date.now(), grab: !!(GRAB && SR === GRAB) };
     try {
       var r = s.r = new SR(); r.lang = 'es-ES'; r.continuous = false; r.interimResults = true; r.maxAlternatives = 1;
       function escucha() { if (!microViva(s) || s.estado !== 'abriendo') return; s.estado = 'escuchando'; if (s.tArranque) { clearTimeout(s.tArranque); s.tArranque = null; } hEscucha(); }
       ['start', 'audiostart', 'soundstart', 'speechstart'].forEach(function (n) { r['on' + n] = escucha; });
       r.onresult = function (e) {
-        if (!microViva(s)) return; escucha();
+        /* Tras cerrar para enviar (toque o tope) el resultado final llega después: se acepta; la grabadora solo entrega texto así */
+        if (micro.s !== s || (s.estado === 'cerrando' && s.cierre !== 'enviar')) return; escucha();
         var fin = '', par = '';
         for (var i = 0; i < e.results.length; i++) { var x = e.results[i]; if (!x || !x[0]) continue; if (x.isFinal) fin += x[0].transcript; else par += x[0].transcript; }
         s.final = fin; s.parcial = par || s.parcial; if (fin) s.parcial = '';
@@ -766,8 +812,9 @@
       micro.s = s;
       r.start();
     } catch (e) { if (micro.s === s) microCortar(s); return null; }
-    s.tArranque = setTimeout(function () { s.tArranque = null; if (!microViva(s) || s.estado !== 'abriendo') return; microCortar(s); hSinArranque(); }, ARRANQUE_MAX_MS);
-    s.tTope = setTimeout(function () { s.tTope = null; if (!microViva(s)) return; microSoltar(s); }, ESCUCHA_MAX_MS);
+    /* La grabadora espera al aviso de permiso del micrófono (puede tardar) y sube el audio al acabar: más margen que el dictado */
+    s.tArranque = setTimeout(function () { s.tArranque = null; if (!microViva(s) || s.estado !== 'abriendo') return; microCortar(s); hSinArranque(); }, s.grab ? 30000 : ARRANQUE_MAX_MS);
+    s.tTope = setTimeout(function () { s.tTope = null; if (!microViva(s)) return; microSoltar(s); }, s.grab ? 28000 : ESCUCHA_MAX_MS);
     return s;
   }
   /* Manejadores de la conversación */
@@ -787,7 +834,7 @@
     if (cod === 'no-speech') { hVacio(); return; }
     if (cod === 'not-allowed' || cod === 'service-not-allowed') { micDenegado = true; mostrarEscribir('No tengo permiso para el micrófono. Puedes escribirme aquí'); return; }
     if (cod === 'audio-capture') { micDenegado = true; mostrarEscribir('No encuentro un micrófono. Puedes escribirme aquí'); return; }
-    if (cod === 'network') { mostrarEscribir('La voz necesita conexión y no la hay. Puedes escribirme aquí'); return; }
+    if (cod === 'network') { if (GRAB && SR === GRAB) { pausarEscucha('No he podido transcribir ahora. Toca a Api para repetir'); return; } mostrarEscribir('La voz necesita conexión y no la hay. Puedes escribirme aquí'); return; }
     pausarEscucha('No he podido usar el micrófono. Toca a Api para reintentar');
   }
   function mostrarEscribir(msg) {
