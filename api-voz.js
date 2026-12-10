@@ -371,7 +371,9 @@
   var btn = el('button', { id: 'api-voz-btn', type: 'button', 'aria-label': 'Hablar con Api, tu asistente: tócalo y pregúntale por voz', 'aria-haspopup': 'dialog', 'aria-controls': 'api-modo' }, [robotEl, bur]);
   var burT = 0, abierto = false, yaAbierto = false;
   function burbuja(on) { bur.classList.toggle('on', !!on && !abierto); }
-  setTimeout(function () { burbuja(true); }, 900);
+  /* En el móvil el bocadillo no sale al cargar (tapaba el botón principal): aparece al bajar más de una pantalla y se oculta a los 7 s */
+  if (!(window.matchMedia && matchMedia('(max-width: 700px)').matches)) setTimeout(function () { burbuja(true); }, 900);
+  else { var burS = function () { if (window.scrollY > window.innerHeight * 0.8) { window.removeEventListener('scroll', burS); burbuja(true); setTimeout(function () { burbuja(false); }, 7000); } }; window.addEventListener('scroll', burS, { passive: true }); }
   /* El 3D se prepara en diferido: si la página ya lo usa (index), tras idle; si no, al acercarse al lanzador */
   var paginaCon3d = !!document.querySelector('script[src*="api3d-web.js"]');
   function prepara3d() { (window.requestIdleCallback || setTimeout)(cargar3d, { timeout: 4000 }); }
