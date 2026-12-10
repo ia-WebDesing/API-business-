@@ -5,7 +5,8 @@
 (function (raiz) {
   'use strict';
   var MAX_MS = 10000, SILENCIO_MS = 1200, SIN_VOZ_MS = 6000, UMBRAL = 0.018;   // calla 1,2 s tras hablar → fin; 6 s sin voz → fin
-  function tipoDe(mime) { return /mp4|aac/.test(mime) ? 'mp4' : /ogg/.test(mime) ? 'ogg' : (!mime && /iP(hone|ad|od)/.test(raiz.navigator.userAgent) ? 'mp4' : 'webm'); }   // iOS siempre graba mp4, aunque no diga el tipo
+  function esIOS() { var n = raiz.navigator; return !!(n && ((n.userAgent && /iP(hone|ad|od)/.test(n.userAgent)) || (n.platform === 'MacIntel' && n.maxTouchPoints > 1))); }
+  function tipoDe(mime) { return /mp4|aac/.test(mime) ? 'mp4' : /ogg/.test(mime) ? 'ogg' : (!mime && esIOS() ? 'mp4' : 'webm'); }   // iOS siempre graba mp4, aunque no diga el tipo
   function disponible() { return !!(raiz.MediaRecorder && raiz.navigator && raiz.navigator.mediaDevices && raiz.navigator.mediaDevices.getUserMedia); }
   function leer(blob) {
     if (typeof blob.arrayBuffer === 'function') return blob.arrayBuffer();
