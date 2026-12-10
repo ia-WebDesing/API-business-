@@ -1058,7 +1058,7 @@ Tampoco inventa precios ni disponibilidad. Cuando falta un dato, lo dice y te av
 
 ## Cancelaciones y huecos libres
 
-Una cancelación de última hora suele quedarse sin cubrir porque nadie tiene tiempo de escribir a la lista de espera. Con el calendario conectado, Api puede avisar a las personas interesadas que hayan dado su consentimiento y coger la primera respuesta que encaje con tus reglas. No garantizamos que el hueco se llene: depende de tus clientes.
+Una cancelación de última hora suele quedarse sin cubrir porque nadie tiene tiempo de escribir a la lista de espera. Con el calendario conectado, Api puede avisar a las personas interesadas que hayan dado su consentimiento y coger la primera respuesta que encaje con tus reglas. Api avisa al momento a los clientes de tu lista de espera que lo hayan aceptado, para que el hueco se pueda volver a ocupar.
 
 ## Bonos y packs de tratamientos
 
