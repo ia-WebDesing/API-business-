@@ -757,7 +757,7 @@ body main>section,body main>section.section,body main>section.section.alt,body m
 <div class="wrap">
 <div class="section-head"><div class="eyebrow">Agente de voz</div><h2>Añade el agente de voz a tu pack</h2><p>Api contesta tus llamadas, atiende a tus clientes y responde las preguntas frecuentes, igual que hace en WhatsApp. También toma citas y da recordatorios según tu configuración. Precios con IVA incluido y sin permanencia. Los minutos incluidos valen para llamadas entrantes y salientes. El minuto extra se cobra por minuto completo.</p></div>
 <h3 class="packs-subtitle" style="text-align:center;margin:8px auto 20px;font-size:1.2rem;color:#f1f3f7">Solo agente de voz</h3>
-<div aria-label="Agente de voz: planes Autónomo, Empresa y Pyme" class="packs-grid" role="region" tabindex="0">
+<p aria-hidden="true" class="mobile-swipe-hint" style="text-align:center!important">Desliza para descubrir los planes →</p><div aria-label="Agente de voz: planes Autónomo, Empresa y Pyme" class="packs-grid" role="region" tabindex="0">
 <article class="pack-card">
 <span class="pack-label">Solo voz</span><h3>Autónomo</h3>
 <p class="pack-price"><strong class="pack-monthly">Inicial desde 250 €</strong><span>Mensualidad: 105 €/mes</span></p><ul class="pack-features"><li><strong>500 minutos de voz</strong> entrantes y salientes incluidos.</li><li>Minuto extra: 0,26 €.</li></ul>
@@ -775,7 +775,7 @@ body main>section,body main>section.section,body main>section.section.alt,body m
 </article>
 </div>
 <h3 class="packs-subtitle" style="text-align:center;margin:8px auto 20px;font-size:1.2rem;color:#f1f3f7">¿Ya tienes tu pack? Añade la voz y paga solo la mitad de su implantación</h3>
-<div aria-label="Añadir agente de voz a tu pack: planes Autónomo, Empresa y Pyme" class="packs-grid" role="region" tabindex="0">
+<p aria-hidden="true" class="mobile-swipe-hint" style="text-align:center!important">Desliza para descubrir los planes →</p><div aria-label="Añadir agente de voz a tu pack: planes Autónomo, Empresa y Pyme" class="packs-grid" role="region" tabindex="0">
 <article class="pack-card">
 <span class="pack-label">Con tu pack</span><h3>Autónomo</h3>
 <p class="pack-price"><strong class="pack-monthly">+ 105 €/mes</strong><span>Implantación de la voz desde 125 € (la mitad que en solo voz)</span></p>
@@ -795,8 +795,24 @@ body main>section,body main>section.section,body main>section.section.alt,body m
 <a class="pack-cta" href="https://wa.me/34685758321?text=Quiero%20informaci%C3%B3n%20de%20a%C3%B1adir%20el%20agente%20de%20voz%20al%20pack%20Pyme%20de%20Api">Añadir voz a mi pack</a>
 </article>
 </div>
-<p class="pack-note">La voz se suma a la mensualidad de tu pack. Las tarifas de telefonía y mensajería de terceros pueden variar; te informaremos antes de aplicar cualquier cambio.</p></div>
+<p class="pack-note" style="text-align:center!important">La voz se suma a la mensualidad de tu pack. Las tarifas de telefonía y mensajería de terceros pueden variar; te informaremos antes de aplicar cualquier cambio.</p></div>
 </section>
+<script>
+(function(){
+  function centerVoicePlans(){
+    if(!window.matchMedia('(max-width:760px)').matches)return;
+    document.querySelectorAll('#agente-de-voz .packs-grid').forEach(function(row){
+      var card=row.querySelector('.pack-card.recommended')||row.children[1];
+      if(!card)return;
+      var rowRect=row.getBoundingClientRect(),cardRect=card.getBoundingClientRect();
+      row.scrollLeft+=(cardRect.left-rowRect.left)-(row.clientWidth-card.clientWidth)/2;
+    });
+  }
+  function init(){requestAnimationFrame(function(){requestAnimationFrame(centerVoicePlans);});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+  window.addEventListener('resize',function(){requestAnimationFrame(centerVoicePlans);},{passive:true});
+})();
+</script>
 <section class="section faq-home" id="faq-principal"><div class="wrap"><div class="section-head"><div class="eyebrow">Respuestas claras antes de empezar</div><h2>Preguntas frecuentes sobre el asistente de IA Api</h2><p>Precio, número de WhatsApp, agenda, RGPD, llamadas y plazos.</p></div><div class="faq-list"><details><summary>¿Qué es Api y quién está detrás?</summary><p>Api es el asistente de IA y agente de voz de APIbusiness, un servicio de Blackservice S.A.S. para autónomos y pymes de todo el mundo. Atiende WhatsApp, redes, correo y llamadas, gestiona citas, presupuestos y pedidos, y pasa a una persona lo que necesita criterio. Puedes probarlo gratis con tu negocio, sin registro.</p></details><details><summary>¿Cuánto cuesta Api?</summary><p>Autónomo: 499 € de implantación y 85 €/mes; Empresa: 790 € y 159 €/mes; Pyme: 1.290 € y 299 €/mes. Todos con IVA incluido y sin permanencia. La suscripción cubre hasta 1.000, 1.500 o 2.000 mensajes estándar de WhatsApp al mes; ampliar cuesta 25 € por cada 1.000. El agente de voz se añade aparte desde 105 €/mes: mira sus precios en la sección «Agente de voz» de esta página.</p></details><details><summary>¿Puedo conservar mi número de WhatsApp?</summary><p>Nuestra prioridad es que mantengas el número que tus clientes ya conocen. Trabajamos con la API oficial de WhatsApp Business de Meta y revisamos contigo permisos, consentimiento y reglas de mensajería antes de empezar. Meta puede limitar cuentas, así que no prometemos que nunca habrá restricciones.</p></details><details><summary>¿Se conecta con Google Calendar?</summary><p>Sí, la agenda puede conectarse con Google Calendar para organizar citas, con permisos y reglas que se configuran y prueban antes de iniciar el servicio. Api ofrece huecos, gestiona cambios, envía recordatorios y puede ofrecer los huecos que se liberan, según el alcance acordado contigo.</p></details><details><summary>¿Cumple el RGPD?</summary><p>El servicio opera bajo contrato de Encargado del Tratamiento conforme al RGPD de la Unión Europea. Api se identifica como IA y configuramos permisos y comunicaciones según el uso acordado con cada negocio. Revisamos las obligaciones de tu actividad y herramientas antes de poner el servicio en marcha.</p></details><details><summary>¿Qué pasa si Api no sabe responder?</summary><p>No improvisa. Si falta información, llega una reclamación o es un caso especial, Api pasa la conversación a la persona que tú designes, con todo el contexto, según el proceso acordado con tu negocio. Así tu cliente no se queda sin respuesta y tú decides qué se contesta.</p></details><details><summary>¿Api atiende llamadas con voz?</summary><p>Sí. Api contesta el teléfono con voz, adaptado a cada empresa: citas en estética o clínicas, estado de reparaciones en talleres o pedidos en restaurantes, según tus reglas. Avisa de que es una inteligencia artificial, no da consejos médicos y pasa la llamada a quien tú decidas.</p></details><details><summary>¿Cuánto tarda en estar lista?</summary><p>El plazo concreto se acuerda contigo antes de empezar. Primero conocemos tu negocio, después diseñamos y configuramos tu asistente con tus servicios, precios y tono, y lo probamos antes de iniciar el servicio. Empiezas con acompañamiento. Para empezar, escríbenos «INFO» por WhatsApp.</p></details><details><summary>¿Puedo probarlo antes de contratar?</summary><p>Sí. La demo es gratis y no pide registro: indicas tu empresa y tu web o redes, la IA lee tus servicios y precios públicos y responde como tu asistente, hasta 10 preguntas. Es orientativa: no equivale a configurar Api para tu empresa ni confirma reservas.</p></details></div><p class="center-note"><a href="https://www.apibusiness.app/preguntas-frecuentes.html">Ver todas las preguntas frecuentes</a></p></div></section>
 <section class="final-cta" id="contacto">
 <div class="wrap"><div class="eyebrow">Hablemos de tu negocio</div><h2>¿Qué te gustaría mejorar en tu negocio?</h2><p>Cuéntanos qué quieres organizar o mejorar y te ayudamos a dar el siguiente paso con un asistente de IA especializado en tu empresa.</p><div class="rv-fila" style="justify-content:center"><a class="button" href="https://wa.me/34685758321?text=Hola%2C%20quiero%20mejorar%20la%20atenci%C3%B3n%20de%20mi%20negocio">Hablar por WhatsApp</a><span class="rv" data-figura="frente" data-frase="¡Me encantaría ayudarte!" data-modo="baila" data-pose="derecha"></span></div><p class="contact-number">WhatsApp · +34 685 75 83 21</p><p class="contact-email">Correo: <a href="mailto:info@apibusiness.app">info@apibusiness.app</a></p><p class="mini-note">Cuéntanos qué tareas te quitan tiempo y te orientamos sobre el pack adecuado.</p><p class="mini-note"><strong>La tecnología del futuro, trabajando para tu negocio hoy.</strong></p></div>
