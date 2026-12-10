@@ -651,8 +651,10 @@
     if (ES_IOS) return;
     var c = ctxA; if (!c || c.state !== 'running') return;
     try {
-      var s = c.createMediaElementSource(a), an = c.createAnalyser(); an.fftSize = 256;
-      s.connect(an); an.connect(c.destination); analyser = an; ampBuf = new Uint8Array(an.fftSize);
+      /* Las frases grabadas suenan unos 10 dB por debajo de la voz de IA con efecto: se suben (x3) con un limitador para que todas las respuestas tengan el mismo volumen. */
+      var s = c.createMediaElementSource(a), g = c.createGain(), lim = c.createDynamicsCompressor(), an = c.createAnalyser(); an.fftSize = 256;
+      g.gain.value = 3; lim.threshold.value = -4; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.08;
+      s.connect(g); g.connect(lim); lim.connect(an); an.connect(c.destination); analyser = an; ampBuf = new Uint8Array(an.fftSize);
     } catch (e) { analyser = null; ampBuf = null; }
   }
   function pasoMp3(id, mi, arranca, termina) {
@@ -661,9 +663,15 @@
       a.addEventListener('error', function () { if (!listo) ko(); });
       a.onended = function () { termina(); };
       a.defaultPlaybackRate = VEL; a.playbackRate = VEL; sinCambioDeTono(a);
-      medirElemento(a);
-      var p = a.play();
-      if (p && p.then) p.then(function () { if (mi !== llamada) { ok(); return; } listo = true; rutaVoz = 'mp3'; arranca(); ok(); }, function () { analyser = null; ampBuf = null; ko(); }); else { listo = true; rutaVoz = 'mp3'; arranca(); ok(); }
+      /* Igual que la voz de IA: se espera (hasta 0,8 s) a que el contexto de audio despierte, para que la frase pase por la ganancia y suene al mismo volumen. */
+      var cx = ES_IOS ? null : ctxAudio();
+      var despierto = cx && cx.state !== 'running' && cx.resume ? Promise.race([cx.resume(), new Promise(function (r) { setTimeout(r, 800); })]).catch(function () {}) : Promise.resolve();
+      despierto.then(function () {
+        if (mi !== llamada) { ok(); return; }
+        medirElemento(a);
+        var p = a.play();
+        if (p && p.then) p.then(function () { if (mi !== llamada) { ok(); return; } listo = true; rutaVoz = 'mp3'; arranca(); ok(); }, function () { analyser = null; ampBuf = null; ko(); }); else { listo = true; rutaVoz = 'mp3'; arranca(); ok(); }
+      });
     });
   }
   function textoHablado(t) { return String(t).replace(/(\d)\.(\d{3})\b/g, '$1$2').replace(/\s*\+\s*/g, ' más ').replace(/€\/mes/g, ' euros al mes').replace(/€/g, ' euros').replace(/24\/7/g, 'veinticuatro horas'); }
