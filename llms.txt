@@ -31,6 +31,8 @@
 - [Inicio](https://www.apibusiness.app/): información del servicio, sectores y planes.
 - [Preguntas frecuentes](https://www.apibusiness.app/preguntas-frecuentes.html): funcionamiento, canales, citas, precios y privacidad.
 - [Posicionamiento SEO/SEM y redes](https://www.apibusiness.app/posicionamiento-y-redes.html).
+- [Más funciones de Api](https://www.apibusiness.app/mas-funciones-de-api.html): app, atención telefónica, catálogo de WhatsApp y agenda.
+- [Resultados publicados](https://www.apibusiness.app/resultados-whatsapp-y-voz.html): casos de terceros sobre WhatsApp y agentes de voz por sector.
 - [Aviso legal](https://www.apibusiness.app/aviso-legal.html), [privacidad](https://www.apibusiness.app/privacidad.html) y [cookies](https://www.apibusiness.app/cookies.html).
 
 ## Guías
