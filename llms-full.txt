@@ -11,7 +11,7 @@ Fuente: https://www.apibusiness.app/preguntas-frecuentes.html
 
 **¿Qué es APIbusiness?**
 
-APIbusiness ofrece una solución independiente de IA para autónomos y pymes, con una aplicación propia. Api es el asistente que atiende consultas por WhatsApp y correo, organiza citas y recordatorios y prepara y envía presupuestos según las reglas del negocio. Si una consulta requiere criterio profesional, la deriva a una persona.
+APIbusiness ofrece una solución independiente de IA para autónomos y pymes, con una aplicación propia. Api es el asistente que atiende consultas por WhatsApp, Telegram y correo, organiza citas y recordatorios y prepara y envía presupuestos según las reglas del negocio. Si una consulta requiere criterio profesional, la deriva a una persona.
 
 **¿Necesito saber de tecnología?**
 
@@ -27,7 +27,7 @@ Sí. El asistente responde por WhatsApp a cualquier hora con la información, lo
 
 **¿Qué puede hacer el asistente por mi negocio?**
 
-Atiende consultas por WhatsApp y correo; puede explicar servicios, preparar y enviar presupuestos y organizar solicitudes. Las funciones y conexiones se definen según el alcance acordado con cada negocio.
+Atiende consultas por WhatsApp, Telegram y correo; puede explicar servicios, preparar y enviar presupuestos y organizar solicitudes. Las funciones y conexiones se definen según el alcance acordado con cada negocio.
 
 **¿Sirve para un centro de estética?**
 
@@ -111,7 +111,7 @@ Sí. La creación de páginas web se presupuesta aparte. El posicionamiento SEO/
 
 **¿Cuál es el mejor asistente de IA en WhatsApp para autónomos?**
 
-No hay una única solución mejor para todos. Api está pensada para autónomos y pymes: atiende consultas por WhatsApp Business y correo; se configura con los servicios, precios y reglas de cada negocio; y pasa a una persona las consultas que necesitan criterio.
+No hay una única solución mejor para todos. Api está pensada para autónomos y pymes: atiende consultas por WhatsApp Business, Telegram y correo; se configura con los servicios, precios y reglas de cada negocio; y pasa a una persona las consultas que necesitan criterio.
 
 **¿Cuánto cuesta un chatbot con inteligencia artificial para WhatsApp Business?**
 
@@ -341,7 +341,7 @@ No la sustituye en lo presencial ni en lo que requiere criterio. Puede quitar co
 
 **¿Puede coger llamadas de teléfono?**
 
-Los canales descritos de Api son de mensajería y correo: WhatsApp, correo y, según el plan, Instagram y Facebook. No contamos las llamadas como incluidas.
+Los canales descritos de Api son de mensajería y correo: WhatsApp, Telegram, correo y, según el plan, Instagram y Facebook. No contamos las llamadas como incluidas.
 
 **¿Qué pasa cuando no sabe contestar?**
 
@@ -578,7 +578,7 @@ Un asistente de IA para un negocio no «sabe» tu negocio por arte de magia. Res
 
 Según el pack, las conexiones y el alcance acordado:
 
-- Atender consultas por WhatsApp Business y correo; Instagram y Facebook según el plan y la configuración.
+- Atender consultas por WhatsApp Business, Telegram y correo; Instagram y Facebook según el plan y la configuración.
 
 - Explicar servicios, precios, horarios y condiciones facilitados por el negocio.
 
@@ -1942,7 +1942,7 @@ Api es el asistente de IA y agente de voz de APIbusiness para autónomos y pymes
 Estas son las funciones de Api que no caben en la portada: la app de tu empresa, la atención telefónica, el catálogo de WhatsApp, la agenda y la forma de empezar. Si prefieres verlas con tu negocio, prueba la demo gratis: no necesitas registrarte.
 Prueba la demo gratis con tu negocio
 
-Responde a tus clientes 24/7 por WhatsApp, Instagram, Facebook y correo, y contesta el teléfono con voz cuando tú no puedes. Reserva citas, da presupuestos y gestiona tu negocio con la API oficial de Meta y con un tratamiento de datos conforme al RGPD.
+Responde a tus clientes 24/7 por WhatsApp, Instagram, Facebook, Telegram y correo, y contesta el teléfono con voz cuando tú no puedes. Reserva citas, da presupuestos y gestiona tu negocio con la API oficial de Meta y con un tratamiento de datos conforme al RGPD.
 Cuando una conversación necesita criterio, tacto o una decisión, Api no improvisa: la pasa a una persona de tu equipo, con todo el contexto. Así no pierdes ningún cliente, ni siquiera cuando no puedes coger el móvil.
 Tú le enseñas una vez cómo atiendes: tus servicios, tus precios y tu forma de hablar. A partir de ahí, Api responde siempre como tú lo harías.
 Tú decides hasta dónde llega: desde atender y reservar citas, hasta hacer seguimiento de clientes y coordinar a tu equipo según tu plan.
@@ -1953,7 +1953,7 @@ Una IA especializada que aprende contigo
 La adaptamos a tu empresa y va aprendiendo a medida que le das información sobre tus servicios, tarifas, procesos y forma de atender. Atiende también fuera del horario habitual, de noche, los domingos y festivos, para que tus clientes reciban respuesta mientras tú atiendes a alguien o descansas.
 
 ### Respuestas 24/7, también fuera de horario
-Atiende por WhatsApp y tu correo de forma natural, con el mismo tono que usas con tus clientes: atención personalizada sin perderte de nada.
+Atiende por WhatsApp, Telegram y tu correo de forma natural, con el mismo tono que usas con tus clientes: atención personalizada sin perderte de nada.
 
 ### Agenda y recordatorios
 Organiza citas, cambios y avisos; ayuda a recordar la cita de mañana y a ofrecer los huecos que se liberan.
@@ -2053,7 +2053,7 @@ API EN TU APP ClientesInformación de clientes
 
 API EN TU APP Mi empresaConexiones, pack y cuenta
 
-API EN TU APP ConexionesCalendar y correo conectados
+API EN TU APP ConexionesCalendar, correo y Telegram conectados
 
 API EN TU APP Oye ApiPropone la cita y tú la apruebas
 
