@@ -193,7 +193,7 @@
   Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
     var u = new URL(a.href, location.href);
     if (u.protocol !== 'https:' && u.protocol !== 'http:') return;
-    if (u.host !== location.host && u.host !== 'www.apibusiness.app' && u.host !== 'webdesign-chatweb-preprod.chat-b00.workers.dev') return;
+    if (u.host !== location.host && u.host !== 'www.apibusiness.app' && u.host !== 'demo.apibusiness.app') return;
     if (a.getAttribute('href').charAt(0) === '#') return;
     claves.forEach(function (k) { u.searchParams.set(k, llega.get(k)); });
     a.href = u.href;
