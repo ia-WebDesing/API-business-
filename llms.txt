@@ -22,6 +22,13 @@
 - Precios con IVA incluido y sin permanencia. El pago recurrente es una suscripción mensual; no se cobra una cuota de mantenimiento independiente. Las condiciones vigentes de mensajes adicionales y posibles costes externos se explican antes de aplicarlos.
 - SEO/SEM y creación web se contratan por separado cuando corresponda. No se garantizan posiciones concretas en buscadores ni resultados comerciales.
 
+## Agente de voz (llamadas)
+- Voz Autónomo: desde 250 € de implantación y 105 €/mes; 500 minutos al mes; minuto extra 0,26 €.
+- Voz Empresa: desde 550 € de implantación y 215 €/mes; 1.000 minutos al mes; minuto extra 0,25 €.
+- Voz Pyme: desde 800 € de implantación y 345 €/mes; 1.600 minutos al mes; minuto extra 0,23 €.
+- Si se contrata junto al pack de mensajes, la implantación de la voz es la mitad: desde 125 €, 275 € y 400 €.
+- Precios con IVA incluido.
+
 ## Privacidad y funcionamiento
 - Las conexiones a calendarios, correo y otras herramientas se acuerdan con cada negocio y requieren los permisos correspondientes.
 - Api informa al cliente de que está interactuando con un asistente de IA y deriva la conversación a una persona cuando se solicita o hace falta.

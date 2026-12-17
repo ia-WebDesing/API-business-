@@ -2453,3 +2453,10 @@ Resultados que publicó cada empresa citada sobre su cliente; no son resultados 
 
 
 Calcula lo que supondría en tu negocio · Prueba la demo gratis con tu negocio
+
+## Agente de voz (llamadas)
+- Voz Autónomo: desde 250 € de implantación y 105 €/mes; 500 minutos al mes; minuto extra 0,26 €.
+- Voz Empresa: desde 550 € de implantación y 215 €/mes; 1.000 minutos al mes; minuto extra 0,25 €.
+- Voz Pyme: desde 800 € de implantación y 345 €/mes; 1.600 minutos al mes; minuto extra 0,23 €.
+- Si se contrata junto al pack de mensajes, la implantación de la voz es la mitad: desde 125 €, 275 € y 400 €.
+- Precios con IVA incluido.
