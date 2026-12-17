@@ -63,6 +63,10 @@ Prepara y envía presupuestos según las tarifas y reglas acordadas. Se configur
 
 Sí. Puede entender el mensaje de voz y responder por WhatsApp con la información del negocio, también en el idioma del cliente. Puede enviarte un resumen en español, con traducción opcional de la respuesta, y resumir audios largos en puntos clave. Si el audio no se entiende o falta contexto, la consulta se deriva a una persona.
 
+**¿Api atiende llamadas con voz?**
+
+Sí. Api contesta el teléfono con voz, adaptado a cada empresa: citas en estética o clínicas, estado de reparaciones en talleres o pedidos en restaurantes, según tus reglas. Avisa de que es una inteligencia artificial, no da consejos médicos y pasa la llamada a quien tú decidas.
+
 ### Precio, herramientas y privacidad
 
 **¿Cuánto cuesta y qué incluye?**
@@ -473,6 +477,14 @@ En APIbusiness hay tres packs, con IVA incluido y sin permanencia. Autónomo: 49
 
 Cada proveedor calcula el precio a su manera, así que para comparar conviene mirar las mismas cinco cosas en todos: alta, cuota, mensajes incluidos, qué pasa si te pasas y qué se cobra por separado.
 
+## Cómo se comparan las opciones del mercado
+
+Si tienes una clínica, un taller, un restaurante o un centro de estética, seguramente te has planteado automatizar tus mensajes para dejar de perder clientes cuando estás trabajando. Al buscar precios es fácil encontrarse con tarifas incompletas en las que el IVA, la conexión oficial o el coste por mensaje de Meta aparecen como sorpresas a final de mes. Estas son las tres opciones habituales:
+
+- **Herramientas «hazlo tú mismo» (30 € – 120 €/mes):** pagas el acceso al software, pero tú diseñas los flujos, conectas la API oficial de WhatsApp Business, redactas las respuestas y pruebas que todo funcione. Ventaja: coste inicial bajo. Inconveniente: requiere conocimientos técnicos y muchas horas de mantenimiento; el precio anunciado casi nunca incluye el IVA ni el saldo de mensajes que cobra Meta.
+- **Asistente de IA gestionado llave en mano (85 € – 299 €/mes):** un equipo especializado entrena la inteligencia artificial con tus tarifas, horarios y servicios, la conecta con tu calendario y la deja operativa. La implantación inicial va de 499 € a 1.290 € (pago único por configuración, pruebas y puesta en marcha) y la suscripción mensual parte de 85 €/mes, con IVA incluido y hasta 1.000 mensajes estándar de WhatsApp incluidos al mes, como en los planes de APIbusiness. Ventaja: sabes cuánto pagas cada mes, conservas tu número habitual y cuentas con soporte técnico y cumplimiento del RGPD europeo.
+- **Desarrollos a medida y consultoras (desde 3.000 €):** pensados para grandes empresas que necesitan conectar el chatbot con sistemas internos complejos (ERP propios, logística internacional o miles de agentes simultáneos). Para una pyme o un autónomo suele ser una inversión innecesaria.
+
 ## Qué incluyen los tres packs
 
 La base es común y las diferencias están en el volumen, los usuarios y el soporte.
@@ -519,6 +531,13 @@ Más allá del precio, hay preguntas que evitan sorpresas: si usa la API oficial
 
 En nuestro caso, si cancelas conservas tu cuenta y la guía configurada, y Api deja de operar al finalizar el servicio.
 
+## Qué debes revisar antes de contratar
+
+- **Que use la API oficial de Meta:** evita sistemas no oficiales que ponen en riesgo el bloqueo de tu número de teléfono.
+- **Que incluya los mensajes y el IVA:** asegúrate de que la cuota mensual cubre el tráfico habitual de tus clientes.
+- **Que sepa pasar a una persona:** una buena IA no inventa respuestas; cuando llega una reclamación o una consulta especial, transfiere la conversación a tu equipo con todo el historial.
+- **Que puedas añadir atención telefónica:** muchos clientes siguen llamando por teléfono. Un proveedor que une WhatsApp y agente de voz en un mismo sistema te ahorra duplicar herramientas.
+
 ## ¿Compensa para un negocio pequeño?
 
 Depende de cuántas consultas recibes, de cuántas se quedan sin contestar y de lo que vale para ti un cliente. No prometemos ventas ni reservas. Una forma prudente de decidir es apuntar durante dos semanas los mensajes que llegan fuera de hora o que contestas tarde, y comparar ese dato con el coste anual del pack: implantación más doce cuotas. Para el pack Autónomo son 499 € más 1.020 €, es decir 1.519 € el primer año.
@@ -556,6 +575,14 @@ Hay una demo gratuita en la web para ver cómo respondería con tu negocio. El s
 **¿Emitís factura?**
 
 Sí, emitimos factura comercial válida.
+
+**¿Cuánto cuesta un chatbot de WhatsApp para una pyme o un autónomo?**
+
+Entre 30 € y 120 €/mes si lo configuras tú con una herramienta básica; entre 85 € y 299 €/mes en un servicio gestionado llave en mano, con una implantación inicial de 499 € a 1.290 €; y más de 3.000 € en un desarrollo a medida.
+
+**¿Qué debo revisar antes de contratar un chatbot de WhatsApp?**
+
+Que use la API oficial de Meta, que la cuota incluya los mensajes y el IVA, que sepa pasar la conversación a una persona y que puedas añadir atención telefónica en el mismo sistema.
 
 Planes con IVA incluido y sin permanencia: Autónomo, 499 € de implantación y 85 €/mes (hasta 1.000 mensajes estándar de WhatsApp al mes); Empresa, 790 € y 159 €/mes (hasta 1.500); Pyme, 1.290 € y 299 €/mes (hasta 2.000). El precio final y las integraciones se acuerdan según el alcance.
 
@@ -2460,3 +2487,24 @@ Calcula lo que supondría en tu negocio · Prueba la demo gratis con tu negocio
 - Voz Pyme: desde 800 € de implantación y 345 €/mes; 1.600 minutos al mes; minuto extra 0,23 €.
 - Si se contrata junto al pack de mensajes, la implantación de la voz es la mitad: desde 125 €, 275 € y 400 €.
 - Precios con IVA incluido.
+
+---
+Fuente: https://www.apibusiness.app/quienes-somos.html
+
+# Quiénes somos
+
+APIbusiness es la marca comercial de Blackservice S.A.S., una sociedad constituida el 31 de enero de 2019 en Bogotá (Colombia). Su NIT es 901250979-5 y su matrícula mercantil, 03060543 de la Cámara de Comercio de Bogotá.
+
+Ofrecemos a autónomos y pymes de todo el mundo Api, un asistente de inteligencia artificial que atiende consultas por WhatsApp, contesta llamadas con voz, organiza citas y prepara y envía presupuestos con la información y las reglas de cada negocio. Cuando falta información o hace falta criterio humano, pasa la conversación a una persona.
+
+## A quién ayudamos
+
+Trabajamos con autónomos y pymes de todo el mundo que quieren atender mejor a sus clientes y organizar tareas habituales sin perder el trato personal. Cada asistente se configura con los servicios, las tarifas y el tono que facilita el negocio.
+
+## Cómo trabajamos
+
+Emitimos factura comercial válida y operamos bajo contrato de Encargado del Tratamiento conforme al RGPD de la Unión Europea. Las condiciones de cada servicio se acuerdan por escrito antes de empezar.
+
+## Cómo contactar
+
+Puedes escribirnos a info@apibusiness.app o por WhatsApp al +34 685 75 83 21. También puedes consultar nuestras preguntas frecuentes, el aviso legal, la política de privacidad y la política de cookies.
