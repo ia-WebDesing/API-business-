@@ -2495,11 +2495,11 @@ Fuente: https://www.apibusiness.app/quienes-somos.html
 
 APIbusiness es la marca comercial de Blackservice S.A.S., una sociedad constituida el 31 de enero de 2019 en Bogotá (Colombia). Su NIT es 901250979-5 y su matrícula mercantil, 03060543 de la Cámara de Comercio de Bogotá.
 
-Ofrecemos a autónomos y pymes de todo el mundo Api, un asistente de inteligencia artificial que atiende consultas por WhatsApp, contesta llamadas con voz, organiza citas y prepara y envía presupuestos con la información y las reglas de cada negocio. Cuando falta información o hace falta criterio humano, pasa la conversación a una persona.
+Ofrecemos a profesionales independientes y pymes de todo el mundo Api, un asistente de inteligencia artificial que atiende consultas por WhatsApp, contesta llamadas con voz, organiza citas y prepara y envía presupuestos con la información y las reglas de cada negocio. Cuando falta información o hace falta criterio humano, pasa la conversación a una persona.
 
 ## A quién ayudamos
 
-Trabajamos con autónomos y pymes de todo el mundo que quieren atender mejor a sus clientes y organizar tareas habituales sin perder el trato personal. Cada asistente se configura con los servicios, las tarifas y el tono que facilita el negocio.
+Trabajamos con profesionales independientes y pymes de todo el mundo que quieren atender mejor a sus clientes y organizar tareas habituales sin perder el trato personal. Cada asistente se configura con los servicios, las tarifas y el tono que facilita el negocio.
 
 ## Cómo trabajamos
 
