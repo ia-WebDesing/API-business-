@@ -1,6 +1,6 @@
 # APIbusiness — Api
 
-> Api es el asistente de inteligencia artificial de APIbusiness para autónomos y pymes. Ayuda a atender consultas de clientes, organizar solicitudes de cita, preparar y enviar presupuestos y mantener el seguimiento de tareas habituales. Se configura con la información y las reglas aprobadas por cada negocio; las consultas que requieren criterio profesional, están incompletas o necesitan una decisión humana se derivan a una persona.
+> Api es el asistente de inteligencia artificial de APIbusiness para autónomos, independientes y pymes. Ayuda a atender consultas de clientes, organizar solicitudes de cita, preparar y enviar presupuestos y mantener el seguimiento de tareas habituales. Se configura con la información y las reglas aprobadas por cada negocio; las consultas que requieren criterio profesional, están incompletas o necesitan una decisión humana se derivan a una persona.
 
 ## Qué ofrece
 - Atención de consultas por WhatsApp Business, Telegram y correo; otros canales, como Instagram y Facebook, dependen del plan y de la configuración acordada.
