@@ -2253,11 +2253,11 @@ Ver planes y packs Imágenes ilustrativas.
 
 Sectores
 
-## Asistente de IA para estética, salud con cita, talleres y restaurantes
+## Asistente de IA para autoescuelas, inmobiliarias, estética, salud con cita, talleres y restaurantes
 Autoescuelas, inmobiliarias, centros de estética, clínicas y consultas con cita, talleres mecánicos, restaurantes y pizzerías: adaptamos el asistente a los servicios, preguntas frecuentes y reglas de cada negocio.
 
 
-Centros de estética IA para WhatsApp, citas y recordatorios Salud con cita Citas, recordatorios y derivación al equipo Restaurantes y pizzerías Pedidos por teléfono y WhatsApp Talleres mecánicos Consultas, presupuestos y seguimiento Clínicas y consultas Atención administrativa con derivación humana Talleres de bicicletas y patinetes Consultas, citas y presupuestos Clínicas veterinarias Atención administrativa con derivación al equipo Inmobiliarias Consultas de inmuebles y visitas Gimnasios y entrenadores Horarios, sesiones y clases de prueba
+Autoescuelas Clases, avisos de examen y recordatorios de pago Centros de estética IA para WhatsApp, citas y recordatorios Salud con cita Citas, recordatorios y derivación al equipo Restaurantes y pizzerías Pedidos por teléfono y WhatsApp Talleres mecánicos Consultas, presupuestos y seguimiento Clínicas y consultas Atención administrativa con derivación humana Talleres de bicicletas y patinetes Consultas, citas y presupuestos Clínicas veterinarias Atención administrativa con derivación al equipo Inmobiliarias Consultas de inmuebles y visitas Gimnasios y entrenadores Horarios, sesiones y clases de prueba
 Centros de estética
 
 ### Más tiempo de calidad para tus clientes.
