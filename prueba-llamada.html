@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prueba de llamada · APIbusiness</title>
+<link rel="icon" href="/favicon.png">
+<style>
+body{margin:0;background:#000;color:#fff;font:17px/1.5 system-ui,sans-serif}
+main{max-width:440px;margin:0 auto;padding:32px 20px}
+h1{font-size:28px;line-height:1.2;margin:0 0 8px}
+#llamada-demo{display:grid;gap:12px;margin-top:24px}
+#llamada-demo input{font:inherit;padding:14px;border:1px solid #555;border-radius:10px;background:#111;color:#fff;min-width:0}
+#llamada-demo input::placeholder{color:#aaa}
+#llamada-demo button{font:inherit;font-weight:700;padding:16px;border:0;border-radius:10px;background:#39FF14;color:#000;cursor:pointer}
+#llamada-demo button:disabled{opacity:.5}
+#llamada-demo [hidden]{display:none}
+#llamada-demo :focus-visible{outline:3px solid #fff;outline-offset:2px}
+#llamada-demo p{margin:0;min-height:1.5em}
+</style>
+</head>
+<body>
+<main>
+<h1>Habla con Api</h1>
+<p>Escribe tu negocio, pulsa el botón y acepta el micrófono. Api contestará como si fuera tu empresa. Máximo 3 minutos.</p>
+<div id="llamada-demo"></div>
+</main>
+<script src="/llamada-demo.js" data-api="https://app.apibusiness.app/api"></script>
+</body>
+</html>
