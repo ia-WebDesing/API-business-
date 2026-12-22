@@ -284,7 +284,7 @@
     /* Api contesta en el sitio: sin ventana, sin fondo, la página sigue visible y usable */
     '#api-modo{inset:auto;left:0;bottom:70px;width:124px;display:block;background:none;overflow:visible;z-index:41}',
     '@media(min-width:900px){#api-modo{width:152px}}',
-    '#api-modo::after,.apimo-lluvia,.apimo-pie,.apimo-sub,#api-modo .apimo-bar button+button{display:none!important}',
+    '#api-modo::after,.apimo-lluvia,.apimo-pie,#api-modo .apimo-bar button+button{display:none!important}',
     '.apimo-centro{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:8px;padding:0;max-width:none;width:max-content;max-width:calc(100vw - 14px)}',
     '.apimo-escena{order:0;height:155px;width:124px;min-height:0;aspect-ratio:auto;flex:none}',
     '@media(min-width:900px){.apimo-escena{height:190px;width:152px}}',
@@ -292,12 +292,16 @@
     '.apimo-voz{display:none}',
     '.apimo-est{order:1;min-height:0;max-width:250px;margin:0 0 -8px 22%;padding:9px 14px;border:1px solid rgba(57,255,20,.6);border-radius:14px;background:linear-gradient(180deg,rgba(57,255,20,.14),rgba(8,20,14,.42)),repeating-linear-gradient(0deg,rgba(57,255,20,.09) 0 1px,transparent 1px 4px);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#eaffd6;font-size:.95rem;letter-spacing:0;text-align:left;text-shadow:0 0 8px rgba(57,255,20,.75);box-shadow:0 0 18px rgba(57,255,20,.35)}',
     '.apimo-est:empty{display:none}',
-    '.apimo-acc{order:2;flex-direction:column;align-items:stretch;width:min(250px,calc(100vw - 20px));gap:6px;margin-left:22%}',
+    '#api-modo[data-estado="escuchando"] .apimo-est,#api-modo[data-estado="pensando"] .apimo-est,#api-modo[data-estado="hablando"] .apimo-est{position:absolute;left:4px;bottom:0;max-width:116px;margin:0;padding:2px 8px;font-size:.72rem;line-height:1.25;text-align:center;z-index:2}',
+    '.apimo-sub{order:2;width:min(300px,calc(100vw - 20px));max-height:24vh;max-height:24dvh;margin-left:22%;text-align:left;background:#0c1420!important;border:1px solid var(--apimo-acc);box-shadow:0 8px 24px rgba(0,0,0,.6)}.apimo-sub[hidden]{display:none}',
+    '.apimo-acc{order:3;flex-direction:column;align-items:stretch;width:min(250px,calc(100vw - 20px));gap:6px;margin-left:22%}',
     '.apimo-acc a{flex:none;max-width:none;min-height:46px;font-size:.98rem;box-shadow:0 6px 18px rgba(0,0,0,.5)}',
-    '.apimo-esc{order:3;width:min(300px,calc(100vw - 20px));margin-left:22%}',
+    '.apimo-mas{order:4;display:flex;flex-wrap:wrap;gap:6px;width:min(300px,calc(100vw - 20px));margin-left:22%}',
+    '.apimo-mas button{min-height:44px;padding:0 14px;border:2px solid var(--apimo-acc);border-radius:12px;background:#0c1420;color:var(--apimo-acc2);font:inherit;font-weight:800;font-size:.92rem;cursor:pointer}.apimo-mas button[hidden]{display:none}',
+    '.apimo-esc{order:5;width:min(300px,calc(100vw - 20px));margin-left:22%}',
     '.apimo-bar{position:absolute;left:100px;top:auto;bottom:14px;width:auto;padding:0;z-index:3}','@media(min-width:900px){.apimo-bar{left:124px}}',
     '.apimo-ib{width:36px;height:36px}.apimo-ib svg{width:16px;height:16px}',
-    '#api-modo.apimo-mini .apimo-est,#api-modo.apimo-mini .apimo-acc,#api-modo.apimo-mini .apimo-esc,#api-modo.apimo-mini .apimo-bar{display:none}'
+    '#api-modo.apimo-mini .apimo-sub,#api-modo.apimo-mini .apimo-mas,#api-modo.apimo-mini .apimo-est,#api-modo.apimo-mini .apimo-acc,#api-modo.apimo-mini .apimo-esc,#api-modo.apimo-mini .apimo-bar{display:none}'
   ].join('');
   var st = document.createElement('style'); st.id = 'api-voz-style'; st.textContent = css; document.head.appendChild(st);
 
@@ -314,7 +318,7 @@
      window.APIVOZ_CFG = {ia:true, url:'https://…', timeout:8000} permite encenderlo en pruebas sin tocar este fichero. */
   var IA_ACTIVA = true;
   var IA_URL = 'https://webdesign-api-web.chat-b00.workers.dev'; /* Worker desplegado el 10/12/2026 */
-  var IA_TIMEOUT = 8000, VOZ_TIMEOUT = 8000, ESPERA_TEXTO_VOZ = 2500;
+  var IA_TIMEOUT = 9000, VOZ_TIMEOUT = 8000, TOPE_VOZ = 10000, TOPE_TOTAL = 11500, preguntaT = 0;
   var VEL = 1.2; /* velocidad de la voz de Api en las cuatro rutas (IA, mp3, navegador y texto); el tono no cambia */
   var CFG = window.APIVOZ_CFG || {};
   if (CFG.ia === true) IA_ACTIVA = true;
@@ -396,7 +400,16 @@
   var bur = el('span', { class: 'apimo-bur', 'aria-hidden': 'true', text: 'Tócame y pregúntame lo que quieras sobre la página o sobre API Business' });
   var btn = el('button', { id: 'api-voz-btn', type: 'button', 'aria-label': 'Hablar con Api, tu asistente: tócalo y pregúntale por voz', 'aria-haspopup': 'dialog', 'aria-controls': 'api-modo' }, [robotEl, bur]);
   var burT = 0, abierto = false, yaAbierto = false;
-  function burbuja(on) { bur.classList.toggle('on', !!on && !abierto); }
+  function tapa(caja) {
+    var r = caja.getBoundingClientRect(), todos = document.querySelectorAll('h1,h2,h3,h4,p,li,a,button,input,select,textarea,label,summary,td,th,figcaption');
+    for (var i = 0; i < todos.length; i++) {
+      var x = todos[i]; if (x.closest('#api-voz-btn,#api-modo,.whatsapp-float')) continue;
+      var c = x.getBoundingClientRect(); if (c.width && c.height && c.left < r.right && c.right > r.left && c.top < r.bottom && c.bottom > r.top) return true;
+    }
+    return false;
+  }
+  function burbuja(on) { bur.classList.toggle('on', !!on && !abierto && !tapa(bur)); }
+  window.addEventListener('scroll', function () { if (bur.classList.contains('on') && tapa(bur)) bur.classList.remove('on'); }, { passive: true });
   /* En el móvil el bocadillo no sale al cargar (tapaba el botón principal): aparece al bajar más de una pantalla y se oculta a los 7 s */
   if (!(window.matchMedia && matchMedia('(max-width: 700px)').matches)) setTimeout(function () { burbuja(true); }, 900);
   else { var burS = function () { if (window.scrollY > window.innerHeight * 0.8) { window.removeEventListener('scroll', burS); burbuja(true); clearTimeout(burT); burT = setTimeout(function () { burbuja(false); }, 7000); } }; window.addEventListener('scroll', burS, { passive: true }); setTimeout(burS, 1200); }
@@ -494,10 +507,14 @@
   var inp = el('input', { type: 'text', 'aria-label': 'Escribe tu pregunta a Api', placeholder: 'Escribe tu pregunta…', maxlength: '200', autocomplete: 'off', enterkeyhint: 'send' });
   var esc = el('form', { class: 'apimo-esc', hidden: '' }, [inp, el('button', { type: 'submit', text: 'Enviar' })]);
   var bTexto = el('button', { type: 'button', class: 'apimo-vt', 'aria-pressed': 'false', text: 'Ver texto' });
+  inp.id = 'apimo-pregunta'; esc.id = 'apimo-escribir';
+  var bReintentar = el('button', { type: 'button', class: 'apimo-re', hidden: '', text: 'Reintentar' });
+  var bEscribir = el('button', { type: 'button', class: 'apimo-es', 'aria-controls': 'apimo-escribir', text: 'Escribir pregunta' });
+  var mas = el('div', { class: 'apimo-mas' }, [bReintentar, bEscribir]);
   var nota = el('p', { class: 'apimo-nota', text: IA_ACTIVA ? NOTA_IA : NOTA_LOCAL });
   layer = el('div', { id: 'api-modo', role: 'group', 'aria-label': 'Api, tu asistente: conversación por voz', 'data-estado': 'reposo', hidden: '' }, [
     lluvia, el('div', { class: 'apimo-bar' }, [bCerrar, bPausa]),
-    el('div', { class: 'apimo-centro' }, [escena, est, voz, sub, acc, esc]),
+    el('div', { class: 'apimo-centro' }, [escena, est, voz, sub, acc, mas, esc]),
     el('div', { class: 'apimo-pie' }, [bTexto, nota])]);
   function estatus(t) { est.textContent = t || ''; }
 
@@ -636,7 +653,7 @@
   }
   function pasoIA(token, mi, arranca, termina) {
     return new Promise(function (ok, ko) {
-      var ab = typeof AbortController === 'function' ? new AbortController() : null, t = setTimeout(function () { if (ab) ab.abort(); }, VOZ_TIMEOUT);
+      var ab = typeof AbortController === 'function' ? new AbortController() : null, t = setTimeout(function () { if (ab) ab.abort(); }, preguntaT ? Math.max(1500, Math.min(VOZ_TIMEOUT, TOPE_VOZ - (Date.now() - preguntaT))) : VOZ_TIMEOUT);
       abVoz = ab;
       fetch(IA_URL + '/v1/api-web/voz', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: token }), signal: ab ? ab.signal : undefined, credentials: 'omit', cache: 'no-store' })
         .then(function (r) { if (!r.ok || !/^audio\//.test(r.headers.get('content-type') || '')) throw new Error('voz'); return r.arrayBuffer(); })
@@ -692,7 +709,7 @@
   }
 
   /* ---------- Respuesta en pantalla: sin chat; solo botones de acción y, a petición, subtítulos ---------- */
-  var asked = {}, lastId = null, ultimoTexto = '', verTexto = false, botonesAct = [];
+  var asked = {}, lastId = null, ultimoTexto = '', verTexto = true, botonesAct = [];
   var RE_HREF = /^(https:\/\/www\.apibusiness\.app\/[A-Za-z0-9\-_\/.#?=]*|https:\/\/wa\.me\/34685758321(\?text=[A-Za-z0-9%+]*)?|\/[A-Za-z0-9\-_\/.#?=]*)$/;
   function pintaSub() { sub.textContent = ultimoTexto; sub.hidden = !(verTexto && ultimoTexto); }
   /* links: ids de L ('demo', 'wa'…) o {etiqueta, href} del Worker. Máximo 2 botones grandes, la demo primero. */
@@ -724,7 +741,7 @@
   /* Pregunta a la IA en directo. Devuelve la respuesta validada o null (el llamador usa entonces las respuestas locales). */
   function preguntarIA(q, mi) {
     return new Promise(function (ok) {
-      var ab = typeof AbortController === 'function' ? new AbortController() : null, t = setTimeout(function () { if (ab) ab.abort(); }, IA_TIMEOUT);
+      var ab = typeof AbortController === 'function' ? new AbortController() : null, vencido = false, t = setTimeout(function () { vencido = true; if (ab) ab.abort(); else ok({ tarde: true }); }, IA_TIMEOUT);
       abIA = ab;
       var pagina = /^\/[A-Za-z0-9\-_\/.]*$/.test(location.pathname) ? location.pathname : '/';
       fetch(IA_URL + '/v1/api-web', { method: 'POST', headers: { 'content-type': 'application/json' }, signal: ab ? ab.signal : undefined, credentials: 'omit', cache: 'no-store',
@@ -736,7 +753,7 @@
           if (!j || j.fallback || typeof j.texto !== 'string' || !j.texto) { if (!(j && j.fallback)) throw new Error('forma'); iaFallos = 0; ok(null); return; }
           iaFallos = 0; ok(j);
         })
-        .catch(function () { clearTimeout(t); iaFallos++; if (iaFallos >= 3 && !iaMuerta) { iaMuerta = true; nota.textContent = NOTA_LOCAL; } ok(null); });
+        .catch(function () { clearTimeout(t); if (mi !== pet) { ok(null); return; } iaFallos++; if (iaFallos >= 3 && !iaMuerta) { iaMuerta = true; nota.textContent = NOTA_LOCAL; } ok(vencido ? { tarde: true } : null); });
     });
   }
   function respuestaLocal(q, forceId) {
@@ -753,19 +770,25 @@
     hist.push({ rol: 'api', texto: String(j.texto).slice(0, 600) }); if (hist.length > 12) hist = hist.slice(-12);
     var g = POSITIVO.test(norm(q || '')) ? 'celebra' : (GESTOS.indexOf(j.gesto) >= 0 ? j.gesto : 'explica'); gesto(g); if (g === 'senala-demo') pulsarDemo();
   }
+  var ultima = null;
+  function avisoTarde() {
+    setEstado('reposo'); if (recogido) { cerrarModo(); return; }
+    verTexto = true; ultimoTexto = 'Api está tardando más de lo normal. Puedes reintentar o escribir tu pregunta.'; pintaSub(); botones([]); bReintentar.hidden = false;
+  }
   function ask(q, hintId) {
     q = (q || '').trim(); if (!q) return;
     desbloquear(); parar(true); var mi = ++pet; if (abIA) { try { abIA.abort(); } catch (e) {} abIA = null; }
-    acc.textContent = ''; botonesAct = []; vacios = 0;
+    acc.textContent = ''; botonesAct = []; vacios = 0; ultima = [q, hintId]; bReintentar.hidden = true; preguntaT = Date.now();
+    setTimeout(function () { if (mi === pet && abierto && estado === 'pensando') { parar(true); setEstado('reposo'); siguienteTurno(true); } }, TOPE_TOTAL);
     if (IA_ACTIVA && !iaMuerta) {
       setEstado('pensando');
       preguntarIA(q, mi).then(function (j) {
         if (mi !== pet || !abierto) return;
         if (!j) { setEstado('reposo'); respuestaLocal(q, hintId); return; }
-        var mostrado = false;
-        function mostrar() { if (mostrado || mi !== pet) return; mostrado = true; hist.push({ rol: 'usuario', texto: q.slice(0, 400) }); respuestaIA(j, q); }
-        if (speakOn && j.vozToken) { setTimeout(mostrar, ESPERA_TEXTO_VOZ); hablar(j.texto, null, j.vozToken, mostrar); }
-        else { mostrar(); hablar(j.texto, null, null, null); }
+        if (j.tarde) { avisoTarde(); return; }
+        hist.push({ rol: 'usuario', texto: q.slice(0, 400) }); respuestaIA(j, q);
+        if (speakOn && j.vozToken) { estatus('Preparando la voz…'); hablar(j.texto, null, j.vozToken, null); }
+        else hablar(j.texto, null, null, null);
       });
       return;
     }
@@ -891,7 +914,7 @@
     antesFoco = document.activeElement; layer.hidden = false; btn.setAttribute('aria-expanded', 'true'); btn.hidden = true;
     escena.insertBefore(robotEl, toca);
     cargar3d(); actualizaPausa(); recogido = false; layer.classList.remove('apimo-mini'); clearTimeout(ocioT); scroll0 = window.pageYOffset;
-    esc.hidden = !!SR; acc.textContent = ''; botonesAct = []; verTexto = false; bTexto.setAttribute('aria-pressed', 'false'); bTexto.textContent = 'Ver texto';
+    esc.hidden = !!SR; acc.textContent = ''; botonesAct = []; verTexto = true; bReintentar.hidden = true; bTexto.setAttribute('aria-pressed', 'true'); bTexto.textContent = 'Ocultar texto';
     ultimoTexto = BY.hola.t; pintaSub();
     setEstado('reposo'); estatus('Api se presenta…');
     if (!SR) estatus('Escríbeme tu pregunta');
@@ -947,6 +970,12 @@
     else { pausarEscucha('Micrófono en pausa. Toca a Api para hablar'); if (estado === 'escuchando') setEstado('reposo'); estatus('Micrófono en pausa. Toca a Api para hablar'); }
   });
   bTexto.addEventListener('click', function () { verTexto = !verTexto; bTexto.setAttribute('aria-pressed', verTexto ? 'true' : 'false'); bTexto.textContent = verTexto ? 'Ocultar texto' : 'Ver texto'; pintaSub(); });
+  bReintentar.addEventListener('click', function () { if (ultima) ask(ultima[0], ultima[1]); });
+  bEscribir.addEventListener('click', function () {
+    desbloquear(); clearTimeout(turnoT); clearTimeout(ocioT);
+    if (SR && !micDenegado) { pausarEscucha('Escribe tu pregunta'); if (estado === 'escuchando') setEstado('reposo'); }
+    esc.hidden = false; inp.focus();
+  });
   esc.addEventListener('submit', function (e) { e.preventDefault(); var v = inp.value; inp.value = ''; if (v.trim()) ask(v); });
   acc.addEventListener('click', function (e) {
     var a = e.target && e.target.closest && e.target.closest('a'); if (!a) return;
