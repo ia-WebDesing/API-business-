@@ -779,7 +779,7 @@
     q = (q || '').trim(); if (!q) return;
     desbloquear(); parar(true); var mi = ++pet; if (abIA) { try { abIA.abort(); } catch (e) {} abIA = null; }
     acc.textContent = ''; botonesAct = []; vacios = 0; ultima = [q, hintId]; bReintentar.hidden = true; preguntaT = Date.now();
-    setTimeout(function () { if (mi === pet && abierto && estado === 'pensando') { parar(true); setEstado('reposo'); siguienteTurno(true); } }, TOPE_TOTAL);
+    setTimeout(function () { if (mi === pet && abierto && estado === 'pensando') { pet++; if (abIA) { try { abIA.abort(); } catch (e) {} abIA = null; } avisoTarde(); } }, TOPE_TOTAL);
     if (IA_ACTIVA && !iaMuerta) {
       setEstado('pensando');
       preguntarIA(q, mi).then(function (j) {

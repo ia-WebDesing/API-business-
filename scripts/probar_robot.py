@@ -17,6 +17,7 @@ window.fetch = (u, o) => {
   const bien = t => new Response(JSON.stringify({ texto: t, enlaces: [] }), { headers: { 'content-type': 'application/json' } });
   if (m === 'caido') return Promise.reject(new TypeError('sin red'));
   if (m === 'lento') return new Promise((ok, ko) => o.signal.addEventListener('abort', () => ko(new Error('abortado'))));
+  if (m === 'muytarde') return new Promise(ok => setTimeout(() => ok(bien('RESPUESTA VIEJA')), 14000));
   if (m === 'tarde') return new Promise(ok => setTimeout(() => ok(bien('RESPUESTA VIEJA')), 2500));
   return Promise.resolve(bien('RESPUESTA DE PRUEBA'));
 };
@@ -109,6 +110,19 @@ def main():
             pregunta(pag, 'segunda')
             pag.wait_for_timeout(3500)
             mira('RESPUESTA DE PRUEBA' in sub(pag), ruta + ' la respuesta tardia no pisa la siguiente')
+            ctx.close()
+
+            print(ruta, 'tope total: respuesta que llega despues')
+            ctx, pag = abrir(nav, base, ruta, 1024, True)
+            pag.click('#api-voz-btn', force=True)
+            pag.click('text=Escribir pregunta')
+            pag.evaluate("""() => { const t = window.setTimeout; window.setTimeout = (f, ms, ...a) => t(f, ms === 9000 ? 20000 : ms, ...a); window.__modo = 'muytarde'; }""")
+            pregunta(pag, 'primera')
+            pag.wait_for_timeout(12000)
+            mira('tardando' in sub(pag), ruta + ' tope total: aviso por escrito')
+            pag.wait_for_timeout(2500)
+            pag.wait_for_timeout(300)
+            mira('VIEJA' not in sub(pag) and 'tardando' in sub(pag), ruta + ' tope total: la respuesta tardia no pisa el aviso')
             ctx.close()
 
             for ancho in (375, 768, 1024):
