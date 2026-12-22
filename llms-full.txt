@@ -671,7 +671,7 @@ Puede enviar enlaces de pago si se acuerdan con tu negocio. Las condiciones se d
 
 **¿Puede hacer llamadas?**
 
-No contamos las llamadas entre las funciones incluidas: los canales descritos son de mensajería y correo.
+Sí, según el plan: Api contesta llamadas con voz en los planes «Solo llamadas» y «Mensajería + llamadas». Los canales de mensajería son WhatsApp, Telegram, correo y, según el plan, Instagram y Facebook.
 
 **¿Aprende solo?**
 
