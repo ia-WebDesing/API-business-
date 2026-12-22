@@ -502,7 +502,7 @@ Un precio así suele corresponder a una herramienta que montas tú: diseñas los
 Si tienes una clínica, un taller, un restaurante o un centro de estética, seguramente te has planteado automatizar tus mensajes para dejar de perder clientes cuando estás trabajando. Al buscar precios es fácil encontrarse con tarifas incompletas en las que el IVA, la conexión oficial o el coste por mensaje de Meta aparecen como sorpresas a final de mes. Estas son las tres opciones habituales:
 
 - **Herramientas «hazlo tú mismo» (30 € – 120 €/mes):** pagas el acceso al software, pero tú diseñas los flujos, conectas la API oficial de WhatsApp Business, redactas las respuestas y pruebas que todo funcione. Ventaja: coste inicial bajo. Inconveniente: requiere conocimientos técnicos y muchas horas de mantenimiento; el precio anunciado casi nunca incluye el IVA ni el saldo de mensajes que cobra Meta.
-- **Asistente de IA gestionado llave en mano (mensajería, 85 € – 299 €/mes):** un equipo especializado entrena la inteligencia artificial con tus tarifas, horarios y servicios, la conecta con tu calendario y la deja operativa. La implantación inicial va de 499 € a 1.290 € (pago único por configuración, pruebas y puesta en marcha) y la suscripción mensual de solo mensajería parte de 85 €/mes (con llamadas, desde 190 €/mes), con IVA incluido y hasta 1.000 mensajes estándar de WhatsApp incluidos al mes, como en los planes de APIbusiness. Ventaja: sabes cuánto pagas cada mes, conservas tu número habitual y cuentas con soporte técnico y cumplimiento del RGPD europeo.
+- **Asistente de IA gestionado llave en mano (mensajería, 85 € – 299 €/mes):** un equipo especializado entrena la inteligencia artificial con tus tarifas, horarios y servicios, la conecta con tu calendario y la deja operativa. La implantación inicial va de 499 € a 1.290 € en solo mensajería y de 624 € a 1.690 € con llamadas (pago único por configuración, pruebas y puesta en marcha) y la suscripción mensual de solo mensajería parte de 85 €/mes (con llamadas, desde 190 €/mes), con IVA incluido y hasta 1.000 mensajes estándar de WhatsApp incluidos al mes, como en los planes de APIbusiness. Ventaja: sabes cuánto pagas cada mes, conservas tu número habitual y cuentas con soporte técnico y cumplimiento del RGPD europeo.
 - **Desarrollos a medida y consultoras (desde 3.000 €):** pensados para grandes empresas que necesitan conectar el chatbot con sistemas internos complejos (ERP propios, logística internacional o miles de agentes simultáneos). Para una pyme o un autónomo suele ser una inversión innecesaria.
 
 ## Qué incluyen los tres packs
@@ -598,7 +598,7 @@ Sí, emitimos factura comercial válida.
 
 **¿Cuánto cuesta un chatbot de WhatsApp para una pyme o un autónomo?**
 
-Entre 30 € y 120 €/mes si lo configuras tú con una herramienta básica; entre 85 € y 299 €/mes en un servicio gestionado llave en mano, con una implantación inicial de 499 € a 1.290 €; y más de 3.000 € en un desarrollo a medida.
+Entre 30 € y 120 €/mes si lo configuras tú con una herramienta básica; entre 85 € y 299 €/mes en un servicio gestionado llave en mano solo de mensajería, con una implantación inicial de 499 € a 1.290 € (con llamadas incluidas, de 190 € a 644 €/mes y de 624 € a 1.690 € de implantación); y más de 3.000 € en un desarrollo a medida.
 
 **¿Qué debo revisar antes de contratar un chatbot de WhatsApp?**
 
