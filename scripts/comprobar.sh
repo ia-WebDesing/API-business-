@@ -88,15 +88,15 @@ for f, T, co in (("index.html", ES, False), ("colombia.html", CO, True)):
                 s = n(v, co)
                 if s not in t: rojo(f"{f}: falta la cifra {s} ({plan} {k})")
     if co:
-        if not re.search(r"(?i)mensajería desde \$?320\.000 COP/mes, con llamadas desde \$?715\.000 COP/mes", t):
-            rojo("colombia.html: falta «mensajería desde $320.000 COP/mes, con llamadas desde $715.000 COP/mes»")
+        if not re.search(r"(?i)mensajería desde \$?320\.000 COP/mes, solo llamadas desde \$?395\.000 COP/mes y ambas desde \$?715\.000 COP/mes", t):
+            rojo("colombia.html: falta «mensajería desde $320.000 COP/mes, solo llamadas desde $395.000 COP/mes y ambas desde $715.000 COP/mes»")
         for m in re.finditer(r"\$\s?\d[\d.]*\d(?![\d.])(?!\s?COP)", t):
             rojo(f"colombia.html: importe sin COP ({m.group(0)})"); break
         for pal in ("RGPD", "autoescuela", "Castell"):
             if re.search(pal, re.sub(r'(?:href|src)="[^"]*"', "", raw), re.I): rojo(f"colombia.html: contiene «{pal}»")
     else:
-        if not re.search(r"(?i)mensajería desde 85 €/mes, con llamadas desde 190 €/mes", t):
-            rojo("index.html: falta «mensajería desde 85 €/mes, con llamadas desde 190 €/mes»")
+        if not re.search(r"(?i)mensajería desde 85 €/mes, solo llamadas desde 105 €/mes y ambas desde 190 €/mes", t):
+            rojo("index.html: falta «mensajería desde 85 €/mes, solo llamadas desde 105 €/mes y ambas desde 190 €/mes»")
     # JSON-LD: válido y con cifras permitidas
     ok = {str(v) for o in T.values() for tri in o.values() for v in tri}
     for b in re.findall(r'<script[^>]*ld\+json[^>]*>(.*?)</script>', raw, re.S):
