@@ -16,17 +16,16 @@
 - Los sectores y casos de uso se describen en las páginas de servicios de APIbusiness.
 
 ## Planes y precios
-- Autónomo: 499 € de implantación y suscripción de 85 €/mes; hasta 1.000 mensajes estándar de WhatsApp al mes.
-- Empresa: 790 € de implantación y suscripción de 159 €/mes; hasta 1.500 mensajes estándar de WhatsApp al mes.
-- Pyme: 1.290 € de implantación y suscripción de 299 €/mes; hasta 2.000 mensajes estándar de WhatsApp al mes.
+- Cada plan tiene tres opciones, siempre con el total (cuota mensual, implantación, primer año):
+- Autónomo: solo mensajería 85 €/mes (499 €; 1.519 €; hasta 1.000 mensajes); solo llamadas 105 €/mes (250 €; 1.510 €; 500 minutos, minuto extra 0,26 €); mensajería + llamadas 190 €/mes (624 €; 2.904 €).
+- Empresa: solo mensajería 159 €/mes (790 €; 2.698 €; hasta 1.500 mensajes); solo llamadas 215 €/mes (550 €; 3.130 €; 1.000 minutos, minuto extra 0,25 €); mensajería + llamadas 374 €/mes (1.065 €; 5.553 €).
+- Pyme: solo mensajería 299 €/mes (1.290 €; 4.878 €; hasta 2.000 mensajes); solo llamadas 345 €/mes (800 €; 4.940 €; 1.600 minutos, minuto extra 0,23 €); mensajería + llamadas 644 €/mes (1.690 €; 9.418 €).
+- Api se entrega llave en mano, ya funcionando: no se instala ni se programa nada.
 - Precios con IVA incluido y sin permanencia. El pago recurrente es una suscripción mensual; no se cobra una cuota de mantenimiento independiente. Las condiciones vigentes de mensajes adicionales y posibles costes externos se explican antes de aplicarlos.
 - SEO/SEM y creación web se contratan por separado cuando corresponda. No se garantizan posiciones concretas en buscadores ni resultados comerciales.
 
 ## Agente de voz (llamadas)
-- Voz Autónomo: desde 250 € de implantación y 105 €/mes; 500 minutos al mes; minuto extra 0,26 €.
-- Voz Empresa: desde 550 € de implantación y 215 €/mes; 1.000 minutos al mes; minuto extra 0,25 €.
-- Voz Pyme: desde 800 € de implantación y 345 €/mes; 1.600 minutos al mes; minuto extra 0,23 €.
-- Si se contrata junto al pack de mensajes, la implantación de la voz es la mitad: desde 125 €, 275 € y 400 €.
+- Las llamadas se contratan solas o junto a la mensajería; los precios totales de cada opción están en «Planes y precios».
 - Precios con IVA incluido.
 
 ## Privacidad y funcionamiento
