@@ -238,7 +238,7 @@ Para quien te escribe, sigue siendo un chat de WhatsApp. La diferencia es que pu
 
 ## Qué cuesta
 
-La app es gratuita. La API tiene los costes de mensajería que marca Meta según el tipo de mensaje, más el servicio de quien la conecta. Nuestros packs cubren hasta 1.000, 1.500 o 2.000 mensajes estándar de atención al mes, con 499, 790 o 1.290 € de implantación y 85, 159 o 299 €/mes, IVA incluido y sin permanencia.
+La app es gratuita. La API tiene los costes de mensajería que marca Meta según el tipo de mensaje, más el servicio de quien la conecta. Nuestros packs cubren hasta 1.000, 1.500 o 2.000 mensajes estándar de atención al mes, con 499, 790 o 1.290 € de implantación y 85, 159 o 299 €/mes, IVA incluido y sin permanencia. Esos son los importes de Solo mensajería. Solo llamadas: 105, 215 o 345 €/mes, con implantación desde 250, 550 u 800 €. Mensajería + llamadas: 190, 374 o 644 €/mes, con 624, 1.065 o 1.690 € de implantación. Los minutos incluidos son 500, 1.000 o 1.600 al mes.
 
 ## Cómo decidir
 
@@ -325,7 +325,7 @@ También depende de servicios técnicos: si falla la conexión con una herramien
 
 ## Cómo comparar costes sin engañarse
 
-No damos cifras de sueldos porque dependen del convenio, la jornada y la zona: pide ese dato a tu gestoría. Del lado de Api el coste es fijo y conocido: implantación una vez y cuota mensual: mensajería desde 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes estándar de WhatsApp al mes) y con llamadas desde 190 €/mes (implantación 624 €; primer año 2.904 € (sin extras)), con IVA incluido y sin permanencia en el plan Autónomo.
+No damos cifras de sueldos porque dependen del convenio, la jornada y la zona: pide ese dato a tu gestoría. Del lado de Api el coste es fijo y conocido: implantación una vez y cuota mensual: mensajería desde 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes estándar de WhatsApp al mes) y con llamadas desde 190 €/mes (implantación 624 €; primer año 2.904 € (sin extras), 500 minutos al mes), con IVA incluido y sin permanencia en el plan Autónomo.
 
 La comparación justa no es «uno u otro», sino qué parte de las horas de atención son mensajes repetidos que podrían resolverse solos y cuántas requieren a alguien delante.
 
@@ -420,7 +420,7 @@ Los más frecuentes son dar por buena una cita sin comprobar el calendario, no a
 
 ## Cuánto cuesta hacerlo con Api
 
-Agenda y recordatorios están incluidos en los tres planes, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras)), solo llamadas 105 €/mes (250 €; 1.510 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (790 €; 2.698 €), solo llamadas 215 €/mes (550 €; 3.130 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (1.290 €; 4.878 €), solo llamadas 345 €/mes (800 €; 4.940 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). IVA incluido y sin permanencia. Api se entrega llave en mano, ya funcionando: no instalas ni programas nada. Si usas otro programa de reservas, revisamos si se puede conectar antes de prometerlo.
+Agenda y recordatorios están incluidos en los tres planes, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras)), solo llamadas 105 €/mes (250 €; 1.510 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (790 €; 2.698 €), solo llamadas 215 €/mes (550 €; 3.130 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (1.290 €; 4.878 €), solo llamadas 345 €/mes (800 €; 4.940 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Las opciones con llamadas incluyen 500 minutos al mes en Autónomo, 1.000 en Empresa y 1.600 en Pyme. IVA incluido y sin permanencia. Api se entrega llave en mano, ya funcionando: no instalas ni programas nada. Si usas otro programa de reservas, revisamos si se puede conectar antes de prometerlo.
 
 ## Ejemplo de conversación
 
@@ -476,6 +476,26 @@ Con Api, mensajería desde 85 €/mes, solo llamadas desde 105 €/mes y ambas d
 En APIbusiness hay tres packs, con IVA incluido y sin permanencia. Cada plan tiene tres opciones, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes), solo llamadas 105 €/mes (250 €; 1.510 €, 500 minutos, minuto extra 0,26 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (implantación 790 €; primer año 2.698 € (sin extras), hasta 1.500 mensajes), solo llamadas 215 €/mes (550 €; 3.130 €, 1.000 minutos, minuto extra 0,25 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (implantación 1.290 €; primer año 4.878 € (sin extras), hasta 2.000 mensajes), solo llamadas 345 €/mes (800 €; 4.940 €, 1.600 minutos, minuto extra 0,23 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). La implantación se paga una vez para configurar la guía de tu negocio; la cuota mensual mantiene Api y los servicios del pack. No hay cuota de mantenimiento aparte.
 
 Cada proveedor calcula el precio a su manera, así que para comparar conviene mirar las mismas cinco cosas en todos: alta, cuota, mensajes incluidos, qué pasa si te pasas y qué se cobra por separado.
+
+## Precios vigentes a diciembre de 2026
+
+| Plan | Solo mensajería | Solo llamadas | Mensajería + llamadas | Incluido al mes |
+|---|---|---|---|---|
+| Autónomo | 85 €/mes; implantación 499 €; primer año 1.519 € | 105 €/mes; implantación 250 €; primer año 1.510 € | 190 €/mes; implantación 624 €; primer año 2.904 € | 1.000 mensajes (opciones con mensajería); 500 minutos (opciones con llamadas); minuto extra 0,26 € |
+| Empresa | 159 €/mes; implantación 790 €; primer año 2.698 € | 215 €/mes; implantación 550 €; primer año 3.130 € | 374 €/mes; implantación 1.065 €; primer año 5.553 € | 1.500 mensajes (opciones con mensajería); 1.000 minutos (opciones con llamadas); minuto extra 0,25 € |
+| Pyme | 299 €/mes; implantación 1.290 €; primer año 4.878 € | 345 €/mes; implantación 800 €; primer año 4.940 € | 644 €/mes; implantación 1.690 €; primer año 9.418 € | 2.000 mensajes (opciones con mensajería); 1.600 minutos (opciones con llamadas); minuto extra 0,23 € |
+
+IVA incluido y sin permanencia. Primer año sin extras. En Solo llamadas, la implantación es desde el importe indicado.
+
+## ¿Por qué no 30–50 €/mes?
+
+Un precio así suele corresponder a una herramienta que montas tú: diseñas los flujos, conectas la API, escribes las respuestas y haces las pruebas. Además, casi nunca incluye el IVA ni el saldo de mensajes de Meta. La cuota de Api incluye:
+
+- El servicio llave en mano, con la guía configurada con la información de tu negocio.
+- IVA incluido.
+- Los mensajes estándar de WhatsApp hasta el límite de tu plan (1.000, 1.500 o 2.000 al mes) o los minutos de llamada, según la opción.
+- Citas y recordatorios, y preparación y envío de presupuestos según tus tarifas.
+- Soporte y mantenimiento, con factura y sin permanencia.
 
 ## Cómo se comparan las opciones del mercado
 
@@ -657,7 +677,7 @@ Prueba la demo gratuita de la portada con el nombre de tu negocio y hazle pregun
 
 ## Cuánto cuesta
 
-Cada plan de Api tiene tres opciones, siempre con el total, IVA incluido y sin permanencia. Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras)), solo llamadas 105 €/mes (250 €; 1.510 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (790 €; 2.698 €), solo llamadas 215 €/mes (550 €; 3.130 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (1.290 €; 4.878 €), solo llamadas 345 €/mes (800 €; 4.940 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Api se entrega llave en mano, ya funcionando: no instalas ni programas nada.
+Cada plan de Api tiene tres opciones, siempre con el total, IVA incluido y sin permanencia. Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras)), solo llamadas 105 €/mes (250 €; 1.510 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (790 €; 2.698 €), solo llamadas 215 €/mes (550 €; 3.130 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (1.290 €; 4.878 €), solo llamadas 345 €/mes (800 €; 4.940 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Las opciones con llamadas incluyen 500 minutos al mes en Autónomo, 1.000 en Empresa y 1.600 en Pyme. Api se entrega llave en mano, ya funcionando: no instalas ni programas nada.
 
 ## Preguntas frecuentes
 
@@ -2334,7 +2354,7 @@ Respuestas claras antes de empezar
 Precios, citas, API oficial de Meta, cuidado del número e impulso SEO hacia los primeros resultados.
 
 ¿Cuánto cuesta un chatbot con inteligencia artificial para WhatsApp Business?
-Cada plan tiene tres opciones, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes), solo llamadas 105 €/mes (250 €; 1.510 €, 500 minutos, minuto extra 0,26 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (implantación 790 €; primer año 2.698 € (sin extras), hasta 1.500 mensajes), solo llamadas 215 €/mes (550 €; 3.130 €, 1.000 minutos, minuto extra 0,25 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (implantación 1.290 €; primer año 4.878 € (sin extras), hasta 2.000 mensajes), solo llamadas 345 €/mes (800 €; 4.940 €, 1.600 minutos, minuto extra 0,23 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Los precios incluyen IVA y no tienen permanencia. La suscripción cubre el coste de los mensajes estándar de atención por WhatsApp hasta 1.000 al mes en Autónomo, 1.500 en Empresa y 2.000 en Pyme. Si se supera el límite, se puede ampliar en bloques de 1.000 mensajes por 25 €/mes. Las campañas promocionales y otras plantillas con coste especial se informan aparte; el importe de los bloques puede variar si Meta actualiza sus tarifas y avisaremos antes de aplicarlo.
+Cada plan tiene tres opciones, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes), solo llamadas 105 €/mes (250 €; 1.510 €, 500 minutos, minuto extra 0,26 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (implantación 790 €; primer año 2.698 € (sin extras), hasta 1.500 mensajes), solo llamadas 215 €/mes (550 €; 3.130 €, 1.000 minutos, minuto extra 0,25 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (implantación 1.290 €; primer año 4.878 € (sin extras), hasta 2.000 mensajes), solo llamadas 345 €/mes (800 €; 4.940 €, 1.600 minutos, minuto extra 0,23 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Las opciones con llamadas incluyen 500 minutos al mes en Autónomo, 1.000 en Empresa y 1.600 en Pyme. Los precios incluyen IVA y no tienen permanencia. La suscripción cubre el coste de los mensajes estándar de atención por WhatsApp hasta 1.000 al mes en Autónomo, 1.500 en Empresa y 2.000 en Pyme. Si se supera el límite, se puede ampliar en bloques de 1.000 mensajes por 25 €/mes. Las campañas promocionales y otras plantillas con coste especial se informan aparte; el importe de los bloques puede variar si Meta actualiza sus tarifas y avisaremos antes de aplicarlo.
 
 ¿Cómo poner respuestas automáticas con IA en el WhatsApp de mi negocio?
 Api se configura con la información, servicios, tarifas y forma de atender de tu negocio, y se conecta mediante la API oficial de WhatsApp Business de Meta. Revisamos contigo el número, las opciones compatibles, los permisos y las reglas de mensajería antes de iniciar.

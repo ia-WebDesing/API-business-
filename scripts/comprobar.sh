@@ -108,6 +108,8 @@ for f, T, co in (("index.html", ES, False), ("colombia.html", CO, True)):
     for m in re.finditer(r'value="(\d+)\|(\d+)"', raw):
         if int(m.group(1)) not in {tri[0] for o in T.values() for tri in o.values()}:
             rojo(f"{f}: calculadora con cuota {m.group(1)} fuera de tablas")
+        if int(m.group(2)) not in {tri[1] for o in T.values() for tri in o.values()}:
+            rojo(f"{f}: calculadora con implantación {m.group(2)} fuera de tablas")
 
 # 4) Nombre del titular, proveedores de IA y enlaces internos rotos
 PROH = [r"[K]amilo", r"\b[O]pen[A]I\b", r"\b[C]hat[G]PT\b", r"\b[A]nthropic\b", r"\b[G]emini\b", r"\b[G]roq\b", r"\b[D]eep[S]eek\b"]
