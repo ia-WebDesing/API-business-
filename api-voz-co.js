@@ -329,7 +329,7 @@
      window.APIVOZ_CFG = {ia:true, url:'https://…', timeout:8000} permite encenderlo en pruebas sin tocar este fichero. */
   var IA_ACTIVA = true;
   var IA_URL = 'https://webdesign-api-web.chat-b00.workers.dev'; /* Worker desplegado el 10/12/2026 */
-  var IA_TIMEOUT = 9000, VOZ_TIMEOUT = 8000, TOPE_VOZ = 10000, TOPE_TOTAL = 11500, preguntaT = 0;
+  var IA_TIMEOUT = 9000, VOZ_TIMEOUT = 8000, TOPE_TOTAL = 11500, preguntaT = 0;
   var VEL = 1.2; /* velocidad de la voz de Api en las cuatro rutas (IA, mp3, navegador y texto); el tono no cambia */
   var CFG = window.APIVOZ_CFG || {};
   if (CFG.ia === true) IA_ACTIVA = true;
@@ -698,11 +698,11 @@
       s.start(0); rutaVoz = 'ia'; arranca();
     });
   }
-  /* Lo que puede esperar la voz: al menos 1,5 s si la respuesta llegó tarde, pero nunca más allá de TOPE_TOTAL desde la pregunta */
+  /* Lo que puede esperar la voz: hasta VOZ_TIMEOUT, sin pasar nunca de TOPE_TOTAL desde la pregunta (único tope) */
   function plazoVoz() {
     if (!preguntaT) return VOZ_TIMEOUT;
     var ido = Date.now() - preguntaT;
-    return Math.max(0, Math.min(VOZ_TIMEOUT, Math.max(1500, TOPE_VOZ - ido), TOPE_TOTAL - ido));
+    return Math.max(0, Math.min(VOZ_TIMEOUT, TOPE_TOTAL - ido));
   }
   function pasoIA(token, mi, arranca, termina) {
     return new Promise(function (ok, ko) {
@@ -794,7 +794,7 @@
   /* Pregunta a la IA en directo. Devuelve la respuesta validada o null (el llamador usa entonces las respuestas locales). */
   function preguntarIA(q, mi) {
     return new Promise(function (ok) {
-      var ab = typeof AbortController === 'function' ? new AbortController() : null, vencido = false, t = setTimeout(function () { vencido = true; if (ab) ab.abort(); else ok({ tarde: true }); }, IA_TIMEOUT);
+      var ab = typeof AbortController === 'function' ? new AbortController() : null, vencido = false, t = setTimeout(function () { vencido = true; ok({ tarde: true }); if (ab) ab.abort(); }, IA_TIMEOUT); /* solo el reloj dice «tarde»; un fallo de red va siempre a las respuestas preparadas */
       abIA = ab;
       var pagina = /^\/[A-Za-z0-9\-_\/.]*$/.test(location.pathname) ? location.pathname : '/';
       fetch(IA_URL + '/v1/api-web', { method: 'POST', headers: { 'content-type': 'application/json' }, signal: ab ? ab.signal : undefined, credentials: 'omit', cache: 'no-store',
@@ -806,7 +806,7 @@
           if (!j || j.fallback || typeof j.texto !== 'string' || !j.texto) { if (!(j && j.fallback)) throw new Error('forma'); iaFallos = 0; ok(null); return; }
           iaFallos = 0; ok(j);
         })
-        .catch(function () { clearTimeout(t); if (mi !== pet) { ok(null); return; } if (!vencido) iaFallos++; if (iaFallos >= 3 && !iaMuerta) { iaMuerta = true; nota.textContent = NOTA_LOCAL; } ok(vencido ? { tarde: true } : null); });
+        .catch(function () { clearTimeout(t); if (vencido) return; if (mi !== pet) { ok(null); return; } iaFallos++; if (iaFallos >= 3 && !iaMuerta) { iaMuerta = true; nota.textContent = NOTA_LOCAL; } ok(null); });
     });
   }
   function respuestaLocal(q, forceId, mi) {
@@ -831,10 +831,11 @@
   var reloj = 0;
   function tope(fn) { clearTimeout(reloj); reloj = setTimeout(fn, Math.max(0, TOPE_TOTAL - (Date.now() - preguntaT))); }
   function decir(texto, id, token, mi) {
-    var voz = 0;
+    var sono = false;
+    hablar(texto, id, token, function () { sono = true; clearTimeout(reloj); });
+    if (sono) return;
+    var voz = llamada; /* el reloj nace sabiendo a qué voz vigila: si se corta o se cambia, no hace nada */
     tope(function () { if (mi === pet && voz === llamada && abierto) sinVozATiempo(); });
-    hablar(texto, id, token, function () { clearTimeout(reloj); });
-    voz = llamada;
   }
   function avisoTarde() {
     setEstado('reposo'); if (recogido) desplegar();

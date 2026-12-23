@@ -20,6 +20,7 @@ window.fetch = (u, o) => {
   if (m === 'voz') return new Promise(ok => setTimeout(() => ok(new Response(JSON.stringify({ texto: 'RESPUESTA DE PRUEBA', vozToken: 'falso', enlaces: [] }), { headers: { 'content-type': 'application/json' } })), 11000));
   const bien = t => new Response(JSON.stringify({ texto: t, enlaces: [] }), { headers: { 'content-type': 'application/json' } });
   if (m === 'caido') return Promise.reject(new TypeError('sin red'));
+  if (m === 'redtarde') return new Promise((ok, ko) => setTimeout(() => ko(new TypeError('sin red')), 1300));
   if (m === 'lento') return new Promise((ok, ko) => o.signal.addEventListener('abort', () => ko(new Error('abortado'))));
   if (m === 'muytarde') return new Promise(ok => setTimeout(() => ok(bien('RESPUESTA VIEJA')), 14000));
   if (m === 'tarde') return new Promise(ok => setTimeout(() => ok(bien('RESPUESTA VIEJA')), 2500));
@@ -250,6 +251,15 @@ def dialogo(nav, base, ruta):
         mira(llega == sigue, '%s %s x3: %s' % (ruta, modo, 'la IA sigue encendida' if sigue else 'pasa a respuestas locales'))
         ctx.close()
 
+    print(ruta, 'la red falla justo antes del plazo')
+    ctx, pag = abrir(nav, base, ruta, 1024, False, 'window.APIVOZ_CFG = { timeout: 1500 };')
+    pag.click('#api-voz-btn', force=True)
+    pag.evaluate("window.__modo='redtarde'")
+    pregunta(pag, 'cuanto cuesta')
+    pag.wait_for_timeout(2500)
+    mira('tardando' not in sub(pag) and not pag.is_visible('#api-modo button:has-text("Reintentar")') and len(dicho(pag)) > 40, ruta + ' un fallo de red da la respuesta preparada, no el aviso de tardanza')
+    ctx.close()
+
     print(ruta, 'respuesta casi al tope y voz colgada')
     ctx, pag = abrir(nav, base, ruta, 1024, False, 'window.APIVOZ_CFG = { timeout: 20000 };')
     pag.click('#api-voz-btn', force=True)
@@ -270,6 +280,17 @@ def dialogo(nav, base, ruta):
     t0 = time.time()
     mira(esperar(pag, lambda: sub(pag) != '', 13) and 'tardando' not in sub(pag), '%s la voz que nunca empieza acaba en el texto de la respuesta (%.1f s)' % (ruta, time.time() - t0))
     mira(not pag.is_visible('#api-modo button:has-text("Reintentar")'), ruta + ' con la respuesta en pantalla no se pide reintentar')
+    ctx.close()
+
+    print(ruta, 'voz cortada mientras se espera su audio')
+    ctx, pag = abrir(nav, base, ruta, 1024, False)
+    pag.click('#api-voz-btn', force=True)
+    pag.evaluate("() => { window.__modo = 'caido'; HTMLMediaElement.prototype.play = () => new Promise(() => {}); }")
+    pregunta(pag, 'cuanto cuesta')
+    pag.wait_for_timeout(2500)
+    pag.evaluate("() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); }")
+    pag.wait_for_timeout(11000)
+    mira(len(dicho(pag)) > 40 and sub(pag) == '', ruta + ' el reloj de una voz ya cortada no saca su texto')
     ctx.close()
 
     print(ruta, 'respuesta que empieza a hablar antes del tope y sigue despues')
