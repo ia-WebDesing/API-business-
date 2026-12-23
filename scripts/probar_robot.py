@@ -14,6 +14,8 @@ const real = window.fetch.bind(window);
 window.fetch = (u, o) => {
   if (!String(u).includes('/v1/api-web')) return real(u, o);
   const m = window.__modo;
+  if (String(u).includes('/voz')) return new Promise((ok, ko) => o.signal.addEventListener('abort', () => { window.__vozFin = performance.now(); ko(new Error('abortado')); }));
+  if (m === 'voz') return new Promise(ok => setTimeout(() => ok(new Response(JSON.stringify({ texto: 'RESPUESTA DE PRUEBA', vozToken: 'falso', enlaces: [] }), { headers: { 'content-type': 'application/json' } })), 10800));
   const bien = t => new Response(JSON.stringify({ texto: t, enlaces: [] }), { headers: { 'content-type': 'application/json' } });
   if (m === 'caido') return Promise.reject(new TypeError('sin red'));
   if (m === 'lento') return new Promise((ok, ko) => o.signal.addEventListener('abort', () => ko(new Error('abortado'))));
@@ -44,9 +46,9 @@ def servir():
     return 'http://127.0.0.1:%d' % s.server_address[1]
 
 
-def abrir(nav, base, ruta, ancho, micro):
+def abrir(nav, base, ruta, ancho, micro, antes=''):
     ctx = nav.new_context(viewport={'width': ancho, 'height': 768}, timezone_id='America/Bogota' if 'colombia' in ruta else 'Europe/Madrid', locale='es-ES', reduced_motion='reduce')  # sin 3D: en el navegador de pruebas va a 4 fps y falsea los tiempos
-    ctx.add_init_script(FALSO + (CON_MICRO if micro else SIN_MICRO))
+    ctx.add_init_script(FALSO + (CON_MICRO if micro else SIN_MICRO) + antes)
     pag = ctx.new_page()
     pag.goto(base + ruta)
     pag.wait_for_selector('#api-voz-btn')
@@ -141,6 +143,42 @@ def main():
                 re = '#api-modo button:has-text("Reintentar")'
                 llego = esperar(pag, lambda: pag.is_visible(re), 14)
                 mira(llego and not recogido() and 'tardando' in sub(pag), '%s %s: recogido, se despliega con aviso y Reintentar' % (ruta, via))
+                ctx.close()
+
+            for modo, sigue in (('lento', True), ('caido', False)):
+                print(ruta, 'tres preguntas seguidas:', modo)
+                ctx, pag = abrir(nav, base, ruta, 1024, False, 'window.APIVOZ_CFG = { timeout: 300 };')
+                pag.click('#api-voz-btn', force=True)
+                pag.evaluate("window.__modo='%s'" % modo)
+                for n in range(3):
+                    pregunta(pag, 'cuanto cuesta %d' % n)
+                    pag.wait_for_timeout(900)
+                pag.evaluate("window.__modo='normal'")
+                pregunta(pag, 'otra')
+                llega = esperar(pag, lambda: 'RESPUESTA DE PRUEBA' in sub(pag), 3)
+                mira(llega == sigue, '%s %s x3: %s' % (ruta, modo, 'la IA sigue encendida' if sigue else 'pasa a respuestas locales'))
+                ctx.close()
+
+            print(ruta, 'respuesta casi al tope y voz colgada')
+            ctx, pag = abrir(nav, base, ruta, 1024, False, 'window.APIVOZ_CFG = { timeout: 20000 };')
+            pag.click('#api-voz-btn', force=True)
+            pag.evaluate("window.__modo='voz'")
+            pag.evaluate("window.__vozFin = 0; window.__t0 = performance.now()")
+            pregunta(pag, 'cuanto cuesta')
+            pag.wait_for_timeout(13500)
+            fin = pag.evaluate("window.__vozFin ? window.__vozFin - window.__t0 : 0")
+            mira(0 < fin <= 11800, '%s la voz se corta dentro del tope total (%.1f s)' % (ruta, fin / 1000))
+            mira('RESPUESTA DE PRUEBA' in sub(pag), ruta + ' la respuesta escrita no se pisa con el aviso')
+            ctx.close()
+
+            for nombre, estilo, tapa in (('visible', '', True), ('visibility:hidden', 'visibility:hidden', False), ('opacity:0', 'opacity:0', False)):
+                poner = """addEventListener('DOMContentLoaded', () => { document.body.innerHTML.length;
+                  [...document.body.children].forEach(x => { if (!x.matches('script,#api-voz-btn,#api-modo')) x.style.display = 'none'; });
+                  const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;height:400px;%s'; d.innerHTML = '<p style="height:400px;margin:0">texto</p>'; document.body.prepend(d); });""" % estilo
+                ctx, pag = abrir(nav, base, ruta, 1024, False, poner)
+                pag.wait_for_timeout(2600)
+                puesto = pag.evaluate("document.querySelector('#api-voz-btn .apimo-bur').classList.contains('on')")
+                mira(puesto != tapa, '%s bajo el globo texto %s: el globo %s' % (ruta, nombre, 'no sale' if tapa else 'sale'))
                 ctx.close()
 
             for ancho in (375, 768, 1024):
