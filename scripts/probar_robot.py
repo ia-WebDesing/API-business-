@@ -15,6 +15,7 @@ const real = window.fetch.bind(window);
 window.fetch = (u, o) => {
   if (!String(u).includes('/v1/api-web')) return real(u, o);
   const m = window.__modo;
+  if (!String(u).includes('/voz')) window.__t0 = performance.now(), window.__historial = JSON.parse(o.body).historial.filter(x => x.rol === 'usuario').map(x => x.texto);
   if (String(u).includes('/voz')) return new Promise((ok, ko) => o.signal.addEventListener('abort', () => { window.__vozFin = performance.now(); ko(new Error('abortado')); }));
   if (m === 'voz') return new Promise(ok => setTimeout(() => ok(new Response(JSON.stringify({ texto: 'RESPUESTA DE PRUEBA', vozToken: 'falso', enlaces: [] }), { headers: { 'content-type': 'application/json' } })), 11000));
   const bien = t => new Response(JSON.stringify({ texto: t, enlaces: [] }), { headers: { 'content-type': 'application/json' } });
@@ -174,12 +175,19 @@ def dialogo(nav, base, ruta):
     pag.evaluate("window.__modo='normal'")
     pag.click(re)
     mira(esperar(pag, lambda: contesta(pag, 'RESPUESTA DE PRUEBA'), 4) and not pag.is_visible(re), ruta + ' Reintentar responde')
+    mira(pag.evaluate('window.__historial.length') == 0, ruta + ' al reintentar, la pregunta no va repetida en el historial')
     pag.evaluate("window.__modo='tarde'")
     pregunta(pag, 'primera')
     pag.evaluate("window.__modo='normal'")
     pregunta(pag, 'segunda')
     pag.wait_for_timeout(3500)
     mira('RESPUESTA DE PRUEBA' in dicho(pag) and sub(pag) == '', ruta + ' la respuesta tardia no pisa la siguiente')
+    mira(pag.evaluate('window.__historial') == ['cuanto cuesta', 'primera'], ruta + ' la pregunta sin respuesta se recuerda en la siguiente')
+    veces = pag.evaluate("""async () => {
+      const p = document.querySelector('.apimo-panel'), g = p.getBoundingClientRect; let n = 0; p.getBoundingClientRect = function () { n++; return g.call(this); };
+      for (let i = 0; i < 50; i++) visualViewport.dispatchEvent(new Event('scroll'));
+      const alMomento = n; await new Promise(ok => setTimeout(ok, 500)); delete p.getBoundingClientRect; return [alMomento, n]; }""")
+    mira(veces[0] == 0 and 1 <= veces[1] <= 3, ruta + ' 50 avisos seguidos del teclado recolocan a Api una vez (%s)' % veces)
     ctx.close()
 
     print(ruta, 'tope total: respuesta que llega despues')
@@ -231,7 +239,7 @@ def dialogo(nav, base, ruta):
     ctx, pag = abrir(nav, base, ruta, 1024, False, 'window.APIVOZ_CFG = { timeout: 20000 };')
     pag.click('#api-voz-btn', force=True)
     pag.evaluate("window.__modo='voz'")
-    pag.evaluate("window.__vozFin = 0; window.__t0 = performance.now()")
+    pag.evaluate("window.__vozFin = 0")
     pregunta(pag, 'cuanto cuesta')
     pag.wait_for_timeout(13500)
     fin = pag.evaluate("window.__vozFin ? window.__vozFin - window.__t0 : 0")

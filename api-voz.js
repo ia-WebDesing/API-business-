@@ -588,7 +588,7 @@
 
   /* ---------- Audio: voz de Api con efecto tipo «18 H» (Web Audio) ---------- */
   var AC = window.AudioContext || window.webkitAudioContext, ctxA = null, cadena = null, srcActual = null, audEl = null, abVoz = null, abIA = null, desbloqueado = false;
-  var blobUrl = '', rutaVoz = '', llamada = 0, pet = 0, speakOn = true, iaFallos = 0, iaMuerta = false, hist = [], finVozT = 0;
+  var blobUrl = '', rutaVoz = '', llamada = 0, pet = 0, speakOn = true, iaFallos = 0, iaMuerta = false, hist = [], sinResp = '', finVozT = 0;
   function ctxAudio() { if (!AC) return null; if (!ctxA) { try { ctxA = new AC(); } catch (e) { ctxA = null; } } return ctxA; }
   /* iOS y Safari solo dejan sonar si el audio se desbloquea dentro de un toque: se hace en el toque que abre el modo */
   function desbloquear() {
@@ -783,7 +783,7 @@
     });
   }
   function pulsarDemo() { var a = acc.querySelector('a[data-apivoz="demo"]'); if (a) { a.classList.add('apimo-pulso'); setTimeout(function () { a.classList.remove('apimo-pulso'); }, 3200); } }
-  function anota(q, t) { hist.push({ rol: 'usuario', texto: q.slice(0, 400) }); hist.push({ rol: 'api', texto: String(t).slice(0, 600) }); if (hist.length > 12) hist = hist.slice(-12); }
+  function anota(q, t) { sinResp = ''; hist.push({ rol: 'usuario', texto: q.slice(0, 400) }); hist.push({ rol: 'api', texto: String(t).slice(0, 600) }); if (hist.length > 12) hist = hist.slice(-12); }
   function linksFor(e) {
     if (e.l === null) return [];
     var l = (e.l || []).filter(function (id) { return id !== 'wa' && id !== 'demo'; }).slice(0, 1);
@@ -831,7 +831,11 @@
   }
   function ask(q, hintId) {
     q = (q || '').trim(); if (!q) return;
-    desbloquear(); parar(true); var mi = ++pet; if (abIA) { try { abIA.abort(); } catch (e) {} abIA = null; }
+    desbloquear(); parar(true); var mi = ++pet;
+    /* la pregunta anterior se quedó sin respuesta: se recuerda para la siguiente, salvo que se esté reintentando la misma */
+    if (sinResp && sinResp !== q) { hist.push({ rol: 'usuario', texto: sinResp.slice(0, 400) }); if (hist.length > 12) hist = hist.slice(-12); }
+    sinResp = q;
+    if (abIA) { try { abIA.abort(); } catch (e) {} abIA = null; }
     verTexto = false; pintaSub(); acc.textContent = ''; botonesAct = []; vacios = 0; ultima = [q, hintId]; bReintentar.hidden = true; preguntaT = Date.now();
     setTimeout(function () { if (mi !== pet || !abierto || estado !== 'pensando') return; if (respondida === mi) { sinVozATiempo(); return; } pet++; if (abIA) { try { abIA.abort(); } catch (e) {} abIA = null; } avisoTarde(); }, TOPE_TOTAL);
     if (IA_ACTIVA && !iaMuerta) {
@@ -840,7 +844,7 @@
         if (mi !== pet || !abierto) return;
         if (!j) { setEstado('reposo'); respuestaLocal(q, hintId); return; }
         if (j.tarde) { avisoTarde(); return; }
-        respondida = mi; hist.push({ rol: 'usuario', texto: q.slice(0, 400) }); respuestaIA(j, q);
+        respondida = mi; sinResp = ''; hist.push({ rol: 'usuario', texto: q.slice(0, 400) }); respuestaIA(j, q);
         if (speakOn && j.vozToken) { estatus('Preparando la voz…'); hablar(j.texto, null, j.vozToken, null); }
         else hablar(j.texto, null, null, null);
       });
@@ -1070,7 +1074,13 @@
   esc.addEventListener('submit', function (e) { e.preventDefault(); var v = inp.value; inp.value = ''; if (!v.trim()) return;
     if (matchMedia('(max-width:899px)').matches) { verEscribir(false); bEscribir.focus(); } /* recoge teclado y campo: queda sitio para la respuesta */
     ask(v); });
-  if (window.visualViewport) ['resize', 'scroll'].forEach(function (n) { visualViewport.addEventListener(n, function () { layer.style.setProperty('--teclado', Math.max(0, Math.round(innerHeight - visualViewport.height - visualViewport.offsetTop)) + 'px'); acomoda(); }); });
+  /* El panel sigue al teclado del móvil al instante; Api se recoloca una sola vez, al parar */
+  var teclado = 0;
+  if (window.visualViewport) ['resize', 'scroll'].forEach(function (n) { visualViewport.addEventListener(n, function () {
+    var alto = Math.max(0, Math.round(innerHeight - visualViewport.height - visualViewport.offsetTop));
+    if (alto !== teclado) { teclado = alto; layer.style.setProperty('--teclado', alto + 'px'); }
+    pideAcomodo();
+  }); });
   acc.addEventListener('click', function (e) {
     var a = e.target && e.target.closest && e.target.closest('a'); if (!a) return;
     var h = a.getAttribute('href') || '';
