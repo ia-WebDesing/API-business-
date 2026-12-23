@@ -346,6 +346,7 @@
      Si el Worker tiene encendida la transcripción, el motor pasa a ser una grabadora (voz-grabadora.js): micrófono abierto y soltado en cada turno,
      corte solo al callar o a los 10 s, y el audio se transcribe en el Worker (no se guarda). Sin eso se sigue con el dictado del navegador. */
   var GRAB = null;
+  /* Devuelve una promesa que se rechaza si falla la red, el Worker o el JSON: la recoge voz-grabadora.js, que reintenta una vez y avisa con el error 'network' */
   function subirAudio(bytes, tipo) {
     return fetch(IA_URL + '/v1/api-web/transcribir?tipo=' + encodeURIComponent(tipo), { method: 'POST', headers: { 'content-type': 'application/octet-stream' }, body: bytes, credentials: 'omit', cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('transcripcion'); return r.json(); })
@@ -808,13 +809,13 @@
         .catch(function () { clearTimeout(t); if (mi !== pet) { ok(null); return; } if (!vencido) iaFallos++; if (iaFallos >= 3 && !iaMuerta) { iaMuerta = true; nota.textContent = NOTA_LOCAL; } ok(vencido ? { tarde: true } : null); });
     });
   }
-  function respuestaLocal(q, forceId) {
+  function respuestaLocal(q, forceId, mi) {
     var e = forceId ? BY[forceId] : match(q);
     if (!e) e = BY.noent;
     ultimoTexto = e.t; pintaSub(); botones(linksFor(e));
     asked[e.id] = 1; lastId = e.id; anota(q, e.t);
     var g = POSITIVO.test(norm(q)) ? 'celebra' : (GESTO_LOCAL[e.id] || 'explica'); gesto(g); if (g === 'senala-demo') pulsarDemo();
-    hablar(e.t, e.id, null, null);
+    decir(e.t, e.id, null, mi);
   }
   function respuestaIA(j, q) {
     var enlaces = Array.isArray(j.enlaces) ? j.enlaces.slice(0, 3) : [];
@@ -822,9 +823,19 @@
     hist.push({ rol: 'api', texto: String(j.texto).slice(0, 600) }); if (hist.length > 12) hist = hist.slice(-12);
     var g = POSITIVO.test(norm(q || '')) ? 'celebra' : (GESTOS.indexOf(j.gesto) >= 0 ? j.gesto : 'explica'); gesto(g); if (g === 'senala-demo') pulsarDemo();
   }
-  var ultima = null, respondida = 0;
+  var ultima = null;
   /* La respuesta ya está escrita y la voz no llega: se deja el texto a la vista, sin aviso ni voz tardía */
   function sinVozATiempo() { if (recogido) desplegar(); parar(true); setEstado('reposo'); finVozT = Date.now(); verTexto = true; pintaSub(); estatus('Tócame para preguntar otra cosa'); }
+  /* Tope de cada pregunta, contado desde que se hace. Un solo reloj con dos fases: esperar la respuesta (vence: aviso y Reintentar)
+     y esperar a que empiece la voz (vence: el texto a la vista). Cada fase apaga la anterior y, en cuanto suena, no queda ninguno. */
+  var reloj = 0;
+  function tope(fn) { clearTimeout(reloj); reloj = setTimeout(fn, Math.max(0, TOPE_TOTAL - (Date.now() - preguntaT))); }
+  function decir(texto, id, token, mi) {
+    var voz = 0;
+    tope(function () { if (mi === pet && voz === llamada && abierto) sinVozATiempo(); });
+    hablar(texto, id, token, function () { clearTimeout(reloj); });
+    voz = llamada;
+  }
   function avisoTarde() {
     setEstado('reposo'); if (recogido) desplegar();
     verTexto = true; ultimoTexto = 'Api está tardando más de lo normal. Puedes reintentar o escribir tu pregunta.'; pintaSub(); botones([]); bReintentar.hidden = false;
@@ -837,21 +848,22 @@
     sinResp = q;
     if (abIA) { try { abIA.abort(); } catch (e) {} abIA = null; }
     verTexto = false; pintaSub(); acc.textContent = ''; botonesAct = []; vacios = 0; ultima = [q, hintId]; bReintentar.hidden = true; preguntaT = Date.now();
-    setTimeout(function () { if (mi !== pet || !abierto || estado !== 'pensando') return; if (respondida === mi) { sinVozATiempo(); return; } pet++; if (abIA) { try { abIA.abort(); } catch (e) {} abIA = null; } avisoTarde(); }, TOPE_TOTAL);
+    tope(function () { if (mi !== pet || !abierto) return; pet++; if (abIA) { try { abIA.abort(); } catch (e) {} abIA = null; } avisoTarde(); });
     if (IA_ACTIVA && !iaMuerta) {
       setEstado('pensando');
       preguntarIA(q, mi).then(function (j) {
         if (mi !== pet || !abierto) return;
-        if (!j) { setEstado('reposo'); respuestaLocal(q, hintId); return; }
+        clearTimeout(reloj); /* ya hay respuesta: el tope de espera no puede descartarla */
+        if (!j) { setEstado('reposo'); respuestaLocal(q, hintId, mi); return; }
         if (j.tarde) { avisoTarde(); return; }
-        respondida = mi; sinResp = ''; hist.push({ rol: 'usuario', texto: q.slice(0, 400) }); respuestaIA(j, q);
-        if (speakOn && j.vozToken) { estatus('Preparando la voz…'); hablar(j.texto, null, j.vozToken, null); }
-        else hablar(j.texto, null, null, null);
+        sinResp = ''; hist.push({ rol: 'usuario', texto: q.slice(0, 400) }); respuestaIA(j, q);
+        if (speakOn && j.vozToken) { estatus('Preparando la voz…'); decir(j.texto, null, j.vozToken, mi); }
+        else decir(j.texto, null, null, mi);
       });
       return;
     }
     setEstado('pensando');
-    setTimeout(function () { if (mi !== pet || !abierto) return; respuestaLocal(q, hintId); }, reducido ? 0 : 450);
+    setTimeout(function () { if (mi !== pet || !abierto) return; respuestaLocal(q, hintId, mi); }, reducido ? 0 : 450);
   }
 
   /* ---------- Micrófono: máquina de estados única (como la de la app): libre -> abriendo -> escuchando -> cerrando -> libre ----------

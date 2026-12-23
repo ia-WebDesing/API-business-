@@ -29,6 +29,20 @@ window.fetch = (u, o) => {
 SIN_MICRO = "delete window.SpeechRecognition; delete window.webkitSpeechRecognition; window.SpeechRecognition = undefined; window.webkitSpeechRecognition = undefined;"
 CON_MICRO = "window.SpeechRecognition = class { start() {} stop() {} abort() {} };"
 
+# iPhone con grabadora: un microfono que se calla solo a los 300 ms y un Worker que contesta HTML con codigo 200
+IPHONE = """
+Object.defineProperty(navigator, 'platform', { get: () => 'MacIntel' }); Object.defineProperty(navigator, 'maxTouchPoints', { get: () => 5 });
+window.__subidas = 0; window.__sueltos = 0; addEventListener('unhandledrejection', () => window.__sueltos++);
+Object.defineProperty(navigator, 'mediaDevices', { get: () => ({ getUserMedia: () => Promise.resolve({ getTracks: () => [{ stop() {} }] }) }) });
+window.MediaRecorder = class { constructor() { this.mimeType = 'audio/mp4'; this.state = 'inactive'; }
+  start() { this.state = 'recording'; setTimeout(() => this.stop(), 300); }
+  stop() { if (this.state === 'inactive') return; this.state = 'inactive'; this.ondataavailable({ data: new Blob(['audio']) }); this.onstop(); } };
+{ const antes = window.fetch; window.fetch = (u, o) => {
+  if (String(u).endsWith('/config')) return Promise.resolve(new Response('{"transcribir":true}'));
+  if (String(u).includes('/transcribir')) { window.__subidas++; return Promise.resolve(new Response('<html></html>', { headers: { 'content-type': 'text/html' } })); }
+  return antes(u, o); }; }
+"""
+
 # Lista de lo que esta mal en el panel de Api (vacia = bien)
 PANEL = """() => {
   const p = document.querySelector('.apimo-panel'), r = p.getBoundingClientRect(), mal = [], v = x => x.checkVisibility({ visibilityProperty: true }) && x.getBoundingClientRect().width > 0;
@@ -248,6 +262,39 @@ def dialogo(nav, base, ruta):
     mira('RESPUESTA DE PRUEBA' in sub(pag), ruta + ' la respuesta escrita no se pisa con el aviso')
     ctx.close()
 
+    print(ruta, 'respuesta guardada y su audio colgado')
+    ctx, pag = abrir(nav, base, ruta, 1024, False)
+    pag.click('#api-voz-btn', force=True)
+    pag.evaluate("() => { window.__modo = 'caido'; HTMLMediaElement.prototype.play = () => new Promise(() => {}); }")
+    pregunta(pag, 'cuanto cuesta')
+    t0 = time.time()
+    mira(esperar(pag, lambda: sub(pag) != '', 13) and 'tardando' not in sub(pag), '%s la voz que nunca empieza acaba en el texto de la respuesta (%.1f s)' % (ruta, time.time() - t0))
+    mira(not pag.is_visible('#api-modo button:has-text("Reintentar")'), ruta + ' con la respuesta en pantalla no se pide reintentar')
+    ctx.close()
+
+    print(ruta, 'respuesta que empieza a hablar antes del tope y sigue despues')
+    ctx, pag = abrir(nav, base, ruta, 1024, False)
+    pag.click('#api-voz-btn', force=True)
+    pag.evaluate("() => { window.__modo = 'normal'; window.speechSynthesis.speak = u => setTimeout(() => u.onstart(), 50); }")
+    pregunta(pag, 'cuanto cuesta')
+    pag.wait_for_timeout(12500)
+    mira(contesta(pag, 'RESPUESTA DE PRUEBA'), ruta + ' el tope no corta a Api mientras habla')
+    ctx.close()
+
+    print(ruta, 'iPhone: la transcripcion devuelve una pagina en vez de datos')
+    ctx, pag = abrir(nav, base, ruta, 1024, True, IPHONE)
+    esperar(pag, lambda: pag.evaluate("!!window.VozGrabadora"), 5)
+    pag.click('#api-voz-btn', force=True)
+    pag.wait_for_timeout(600)
+    pag.click('#api-modo .apimo-toca', force=True)  # calla el saludo
+    pag.wait_for_timeout(600)
+    if pag.evaluate('window.__subidas') == 0 and pag.get_attribute('#api-modo', 'data-estado') == 'reposo':
+        pag.click('#api-modo .apimo-toca', force=True)  # y este abre el microfono
+    aviso = lambda: 'No he podido transcribir' in pag.inner_text('#api-modo')
+    mira(esperar(pag, aviso, 12), ruta + ' iPhone: Api avisa de que no ha podido transcribir')
+    mira(pag.evaluate("window.__subidas") == 2 and pag.evaluate("window.__sueltos") == 0, '%s iPhone: un reintento y ningun error suelto (%s)' % (ruta, pag.evaluate("[window.__subidas, window.__sueltos]")))
+    ctx.close()
+
 
 def globo(nav, base, ruta):
     casos = (('texto', 'p', 'texto', '', False), ('boton', 'button', 'texto', '', True), ('enlace', 'a href="#"', 'texto', '', True),
@@ -343,6 +390,11 @@ def globo(nav, base, ruta):
         ctx.close()
 
 
+def quieta(pag):  # espera a que Api lleve 300 ms sin moverse (tope 3 s): con el equipo cargado, un tiempo fijo media a medio camino
+    pag.evaluate("""async () => { const q = [...document.querySelectorAll('.apimo-r')].find(x => x.getBoundingClientRect().width), fin = performance.now() + 3000; if (!q) return;
+      let y = NaN, desde = 0; while (performance.now() < fin) { const n = q.getBoundingClientRect().top + scrollY * 1e-6 + document.documentElement.scrollHeight, t = performance.now(); if (n !== y) { y = n; desde = t; } else if (t - desde > 300) return; await new Promise(ok => setTimeout(ok, 50)); } }""")
+
+
 def solape(nav, base, medida):  # ninguna pagina: ni al entrar (los cuatro estados) ni al pararse a mitad de camino
     ancho, alto = map(int, medida.split('x'))
     for pagina in sorted(f for f in os.listdir(RAIZ) if f.endswith('.html') and 'api-voz' in open(os.path.join(RAIZ, f), encoding='utf-8').read()):
@@ -378,6 +430,7 @@ def solape(nav, base, medida):  # ninguna pagina: ni al entrar (los cuatro estad
             for parte in range(PASOS + 1):
                 pag.evaluate("p => scrollTo({ top: (document.documentElement.scrollHeight - innerHeight) * p, behavior: 'instant' })", parte / PASOS)
                 pag.wait_for_timeout(450)
+                quieta(pag)
                 mal['%s al %d %%' % ('abierto' if abierto else 'reposo', 100 * parte / PASOS)] = pag.evaluate(SOLAPE, True)
         mal = {k: v for k, v in mal.items() if v}
         lleno = {k: mal.pop(k)[1:] for k in list(mal) if mal[k][0] == 'SIN HUECO'}
