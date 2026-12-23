@@ -15,7 +15,7 @@ window.fetch = (u, o) => {
   if (!String(u).includes('/v1/api-web')) return real(u, o);
   const m = window.__modo;
   if (String(u).includes('/voz')) return new Promise((ok, ko) => o.signal.addEventListener('abort', () => { window.__vozFin = performance.now(); ko(new Error('abortado')); }));
-  if (m === 'voz') return new Promise(ok => setTimeout(() => ok(new Response(JSON.stringify({ texto: 'RESPUESTA DE PRUEBA', vozToken: 'falso', enlaces: [] }), { headers: { 'content-type': 'application/json' } })), 10800));
+  if (m === 'voz') return new Promise(ok => setTimeout(() => ok(new Response(JSON.stringify({ texto: 'RESPUESTA DE PRUEBA', vozToken: 'falso', enlaces: [] }), { headers: { 'content-type': 'application/json' } })), 11000));
   const bien = t => new Response(JSON.stringify({ texto: t, enlaces: [] }), { headers: { 'content-type': 'application/json' } });
   if (m === 'caido') return Promise.reject(new TypeError('sin red'));
   if (m === 'lento') return new Promise((ok, ko) => o.signal.addEventListener('abort', () => ko(new Error('abortado'))));
@@ -167,18 +167,40 @@ def main():
             pregunta(pag, 'cuanto cuesta')
             pag.wait_for_timeout(13500)
             fin = pag.evaluate("window.__vozFin ? window.__vozFin - window.__t0 : 0")
-            mira(0 < fin <= 11800, '%s la voz se corta dentro del tope total (%.1f s)' % (ruta, fin / 1000))
+            mira(0 < fin <= 11700, '%s respuesta a los 11 s: la voz se corta en el tope total de 11,5 s (%.1f s)' % (ruta, fin / 1000))
             mira('RESPUESTA DE PRUEBA' in sub(pag), ruta + ' la respuesta escrita no se pisa con el aviso')
             ctx.close()
 
-            for nombre, estilo, tapa in (('visible', '', True), ('visibility:hidden', 'visibility:hidden', False), ('opacity:0', 'opacity:0', False)):
-                poner = """addEventListener('DOMContentLoaded', () => { document.body.innerHTML.length;
+            casos = (('en p', 'p', 'texto', '', True), ('en div', 'div', 'texto', '', True), ('en span', 'span', 'texto', '', True),
+                     ('en strong', 'strong', '68,7 %', '', True), ('en div sin texto', 'div', '', '', False),
+                     ('visibility:hidden', 'div', 'texto', 'visibility:hidden', False), ('opacity:0', 'div', 'texto', 'opacity:0', False))
+            for ancho in (375, 1024):
+                for nombre, etiqueta, texto, estilo, tapa in casos:
+                    poner = """addEventListener('DOMContentLoaded', () => {
+                      [...document.body.children].forEach(x => { if (!x.matches('script,#api-voz-btn,#api-modo')) x.style.display = 'none'; });
+                      const largo = document.createElement('div'); largo.style.height = '4000px'; document.body.prepend(largo);
+                      const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;height:400px;%s';
+                      d.innerHTML = '<%s style="display:block;height:400px;margin:0">%s</%s>'; document.body.prepend(d); });""" % (estilo, etiqueta, texto, etiqueta)
+                    ctx, pag = abrir(nav, base, ruta, ancho, False, poner)
+                    pag.wait_for_timeout(300)
+                    pag.evaluate("window.scrollTo(0, 1500)")
+                    pag.wait_for_timeout(1500)
+                    puesto = pag.evaluate("document.querySelector('#api-voz-btn .apimo-bur').classList.contains('on')")
+                    mira(puesto != tapa, '%s %d bajo el globo, texto %s: el globo %s' % (ruta, ancho, nombre, 'no sale' if tapa else 'sale'))
+                    ctx.close()
+
+            for ancho in (375, 1024):
+                ctx, pag = abrir(nav, base, ruta, ancho, False, """addEventListener('DOMContentLoaded', () => {
                   [...document.body.children].forEach(x => { if (!x.matches('script,#api-voz-btn,#api-modo')) x.style.display = 'none'; });
-                  const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;height:400px;%s'; d.innerHTML = '<p style="height:400px;margin:0">texto</p>'; document.body.prepend(d); });""" % estilo
-                ctx, pag = abrir(nav, base, ruta, 1024, False, poner)
-                pag.wait_for_timeout(2600)
-                puesto = pag.evaluate("document.querySelector('#api-voz-btn .apimo-bur').classList.contains('on')")
-                mira(puesto != tapa, '%s bajo el globo texto %s: el globo %s' % (ruta, nombre, 'no sale' if tapa else 'sale'))
+                  const largo = document.createElement('div'); largo.style.height = '4000px'; document.body.prepend(largo); });""")
+                pag.wait_for_timeout(300)
+                pag.evaluate("window.scrollTo(0, 1500)")
+                pag.wait_for_timeout(1500)
+                puesto = "document.querySelector('#api-voz-btn .apimo-bur').classList.contains('on')"
+                antes = pag.evaluate(puesto)
+                pag.evaluate("const s = document.createElement('span'); s.textContent = 'texto'; s.style.cssText = 'position:fixed;left:0;right:0;bottom:0;height:400px;display:block'; document.body.append(s); window.scrollBy(0, 20)")
+                pag.wait_for_timeout(400)
+                mira(antes and not pag.evaluate(puesto), '%s %d al desplazar, el globo se quita si llega un texto debajo' % (ruta, ancho))
                 ctx.close()
 
             for ancho in (375, 768, 1024):

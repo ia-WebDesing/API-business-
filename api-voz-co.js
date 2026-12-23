@@ -405,16 +405,19 @@
     for (; x && x.nodeType === 1; x = x.parentNode) if (getComputedStyle(x).opacity === '0') return false;
     return true;
   }
+  /* Texto escrito en el propio elemento, sea cual sea su etiqueta */
+  function textoPropio(x) { for (var n = x.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim()) return true; return false; }
   function tapa(caja) {
-    var r = caja.getBoundingClientRect(), todos = document.querySelectorAll('h1,h2,h3,h4,p,li,a,button,input,select,textarea,label,summary,td,th,figcaption');
+    var r = caja.getBoundingClientRect(), todos = document.querySelectorAll('body *');
     for (var i = 0; i < todos.length; i++) {
-      var x = todos[i]; if (x.closest('#api-voz-btn,#api-modo,.whatsapp-float')) continue;
-      var c = x.getBoundingClientRect(); if (c.width && c.height && c.left < r.right && c.right > r.left && c.top < r.bottom && c.bottom > r.top && seVe(x)) return true;
+      var x = todos[i]; if (x.closest('#api-voz-btn,#api-modo,.whatsapp-float,script,style,noscript')) continue;
+      var c = x.getBoundingClientRect(); if (c.width && c.height && c.left < r.right && c.right > r.left && c.top < r.bottom && c.bottom > r.top && (x.matches('a,button,input,select,textarea,summary') || textoPropio(x)) && seVe(x)) return true;
     }
     return false;
   }
   function burbuja(on) { bur.classList.toggle('on', !!on && !abierto && !tapa(bur)); }
-  window.addEventListener('scroll', function () { if (bur.classList.contains('on') && tapa(bur)) bur.classList.remove('on'); }, { passive: true });
+  var burRaf = 0;
+  window.addEventListener('scroll', function () { if (!burRaf && bur.classList.contains('on')) burRaf = requestAnimationFrame(function () { burRaf = 0; if (bur.classList.contains('on') && tapa(bur)) bur.classList.remove('on'); }); }, { passive: true });
   /* En el móvil el bocadillo no sale al cargar (tapaba el botón principal): aparece al bajar más de una pantalla y se oculta a los 7 s */
   if (!(window.matchMedia && matchMedia('(max-width: 700px)').matches)) setTimeout(function () { burbuja(true); }, 900);
   else { var burS = function () { if (window.scrollY > window.innerHeight * 0.8) { window.removeEventListener('scroll', burS); burbuja(true); clearTimeout(burT); burT = setTimeout(function () { burbuja(false); }, 7000); } }; window.addEventListener('scroll', burS, { passive: true }); setTimeout(burS, 1200); }
@@ -656,9 +659,15 @@
       s.start(0); rutaVoz = 'ia'; arranca();
     });
   }
+  /* Lo que puede esperar la voz: al menos 1,5 s si la respuesta llegó tarde, pero nunca más allá de TOPE_TOTAL desde la pregunta */
+  function plazoVoz() {
+    if (!preguntaT) return VOZ_TIMEOUT;
+    var ido = Date.now() - preguntaT;
+    return Math.max(0, Math.min(VOZ_TIMEOUT, Math.max(1500, TOPE_VOZ - ido), TOPE_TOTAL - ido));
+  }
   function pasoIA(token, mi, arranca, termina) {
     return new Promise(function (ok, ko) {
-      var ab = typeof AbortController === 'function' ? new AbortController() : null, t = setTimeout(function () { if (ab) ab.abort(); }, preguntaT ? Math.max(0, Math.min(VOZ_TIMEOUT, Math.max(1500, TOPE_VOZ - (Date.now() - preguntaT)), TOPE_TOTAL - (Date.now() - preguntaT))) : VOZ_TIMEOUT);
+      var ab = typeof AbortController === 'function' ? new AbortController() : null, t = setTimeout(function () { if (ab) ab.abort(); }, plazoVoz());
       abVoz = ab;
       fetch(IA_URL + '/v1/api-web/voz', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: token }), signal: ab ? ab.signal : undefined, credentials: 'omit', cache: 'no-store' })
         .then(function (r) { if (!r.ok || !/^audio\//.test(r.headers.get('content-type') || '')) throw new Error('voz'); return r.arrayBuffer(); })
