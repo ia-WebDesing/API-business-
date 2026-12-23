@@ -125,6 +125,24 @@ def main():
             mira('VIEJA' not in sub(pag) and 'tardando' in sub(pag), ruta + ' tope total: la respuesta tardia no pisa el aviso')
             ctx.close()
 
+            for via in ('j.tarde', 'tope total'):
+                print(ruta, 'recogido mientras piensa,', via)
+                ctx, pag = abrir(nav, base, ruta, 1024, True)
+                pag.click('#api-voz-btn', force=True)
+                pag.click('text=Escribir pregunta')
+                if via == 'j.tarde':
+                    pag.evaluate("window.__modo='lento'")
+                else:
+                    pag.evaluate("""() => { const t = window.setTimeout; window.setTimeout = (f, ms, ...a) => t(f, ms === 9000 ? 20000 : ms, ...a); window.__modo = 'muytarde'; }""")
+                pregunta(pag, 'cuanto cuesta')
+                pag.evaluate("() => { document.activeElement.blur(); window.scrollTo(0, 500); }")
+                recogido = lambda: 'apimo-mini' in (pag.get_attribute('#api-modo', 'class') or '')
+                mira(esperar(pag, recogido, 3), '%s %s: el modo se recoge' % (ruta, via))
+                re = '#api-modo button:has-text("Reintentar")'
+                llego = esperar(pag, lambda: pag.is_visible(re), 14)
+                mira(llego and not recogido() and 'tardando' in sub(pag), '%s %s: recogido, se despliega con aviso y Reintentar' % (ruta, via))
+                ctx.close()
+
             for ancho in (375, 768, 1024):
                 ctx, pag = abrir(nav, base, ruta, ancho, True)
                 pag.wait_for_timeout(2600)

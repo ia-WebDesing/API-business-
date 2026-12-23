@@ -772,7 +772,7 @@
   }
   var ultima = null;
   function avisoTarde() {
-    setEstado('reposo'); if (recogido) { cerrarModo(); return; }
+    setEstado('reposo'); if (recogido) desplegar();
     verTexto = true; ultimoTexto = 'Api está tardando más de lo normal. Puedes reintentar o escribir tu pregunta.'; pintaSub(); botones([]); bReintentar.hidden = false;
   }
   function ask(q, hintId) {
@@ -931,9 +931,10 @@
     clearTimeout(ocioT); recogido = false; layer.classList.remove('apimo-mini'); setTimeout(dormirAudio, 300);
     try { btn.focus({ preventScroll: true }); } catch (e) {}
   }
+  function desplegar() { clearTimeout(ocioT); recogido = false; layer.classList.remove('apimo-mini'); scroll0 = window.pageYOffset; }
   /* Tocar a Api: interrumpe si habla o piensa y pasa a escuchar; si ya escucha, envía lo oído; en pausa, reanuda */
   function tocarApi() {
-    desbloquear(); clearTimeout(ocioT); recogido = false; layer.classList.remove('apimo-mini'); scroll0 = window.pageYOffset;
+    desbloquear(); desplegar();
     if (estado === 'hablando' || estado === 'pensando') { pet++; if (abIA) { try { abIA.abort(); } catch (e) {} abIA = null; } parar(true); finVozT = 0; setEstado('reposo'); pausa = false; actualizaPausa(); vacios = 0; if (SR && !micDenegado) escuchar(); else estatus('Escríbeme tu pregunta'); return; }
     if (micro.s && micro.s.estado !== 'cerrando') { microSoltar(micro.s); return; }
     if (!SR || micDenegado) return;
