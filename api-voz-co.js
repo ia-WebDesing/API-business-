@@ -832,8 +832,8 @@
   function ask(q, hintId) {
     q = (q || '').trim(); if (!q) return;
     desbloquear(); parar(true); var mi = ++pet;
-    /* la pregunta anterior se quedó sin respuesta: se recuerda para la siguiente, salvo que se esté reintentando la misma */
-    if (sinResp && sinResp !== q) { hist.push({ rol: 'usuario', texto: sinResp.slice(0, 400) }); if (hist.length > 12) hist = hist.slice(-12); }
+    /* la pregunta anterior se quedó sin respuesta: se recuerda para la siguiente, siempre en pareja usuario-api, salvo que se esté reintentando la misma */
+    if (sinResp && sinResp !== q) anota(sinResp, 'No llegué a responder a esa pregunta.');
     sinResp = q;
     if (abIA) { try { abIA.abort(); } catch (e) {} abIA = null; }
     verTexto = false; pintaSub(); acc.textContent = ''; botonesAct = []; vacios = 0; ultima = [q, hintId]; bReintentar.hidden = true; preguntaT = Date.now();
@@ -983,7 +983,7 @@
   }
   function cerrarModo() {
     if (!abierto) return;
-    abierto = false; pet++; clearTimeout(turnoT); if (abIA) { try { abIA.abort(); } catch (e) {} abIA = null; }
+    abierto = false; pet++; sinResp = ''; clearTimeout(turnoT); if (abIA) { try { abIA.abort(); } catch (e) {} abIA = null; }
     if (micro.s) microCortar(micro.s);
     parar(true); setEstado('reposo'); paraLluvia(); acc.textContent = ''; botonesAct = [];
     document.documentElement.classList.remove('apimo-uso'); layer.hidden = true; btn.hidden = false; btn.setAttribute('aria-expanded', 'false'); btn.insertBefore(robotEl, bur); acomoda();

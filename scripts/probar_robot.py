@@ -15,7 +15,7 @@ const real = window.fetch.bind(window);
 window.fetch = (u, o) => {
   if (!String(u).includes('/v1/api-web')) return real(u, o);
   const m = window.__modo;
-  if (!String(u).includes('/voz')) window.__t0 = performance.now(), window.__historial = JSON.parse(o.body).historial.filter(x => x.rol === 'usuario').map(x => x.texto);
+  if (!String(u).includes('/voz')) window.__t0 = performance.now(), (window.__roles = JSON.parse(o.body).historial.map(x => x.rol).join()), window.__historial = JSON.parse(o.body).historial.filter(x => x.rol === 'usuario').map(x => x.texto);
   if (String(u).includes('/voz')) return new Promise((ok, ko) => o.signal.addEventListener('abort', () => { window.__vozFin = performance.now(); ko(new Error('abortado')); }));
   if (m === 'voz') return new Promise(ok => setTimeout(() => ok(new Response(JSON.stringify({ texto: 'RESPUESTA DE PRUEBA', vozToken: 'falso', enlaces: [] }), { headers: { 'content-type': 'application/json' } })), 11000));
   const bien = t => new Response(JSON.stringify({ texto: t, enlaces: [] }), { headers: { 'content-type': 'application/json' } });
@@ -183,6 +183,7 @@ def dialogo(nav, base, ruta):
     pag.wait_for_timeout(3500)
     mira('RESPUESTA DE PRUEBA' in dicho(pag) and sub(pag) == '', ruta + ' la respuesta tardia no pisa la siguiente')
     mira(pag.evaluate('window.__historial') == ['cuanto cuesta', 'primera'], ruta + ' la pregunta sin respuesta se recuerda en la siguiente')
+    mira(pag.evaluate('window.__roles') == 'usuario,api,usuario,api', ruta + ' el historial alterna siempre usuario y api')
     veces = pag.evaluate("""async () => {
       const p = document.querySelector('.apimo-panel'), g = p.getBoundingClientRect; let n = 0; p.getBoundingClientRect = function () { n++; return g.call(this); };
       for (let i = 0; i < 50; i++) visualViewport.dispatchEvent(new Event('scroll'));
