@@ -39,7 +39,8 @@ PANEL = """() => {
     if (v(x) && !(p.contains(x) && c.left >= r.left - 5 && c.right <= r.right + 5 && c.top >= r.top - 5)) mal.push('suelto: ' + x.className);
   }
   if (p.scrollWidth > p.clientWidth + 1) mal.push('desborda a lo ancho');
-  for (const x of document.querySelectorAll('h1,.hero a[href],.whatsapp-float')) if (v(x) && pisa(x)) mal.push('tapa: ' + (x.className || x.tagName));
+  const lineas = x => { if (x.tagName !== 'H1') return [x]; const g = document.createRange(); g.selectNodeContents(x); return [...g.getClientRects()].map(c => ({ getBoundingClientRect: () => c })); };
+  for (const x of document.querySelectorAll('h1,.hero a[href],.whatsapp-float')) if (v(x) && lineas(x).some(pisa)) mal.push('tapa: ' + (x.className || x.tagName));
   if ([...document.querySelectorAll('.rv:not(.rv-logo),.whatsapp-float-mascot')].some(v)) mal.push('otro robot a la vista');
   return mal; }"""
 
@@ -49,7 +50,30 @@ ROBOT = """() => {
   const r = q.getBoundingClientRect(), l = r.left + r.width * .2175, d = r.right - r.width * .2175, a = r.top + r.height * .112, b = r.bottom - r.height * .112;
   return [...document.querySelectorAll('.hero a[href]')].filter(x => { const c = x.getBoundingClientRect(); return c.width && c.left < d && c.right > l && c.top < b && c.bottom > a; }).map(x => x.textContent.trim() || x.className); }"""
 
+# Todo lo que se pulsa o se rellena y pisa, aunque sea por un borde, el cuerpo de Api, su saludo o su panel; y el aviso del telefono de la portada
+SOLAPE = """parado => {
+  const ve = x => x.checkVisibility({ visibilityProperty: true, opacityProperty: true }), zonas = [], mal = new Set();
+  const q = [...document.querySelectorAll('.apimo-r')].find(x => x.getBoundingClientRect().width); if (!q) return ['no se ve a Api'];
+  const r = q.getBoundingClientRect(); zonas.push(['Api', r.left + r.width * .2175, r.top + r.height * .112, r.right - r.width * .2175, r.bottom - r.height * .112]);
+  for (const [n, s] of [['saludo', '.apimo-bur.on'], ['panel', '#api-modo .apimo-panel']]) { const e = document.querySelector(s), c = e && ve(e) && e.getBoundingClientRect(); if (c && c.width) zonas.push([n, c.left, c.top, c.right, c.bottom]); }
+  for (const z of zonas) if (z[1] < -1 || z[2] < -1 || z[3] > innerWidth + 1 || z[4] > innerHeight + 1) mal.add(z[0] + ' fuera de la pantalla');
+  const cajas = [];
+  for (const x of document.querySelectorAll('a[href],button,input,select,textarea,summary,[role="button"],h1,.hero-phone')) {
+    if (x.closest('#api-voz-btn,#api-modo') || !ve(x)) continue;
+    let lineas = x.getClientRects(); if (x.matches('h1,.hero-phone')) { const g = document.createRange(); g.selectNodeContents(x); lineas = g.getClientRects(); }
+    if (x.getBoundingClientRect().width) cajas.push(...(x.matches('h1,.hero-phone') ? lineas : [x.getBoundingClientRect()]));
+    for (const c of lineas) for (const z of zonas) if (c.width && c.height && c.left < z[3] - .5 && c.right > z[1] + .5 && c.top < z[4] - .5 && c.bottom > z[2] + .5) mal.add(z[0] + (x.matches('h1,.hero-phone') ? ' pisa texto ' : ' pisa ') + (x.textContent.trim() || x.getAttribute('aria-label') || x.className).slice(0, 30));
+  }
+  /* un boton pisado al entrar es siempre un fallo; al bajar, o si es solo texto, se perdona cuando de verdad no hay ninguna altura libre en toda la pantalla */
+  if (mal.size && (parado || [...mal].every(m => m.includes(' pisa texto ')))) {
+    const alto = Math.min(...zonas.map(z => z[2])), bajo = Math.max(...zonas.map(z => z[4])); let hueco = false;
+    for (let s = 10 - alto; s <= innerHeight - 6 - bajo && !hueco; s += 2) hueco = !cajas.some(c => zonas.some(z => c.left < z[3] && c.right > z[1] && c.top < z[4] + s + 3 && c.bottom > z[2] + s - 3));
+    if (!hueco) return ['SIN HUECO', ...mal];
+  }
+  return [...mal]; }"""
+
 fallos = []
+PASOS = int(os.environ.get('PASOS', 4))  # paradas al bajar por cada pagina
 
 
 def mira(ok, que):
@@ -68,8 +92,8 @@ def servir():
     return 'http://127.0.0.1:%d' % s.server_address[1]
 
 
-def abrir(nav, base, ruta, ancho, micro, antes='', sin_audio=False):
-    ctx = nav.new_context(viewport={'width': ancho, 'height': 812 if ancho < 481 else 768}, timezone_id='America/Bogota' if 'colombia' in ruta else 'Europe/Madrid', locale='es-ES', reduced_motion='reduce')  # sin 3D: en el navegador de pruebas va a 4 fps y falsea los tiempos
+def abrir(nav, base, ruta, ancho, micro, antes='', sin_audio=False, alto=0):
+    ctx = nav.new_context(viewport={'width': ancho, 'height': alto or (812 if ancho < 481 else 768)}, timezone_id='America/Bogota' if 'colombia' in ruta else 'Europe/Madrid', locale='es-ES', reduced_motion='reduce')  # sin 3D: en el navegador de pruebas va a 4 fps y falsea los tiempos
     ctx.add_init_script(FALSO + (CON_MICRO if micro else SIN_MICRO) + antes)
     if sin_audio:
         ctx.route('**/voz/*.mp3*', lambda r: r.abort())
@@ -219,13 +243,14 @@ def dialogo(nav, base, ruta):
 def globo(nav, base, ruta):
     casos = (('texto', 'p', 'texto', '', False), ('boton', 'button', 'texto', '', True), ('enlace', 'a href="#"', 'texto', '', True),
              ('campo', 'textarea', '', '', True), ('boton visibility:hidden', 'button', 'texto', 'visibility:hidden', False), ('boton opacity:0', 'button', 'texto', 'opacity:0', False))
+    # el obstaculo llena la pantalla: con un hueco libre, Api sube hasta el y el globo si sale
     for ancho in (375, 1024):
         for nombre, etiqueta, texto, estilo, tapa in casos:
             poner = """addEventListener('DOMContentLoaded', () => {
               [...document.body.children].forEach(x => { if (!x.matches('script,#api-voz-btn,#api-modo')) x.style.display = 'none'; });
               const largo = document.createElement('div'); largo.style.height = '4000px'; document.body.prepend(largo);
-              const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;height:400px;%s';
-              d.innerHTML = '<%s style="display:block;width:100%%;height:400px;margin:0">%s</%s>'; document.body.prepend(d); });""" % (estilo, etiqueta, texto, etiqueta.split()[0])
+              const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;height:100vh;%s';
+              d.innerHTML = '<%s style="display:block;width:100%%;height:100vh;margin:0">%s</%s>'; document.body.prepend(d); });""" % (estilo, etiqueta, texto, etiqueta.split()[0])
             ctx, pag = abrir(nav, base, ruta, ancho, False, poner)
             pag.wait_for_timeout(300)
             pag.evaluate("window.scrollTo(0, 1500)")
@@ -302,30 +327,72 @@ def globo(nav, base, ruta):
                 pag.click('#api-modo .apimo-es')
             elif estado != 'reposo':
                 pag.evaluate("e => document.querySelector('#api-modo').setAttribute('data-estado', e)", estado)
-            sep = pag.evaluate("""() => {
-              const r = [...document.querySelectorAll('.apimo-r')].find(x => x.getBoundingClientRect().width).getBoundingClientRect();
-              const demo = [...document.querySelectorAll('main a.btn, body a.btn')].find(x => /demo gratis/i.test(x.textContent)).getBoundingClientRect();
-const toca = document.elementFromPoint(demo.left + demo.width / 2, demo.top + demo.height / 2);
-              return { pie: innerHeight - (r.bottom - r.height * .112), libre: !!toca && /demo gratis/i.test(toca.textContent) && !toca.closest('#api-voz-btn,#api-modo') }; }""")
-            mira(0 <= sep['pie'] <= 12 and sep['libre'], '%s 375 %s: Api al pie y el boton de la demo se puede pulsar %s' % (inter, estado, sep))
+            sep = pag.evaluate("""() => { const r = [...document.querySelectorAll('.apimo-r')].find(x => x.getBoundingClientRect().width).getBoundingClientRect();
+              return { pie: innerHeight - (r.bottom - r.height * .112), lado: r.left + r.width * .2175 }; }""")
+            mal = pag.evaluate(PANEL) if estado != 'reposo' else []
+            mira(not mal and sep['pie'] >= 0 and 0 <= sep['lado'] <= 16, '%s 375 %s: Api y su panel enteros en pantalla y Api en su lado %s %s' % (inter, estado, sep, mal or ''))
+        ctx.close()
+
+
+def solape(nav, base, medida):  # ninguna pagina: ni al entrar (los cuatro estados) ni al pararse a mitad de camino
+    ancho, alto = map(int, medida.split('x'))
+    for pagina in sorted(f for f in os.listdir(RAIZ) if f.endswith('.html') and 'api-voz' in open(os.path.join(RAIZ, f), encoding='utf-8').read()):
+        ctx, pag = abrir(nav, base, '/' + pagina, ancho, True, alto=alto)
+        pag.wait_for_timeout(1500)
+        mal = {}
+        for estado in ('reposo', 'escuchando', 'hablando', 'escribiendo', 'respuesta con enlaces'):
+            if estado == 'escuchando':
+                pag.click('#api-voz-btn', force=True)
+            if estado == 'escribiendo':
+                pag.click('#api-modo .apimo-es')
+                if not pag.evaluate("document.querySelector('#api-modo .apimo-est').textContent.trim()"):
+                    mal['cabecera'] = ['vacia al escribir']
+            elif estado == 'respuesta con enlaces':
+                pag.evaluate("window.__modo = 'caido'")  # responde lo guardado en la pagina, que trae enlaces
+                pregunta(pag, '¿Cuánto cuesta?')
+                pag.wait_for_selector('#api-modo .apimo-acc a')
+            elif estado != 'reposo':
+                pag.evaluate("e => document.querySelector('#api-modo').setAttribute('data-estado', e)", estado)
+            pag.wait_for_timeout(400)
+            mal[estado] = pag.evaluate(SOLAPE)
+        for _ in range(8):  # calla a Api: hablando, el panel se recoge solo al bajar y aqui se mide abierto
+            if pag.get_attribute('#api-modo', 'data-estado') not in ('hablando', 'pensando'):
+                break
+            pag.click('#api-modo .apimo-toca', force=True)
+            pag.wait_for_timeout(300)
+        if pag.is_visible('#api-modo .apimo-es'):
+            pag.click('#api-modo .apimo-es')
+        pag.focus('#apimo-pregunta')  # solo sigue abierto al bajar mientras se escribe
+        for abierto in (True, False):
+            if not abierto:
+                pag.click('#api-modo .apimo-cerrar')
+            for parte in range(PASOS + 1):
+                pag.evaluate("p => scrollTo({ top: (document.documentElement.scrollHeight - innerHeight) * p, behavior: 'instant' })", parte / PASOS)
+                pag.wait_for_timeout(450)
+                mal['%s al %d %%' % ('abierto' if abierto else 'reposo', 100 * parte / PASOS)] = pag.evaluate(SOLAPE, True)
+        mal = {k: v for k, v in mal.items() if v}
+        lleno = {k: mal.pop(k)[1:] for k in list(mal) if mal[k][0] == 'SIN HUECO'}
+        if lleno:
+            print('  AVISO %s %s: pantalla llena de botones, sin altura libre para Api %s' % (pagina, medida, lleno))
+        mira(not mal, '%s %s: nada que se pulse queda debajo de Api %s' % (pagina, medida, mal or ''))
         ctx.close()
 
 
 def main():
     base = sys.argv[1].rstrip('/') if len(sys.argv) > 1 else servir()
     parte, ruta = os.environ.get('PARTE'), os.environ.get('RUTA')
-    if not parte:  # sin PARTE: las cuatro partes a la vez, cada una en su proceso
+    if not parte:  # sin PARTE: todas las partes a la vez, cada una en su proceso
         hijos = [subprocess.Popen([sys.executable, os.path.abspath(__file__), base], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=dict(os.environ, PARTE=x, RUTA=r, MSYS_NO_PATHCONV='1', PYTHONIOENCODING='utf-8'))
-                 for r in ('/', '/colombia.html') for x in ('dialogo', 'globo')]
-        with concurrent.futures.ThreadPoolExecutor(4) as hilos:
+                 for x, r in [(x, r) for r in ('/', '/colombia.html') for x in ('dialogo', 'globo')] + [('solape', m) for m in ('375x812', '375x667', '1366x768')]]
+        with concurrent.futures.ThreadPoolExecutor(7) as hilos:
             salidas = list(hilos.map(lambda h: h.communicate()[0].decode('utf-8', 'replace'), hijos))
         print('\n'.join(salidas))
         mal = sum(h.returncode != 0 for h in hijos)
         print('RESULTADO: %s' % ('FALLOS en %d partes' % mal if mal else 'VERDE'))
         sys.exit(1 if mal else 0)
     with sync_playwright() as p:
-        nav = p.chromium.launch()
-        {'dialogo': dialogo, 'globo': globo}[parte](nav, base, ruta)
+        nav = p.chromium.launch(args=['--disable-3d-apis'] if parte == 'solape' else [])  # aqui solo se miden rectangulos
+        {'dialogo': dialogo, 'globo': globo, 'solape': solape}[parte](nav, base, ruta)
         nav.close()
     print('FALLOS: %d' % len(fallos) if fallos else 'VERDE')
     sys.exit(1 if fallos else 0)
