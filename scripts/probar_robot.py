@@ -1,0 +1,296 @@
+"""Prueba de Api (robot de la web): colocacion de Api y su panel.
+
+Uso: python scripts/probar_robot.py [URL_BASE]   (sin URL sirve esta carpeta en local)
+El Worker se simula siempre: no se llama al de verdad ni se usa ningun token.
+"""
+import concurrent.futures, functools, http.server, os, socketserver, subprocess, sys, threading, time
+from playwright.sync_api import sync_playwright
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+FALSO = """
+window.__modo = 'normal';
+Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { getVoices: () => [], cancel() {}, speak(u) { setTimeout(() => u.onstart && u.onstart(), 50); setTimeout(() => u.onend && u.onend(), 2500); } } });
+const real = window.fetch.bind(window);
+window.fetch = (u, o) => {
+  if (!String(u).includes('/v1/api-web')) return real(u, o);
+  const m = window.__modo;
+  if (String(u).includes('/voz')) return Promise.reject(new TypeError('sin red'));
+  const bien = t => new Response(JSON.stringify({ texto: t, enlaces: [] }), { headers: { 'content-type': 'application/json' } });
+  if (m === 'caido') return Promise.reject(new TypeError('sin red'));
+  return Promise.resolve(bien('RESPUESTA DE PRUEBA'));
+};
+"""
+SIN_MICRO = "delete window.SpeechRecognition; delete window.webkitSpeechRecognition; window.SpeechRecognition = undefined; window.webkitSpeechRecognition = undefined;"
+# Microfono falso: window.__oye('texto') es la persona hablando; devuelve false si Api no esta escuchando
+CON_MICRO = """window.__mic = null; window.webkitSpeechRecognition = undefined;
+window.SpeechRecognition = class {
+  start() { if (window.__sinPermiso) return void setTimeout(() => this.onerror({ error: 'not-allowed' }), 20); window.__mic = this; setTimeout(() => this.onstart && this.onstart(), 20); }
+  stop() {} abort() { if (window.__mic === this) window.__mic = null; } };
+window.__oye = t => { const m = window.__mic; if (!m) return false; window.__mic = null; m.onresult({ results: [Object.assign([{ transcript: t }], { isFinal: true })] }); if (m.onend) m.onend(); return true; };"""
+
+# Lista de lo que esta mal en el panel de Api (vacia = bien)
+PANEL = """() => {
+  const p = document.querySelector('.apimo-panel'), r = p.getBoundingClientRect(), mal = [], v = x => x.checkVisibility({ visibilityProperty: true }) && x.getBoundingClientRect().width > 0;
+  const pisa = x => { const c = x.getBoundingClientRect(); return c.left < r.right && c.right > r.left && c.top < r.bottom && c.bottom > r.top; };
+  if (!/^rgb[(]/.test(getComputedStyle(p).backgroundColor)) mal.push('transparente');
+  if (r.left < 0 || r.top < 0 || r.right > innerWidth || r.bottom > innerHeight) mal.push('se sale de la pantalla');
+  for (const x of document.querySelectorAll('#api-modo .apimo-est,#api-modo .apimo-sub,#api-modo .apimo-acc,#api-modo .apimo-mas,#api-modo .apimo-cerrar')) {
+    const c = x.getBoundingClientRect();
+    if (v(x) && !(p.contains(x) && c.left >= r.left - 5 && c.right <= r.right + 5 && c.top >= r.top - 5)) mal.push('suelto: ' + x.className);
+  }
+  if (p.scrollWidth > p.clientWidth + 1) mal.push('desborda a lo ancho');
+  const lineas = x => { if (x.tagName !== 'H1') return [x]; const g = document.createRange(); g.selectNodeContents(x); return [...g.getClientRects()].map(c => ({ getBoundingClientRect: () => c })); };
+  for (const x of document.querySelectorAll('h1,.hero a[href],.whatsapp-float')) if (v(x) && lineas(x).some(pisa)) mal.push('tapa: ' + (x.className || x.tagName));
+  if ([...document.querySelectorAll('.rv:not(.rv-logo),.whatsapp-float-mascot')].some(v)) mal.push('otro robot a la vista');
+  return mal; }"""
+
+# Botones de la portada que pisa el cuerpo de Api (la imagen trae margen transparente alrededor)
+ROBOT = """() => {
+  const q = [...document.querySelectorAll('.apimo-r')].find(x => x.getBoundingClientRect().width); if (!q) return ['no se ve a Api'];
+  const r = q.getBoundingClientRect(), l = r.left + r.width * .2175, d = r.right - r.width * .2175, a = r.top + r.height * .112, b = r.bottom - r.height * .112;
+  return [...document.querySelectorAll('.hero a[href]')].filter(x => { const c = x.getBoundingClientRect(); return c.width && c.left < d && c.right > l && c.top < b && c.bottom > a; }).map(x => x.textContent.trim() || x.className); }"""
+
+# Todo lo que se pulsa o se rellena y pisa, aunque sea por un borde, el cuerpo de Api o su panel; y el aviso del telefono de la portada
+SOLAPE = """parado => {
+  const ve = x => x.checkVisibility({ visibilityProperty: true, opacityProperty: true }), zonas = [], mal = new Set();
+  const q = [...document.querySelectorAll('.apimo-r')].find(x => x.getBoundingClientRect().width); if (!q) return ['no se ve a Api'];
+  const r = q.getBoundingClientRect(); zonas.push(['Api', r.left + r.width * .2175, r.top + r.height * .112, r.right - r.width * .2175, r.bottom - r.height * .112]);
+  for (const [n, s] of [['panel', '#api-modo .apimo-panel']]) { const e = document.querySelector(s), c = e && ve(e) && e.getBoundingClientRect(); if (c && c.width) zonas.push([n, c.left, c.top, c.right, c.bottom]); }
+  for (const z of zonas) if (z[1] < -1 || z[2] < -1 || z[3] > innerWidth + 1 || z[4] > innerHeight + 1) mal.add(z[0] + ' fuera de la pantalla');
+  const cajas = [];
+  for (const x of document.querySelectorAll('a[href],button,input,select,textarea,summary,[role="button"],h1,.hero-phone')) {
+    if (x.closest('#api-voz-btn,#api-modo') || !ve(x)) continue;
+    let lineas = x.getClientRects(); if (x.matches('h1,.hero-phone')) { const g = document.createRange(); g.selectNodeContents(x); lineas = g.getClientRects(); }
+    if (x.getBoundingClientRect().width) cajas.push(...(x.matches('h1,.hero-phone') ? lineas : [x.getBoundingClientRect()]));
+    for (const c of lineas) for (const z of zonas) if (c.width && c.height && c.left < z[3] - .5 && c.right > z[1] + .5 && c.top < z[4] - .5 && c.bottom > z[2] + .5) mal.add(z[0] + (x.matches('h1,.hero-phone') ? ' pisa texto ' : ' pisa ') + (x.textContent.trim() || x.getAttribute('aria-label') || x.className).slice(0, 30));
+  }
+  /* un boton pisado al entrar es siempre un fallo; al bajar, o si es solo texto, se perdona cuando de verdad no hay ninguna altura libre en toda la pantalla */
+  if (mal.size && (parado || [...mal].every(m => m.includes(' pisa texto ')))) {
+    const alto = Math.min(...zonas.map(z => z[2])), bajo = Math.max(...zonas.map(z => z[4])); let hueco = false;
+    for (let s = 10 - alto; s <= innerHeight - 6 - bajo && !hueco; s += 2) hueco = !cajas.some(c => zonas.some(z => c.left < z[3] && c.right > z[1] && c.top < z[4] + s + 3 && c.bottom > z[2] + s - 3));
+    if (!hueco) return ['SIN HUECO', ...mal];
+  }
+  return [...mal]; }"""
+
+fallos = []
+PASOS = int(os.environ.get('PASOS', 4))  # paradas al bajar por cada pagina
+
+
+def mira(ok, que):
+    print(('  bien  ' if ok else '  FALLA ') + que)
+    if not ok:
+        fallos.append(que)
+
+
+def servir():
+    class Callado(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    socketserver.ThreadingTCPServer.daemon_threads = True
+    s = socketserver.ThreadingTCPServer(('127.0.0.1', 0), functools.partial(Callado, directory=RAIZ))
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    return 'http://127.0.0.1:%d' % s.server_address[1]
+
+
+def abrir(nav, base, ruta, ancho, micro, antes='', sin_audio=False, alto=0):
+    ctx = nav.new_context(viewport={'width': ancho, 'height': alto or (812 if ancho < 481 else 768)}, timezone_id='America/Bogota' if 'colombia' in ruta else 'Europe/Madrid', locale='es-ES', reduced_motion='reduce')  # sin 3D: en el navegador de pruebas va a 4 fps y falsea los tiempos
+    ctx.add_init_script(FALSO + (CON_MICRO if micro else SIN_MICRO) + antes)
+    if sin_audio:
+        ctx.route('**/voz/*.mp3*', lambda r: r.abort())
+    pag = ctx.new_page()
+    pag.goto(base + ruta)
+    pag.wait_for_selector('#api-voz-btn')
+    return ctx, pag
+
+
+def pregunta(pag, texto):  # de viva voz: si Api no esta escuchando se la toca, como haria una persona
+    for _ in range(8):
+        if pag.evaluate('t => window.__oye(t)', texto):
+            return
+        pag.click('#api-modo .apimo-toca', force=True)
+        esperar(pag, lambda: pag.evaluate('!!window.__mic'), 1.5)
+    raise RuntimeError('Api no se ha puesto a escuchar: ' + texto)
+
+
+def sub(pag):
+    return pag.inner_text('#api-modo .apimo-sub') if pag.is_visible('#api-modo .apimo-sub') else ''
+
+
+def dicho(pag):
+    return pag.text_content('#api-modo .apimo-sub') or ''
+
+
+def contesta(pag, texto):  # Api lo dice en voz alta y no lo escribe en pantalla
+    return hablando(pag) and texto in dicho(pag) and sub(pag) == ''
+
+
+def hablando(pag):
+    return pag.get_attribute('#api-modo', 'data-estado') == 'hablando'
+
+
+def esperar(pag, cond, seg):
+    fin = time.time() + seg
+    while time.time() < fin:
+        if cond():
+            return True
+        pag.wait_for_timeout(150)
+    return False
+
+
+def dialogo(nav, base, ruta):
+    ESCRIBIR = """() => { const m = document.querySelector('#api-modo');
+      return [...m.querySelectorAll('input,textarea,form,[contenteditable]')].map(x => x.tagName).concat((m.innerText + document.querySelector('#api-voz-btn').innerText).match(/escr[ií]b(?!ir por WhatsApp)\\S*/gi) || []); }"""
+    for que, micro, antes, aviso in (('navegador sin microfono', False, '', 'no me deja'), ('microfono sin permiso', True, 'window.__sinPermiso = true;', 'activa el micr')):
+        print(ruta, que)
+        for ancho in (375, 1024):
+            ctx, pag = abrir(nav, base, ruta, ancho, micro, antes)
+            pag.click('#api-voz-btn', force=True)
+            pag.wait_for_timeout(500)
+            pag.click('#api-modo .apimo-toca', force=True)
+            est = lambda: pag.inner_text('#api-modo .apimo-est').lower()
+            mira(esperar(pag, lambda: aviso in est(), 4), '%s %d %s: Api lo explica (%s)' % (ruta, ancho, que, est()))
+            pag.wait_for_timeout(400)
+            enlaces = pag.evaluate("() => [...document.querySelectorAll('#api-modo .apimo-acc a')].map(x => x.href)")
+            mira(any('modo-de-prueba' in x for x in enlaces) and any('wa.me' in x for x in enlaces), '%s %d %s: ofrece la demo y WhatsApp' % (ruta, ancho, que))
+            mal = pag.evaluate(ESCRIBIR) + pag.evaluate(PANEL)
+            mira(not mal, '%s %d %s: nada donde escribirle a Api y el panel en su sitio %s' % (ruta, ancho, que, mal or ''))
+            pag.screenshot(path=os.path.join(os.environ.get('CAPTURAS', os.environ.get('TEMP', '.')), 'robot-sinmicro-%s-%d-%s.png' % ('co' if 'colombia' in ruta else 'es', ancho, 'permiso' if micro else 'navegador')))
+            if micro:
+                pag.evaluate('window.__sinPermiso = false')
+                pregunta(pag, 'cuanto cuesta')
+                mira(esperar(pag, lambda: contesta(pag, 'RESPUESTA DE PRUEBA'), 4), '%s %d al dar el permiso, tocar a Api basta para hablarle' % (ruta, ancho))
+            ctx.close()
+
+    print(ruta, 'hablando con Api')
+    ctx, pag = abrir(nav, base, ruta, 1024, True)
+    pag.click('#api-voz-btn', force=True)
+    mal = pag.evaluate(ESCRIBIR)
+    mira(not mal, '%s nada donde escribirle a Api %s' % (ruta, mal or ''))
+    pregunta(pag, 'cuanto cuesta')
+    mira(esperar(pag, lambda: contesta(pag, 'RESPUESTA DE PRUEBA'), 4), ruta + ' respuesta de la IA hablada y sin texto en pantalla')
+    pag.evaluate("window.__modo='caido'")
+    pregunta(pag, 'cuanto cuesta')
+    mira(esperar(pag, lambda: contesta(pag, '') and 'PRUEBA' not in dicho(pag), 4), ruta + ' Worker caido: respuesta local hablada y sin texto')
+    ctx.close()
+
+    print(ruta, 'tocar a Api mientras su voz aun carga')
+    ctx, pag = abrir(nav, base, ruta, 375, True, "{ const p = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { return new Promise((s, n) => setTimeout(() => p.call(this).then(s, n), 1500)); }; }")
+    pag.click('#api-voz-btn', force=True)
+    pag.wait_for_timeout(200)
+    pag.click('#api-modo .apimo-toca', force=True)
+    mira(not esperar(pag, lambda: hablando(pag), 3) and pag.get_attribute('#api-modo', 'data-estado') == 'escuchando', ruta + ' escucha, y el saludo no suena encima del microfono')
+    ctx.close()
+
+    print(ruta, 'saludo hablado y voz que falla')
+    ctx, pag = abrir(nav, base, ruta, 375, False)
+    pag.click('#api-voz-btn', force=True)
+    mira(esperar(pag, lambda: hablando(pag), 4) and sub(pag) == '', ruta + ' al abrir, Api saluda hablando y sin texto')
+    ctx.close()
+    ctx, pag = abrir(nav, base, ruta, 375, False, "Object.defineProperty(window, 'speechSynthesis', { value: undefined });", sin_audio=True)
+    pag.click('#api-voz-btn', force=True)
+    mira(esperar(pag, lambda: 'soy api' in sub(pag).lower(), 6), ruta + ' si la voz no puede sonar, el saludo sale por escrito')
+    ctx.close()
+
+
+def colocacion(nav, base, ruta):
+    for ancho in (375, 768, 1024, 1440):
+        ctx, pag = abrir(nav, base, ruta, ancho, True)
+        pag.wait_for_timeout(700)
+        pisa = pag.evaluate(ROBOT)
+        mira(not pisa, '%s %d Api en reposo no pisa ningun boton de la portada %s' % (ruta, ancho, pisa or ''))
+        pag.click('#api-voz-btn', force=True)
+        for estado in ('escuchando', 'pensando', 'hablando'):
+            pag.evaluate("e => document.querySelector('#api-modo').setAttribute('data-estado', e)", estado)
+            mal = pag.evaluate(PANEL) + ['Api pisa: ' + x for x in pag.evaluate(ROBOT)]
+            mira(not mal, '%s %d %s: panel opaco, todo dentro, sin tapar titulo ni botones principales y un solo robot %s' % (ruta, ancho, estado, mal or ''))
+        libre = pag.evaluate("""() => [...document.querySelectorAll('#api-modo .apimo-sub, #api-modo .apimo-mas button')]
+          .every(x => { const c = x.getBoundingClientRect(); return c.left >= 0 && c.right <= innerWidth && c.top >= 0 && c.bottom <= innerHeight; })""")
+        mira(libre, '%s %d texto y botones de Api caben en pantalla' % (ruta, ancho))
+        pag.screenshot(path=os.path.join(os.environ.get('CAPTURAS', os.environ.get('TEMP', '.')), 'robot-%s-%d.png' % ('co' if 'colombia' in ruta else 'es', ancho)))
+        ctx.close()
+
+    if ruta == '/':  # paginas interiores: no llevan boton de WhatsApp y Api tiene que quedar igual, al pie
+        inter = '/asistente-ia-para-clinicas.html'
+        ctx, pag = abrir(nav, base, inter, 375, True)
+        pag.wait_for_timeout(700)
+        for estado in ('reposo', 'escuchando', 'pensando', 'hablando'):
+            if estado == 'escuchando':
+                pag.click('#api-voz-btn', force=True)
+            if estado != 'reposo':
+                pag.evaluate("e => document.querySelector('#api-modo').setAttribute('data-estado', e)", estado)
+            sep = pag.evaluate("""() => { const r = [...document.querySelectorAll('.apimo-r')].find(x => x.getBoundingClientRect().width).getBoundingClientRect();
+              return { pie: innerHeight - (r.bottom - r.height * .112), lado: r.left + r.width * .2175 }; }""")
+            mal = pag.evaluate(PANEL) if estado != 'reposo' else []
+            mira(not mal and sep['pie'] >= 0 and 0 <= sep['lado'] <= 16, '%s 375 %s: Api y su panel enteros en pantalla y Api en su lado %s %s' % (inter, estado, sep, mal or ''))
+        ctx.close()
+
+
+def quieta(pag):  # espera a que Api lleve 300 ms sin moverse (tope 3 s): con el equipo cargado, un tiempo fijo media a medio camino
+    pag.evaluate("""async () => { const q = [...document.querySelectorAll('.apimo-r')].find(x => x.getBoundingClientRect().width), fin = performance.now() + 3000; if (!q) return;
+      let y = NaN, desde = 0; while (performance.now() < fin) { const n = q.getBoundingClientRect().top + scrollY * 1e-6 + document.documentElement.scrollHeight, t = performance.now(); if (n !== y) { y = n; desde = t; } else if (t - desde > 300) return; await new Promise(ok => setTimeout(ok, 50)); } }""")
+
+
+def solape(nav, base, medida):  # ninguna pagina: ni al entrar (los cuatro estados) ni al pararse a mitad de camino
+    ancho, alto = map(int, medida.split('x'))
+    for pagina in sorted(f for f in os.listdir(RAIZ) if f.endswith('.html') and 'api-voz' in open(os.path.join(RAIZ, f), encoding='utf-8').read()):
+        ctx, pag = abrir(nav, base, '/' + pagina, ancho, True, alto=alto)
+        pag.wait_for_timeout(1500)
+        mal = {}
+        for estado in ('reposo', 'escuchando', 'hablando', 'respuesta con enlaces'):
+            if estado == 'escuchando':
+                pag.click('#api-voz-btn', force=True)
+            if estado == 'respuesta con enlaces':
+                pag.evaluate("window.__modo = 'caido'")  # responde lo guardado en la pagina, que trae enlaces
+                pregunta(pag, '¿Cuánto cuesta?')
+                pag.wait_for_selector('#api-modo .apimo-acc a')
+            elif estado != 'reposo':
+                pag.evaluate("e => document.querySelector('#api-modo').setAttribute('data-estado', e)", estado)
+            pag.wait_for_timeout(400)
+            mal[estado] = pag.evaluate(SOLAPE)
+        for _ in range(8):  # calla a Api: hablando, al bajar termina la frase antes de cerrarse
+            if pag.get_attribute('#api-modo', 'data-estado') not in ('hablando', 'pensando'):
+                break
+            pag.click('#api-modo .apimo-toca', force=True)
+            pag.wait_for_timeout(300)
+        pag.evaluate("scrollTo({ top: 200, behavior: 'instant' })")
+        if pag.evaluate('scrollY') <= 60:  # pagina que cabe entera: no hay a donde deslizar
+            pag.click('#api-modo .apimo-cerrar')
+        elif not esperar(pag, lambda: not pag.is_visible('#api-modo'), 3):  # al deslizar, Api se recoge sola y deja ver la pagina
+            mal['al deslizar'] = ['Api no se recoge']
+            pag.click('#api-modo .apimo-cerrar')
+        for parte in range(PASOS + 1):
+            pag.evaluate("p => scrollTo({ top: (document.documentElement.scrollHeight - innerHeight) * p, behavior: 'instant' })", parte / PASOS)
+            pag.wait_for_timeout(450)
+            quieta(pag)
+            mal['reposo al %d %%' % (100 * parte / PASOS)] = pag.evaluate(SOLAPE, True)
+        mal = {k: v for k, v in mal.items() if v}
+        lleno = {k: mal.pop(k)[1:] for k in list(mal) if mal[k][0] == 'SIN HUECO'}
+        if lleno:
+            print('  AVISO %s %s: pantalla llena de botones, sin altura libre para Api %s' % (pagina, medida, lleno))
+        mira(not mal, '%s %s: nada que se pulse queda debajo de Api %s' % (pagina, medida, mal or ''))
+        ctx.close()
+
+
+def main():
+    base = sys.argv[1].rstrip('/') if len(sys.argv) > 1 else servir()
+    parte, ruta = os.environ.get('PARTE'), os.environ.get('RUTA')
+    if not parte:  # sin PARTE: todas las partes a la vez, cada una en su proceso
+        hijos = [subprocess.Popen([sys.executable, os.path.abspath(__file__), base], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=dict(os.environ, PARTE=x, RUTA=r, MSYS_NO_PATHCONV='1', PYTHONIOENCODING='utf-8'))
+                 for x, r in [(x, r) for r in ('/', '/colombia.html') for x in ('dialogo', 'colocacion')] + [('solape', m) for m in ('375x812', '375x667', '1366x768')]]
+        with concurrent.futures.ThreadPoolExecutor(7) as hilos:
+            salidas = list(hilos.map(lambda h: h.communicate()[0].decode('utf-8', 'replace'), hijos))
+        print('\n'.join(salidas))
+        mal = sum(h.returncode != 0 for h in hijos)
+        print('RESULTADO: %s' % ('FALLOS en %d partes' % mal if mal else 'VERDE'))
+        sys.exit(1 if mal else 0)
+    with sync_playwright() as p:
+        nav = p.chromium.launch(args=['--disable-3d-apis'] if parte == 'solape' else [])  # aqui solo se miden rectangulos
+        {'dialogo': dialogo, 'colocacion': colocacion, 'solape': solape}[parte](nav, base, ruta)
+        nav.close()
+    print('FALLOS: %d' % len(fallos) if fallos else 'VERDE')
+    sys.exit(1 if fallos else 0)
+
+
+if __name__ == '__main__':
+    main()

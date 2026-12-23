@@ -1,6 +1,6 @@
 /* Habla con Api: Api (el robot, en 3D si el equipo lo aguanta y si no en 2D animado) flota abajo a la izquierda. Al tocarlo se abre el MODO ASISTENTE
    a pantalla completa: Api se presenta hablando y conversa por voz sin manos (escuchar -> pensar -> hablar -> escuchar), sin chat ni menús.
-   La respuesta se lee en pantalla mientras habla y se queda después, con 1-2 botones de acción. Sin micrófono o con el permiso denegado, un campo de texto.
+   La respuesta no se escribe en pantalla: solo 1-2 botones de acción y, a petición, subtítulos («Ver texto»). A Api solo se le habla: sin micrófono o sin permiso, explica cómo activarlo y ofrece la demo y WhatsApp, que es donde se escribe.
    IA_ACTIVA = false (por defecto): respuestas preparadas locales con su mp3, sin servidor. Con true: IA en directo (Worker propio) y voz,
    y si algo falla se usan las respuestas locales. Orden de la voz: audio de IA (voz de Api) > mp3 local > voz del navegador > solo texto. */
 (function () {
@@ -224,7 +224,7 @@
   var css = [
     '#api-voz-btn,#api-modo{--apimo-acc:var(--verde,#39ff14);--apimo-acc2:var(--verde-claro,#c9f7a0);--apimo-fg:#f8f8f6;--apimo-muted:#b9c3cf;--apimo-line:rgba(57,255,20,.45);font-family:inherit}',
     /* Lanzador: Api con presencia, abajo a la izquierda */
-    '#api-voz-btn{position:fixed;left:0;bottom:70px;z-index:41;display:block;width:124px;height:155px;padding:0;margin:0;border:0;border-radius:22px;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
+    '#api-voz-btn{position:fixed;left:0;bottom:calc(70px + var(--sube,0px));z-index:41;display:block;width:124px;height:155px;padding:0;margin:0;border:0;border-radius:22px;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
     '@media(min-width:900px){#api-voz-btn{width:152px;height:190px}}',
     '#api-voz-btn:focus-visible,#api-modo :focus-visible{outline:2px solid var(--apimo-acc2);outline-offset:3px}',
     '.apimo-r{position:relative;display:block;width:100%;height:100%;pointer-events:none}',
@@ -279,9 +279,6 @@
     '.apimo-acc{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%}.apimo-acc:empty{display:none}',
     '.apimo-acc a{flex:1 1 150px;max-width:290px;min-height:52px;display:flex;align-items:center;justify-content:center;padding:6px 16px;box-sizing:border-box;border:2px solid var(--apimo-acc);border-radius:14px;background:var(--apimo-acc);color:#0e1116;font-weight:800;font-size:1.02rem;line-height:1.2;text-align:center;text-decoration:none}',
     '.apimo-acc a+a{background:rgba(8,14,22,.86);color:var(--apimo-acc2)}',
-    '.apimo-esc{display:flex;gap:8px;width:100%;max-width:34rem}.apimo-esc[hidden]{display:none}',
-    '.apimo-esc input{flex:1;min-width:0;min-height:48px;padding:0 14px;border:1px solid var(--apimo-line);border-radius:12px;background:rgba(5,10,16,.9);color:var(--apimo-fg);font:inherit;font-size:16px}',
-    '.apimo-esc button{min-height:48px;padding:0 18px;border:0;border-radius:12px;background:var(--apimo-acc);color:#0e1116;font-weight:800;font-size:1rem}',
     '.apimo-pie{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:4px 14px max(12px,env(safe-area-inset-bottom));box-sizing:border-box}',
     '.apimo-vt{min-height:44px;padding:0 18px;border:1px solid var(--apimo-line);border-radius:999px;background:rgba(8,14,22,.82);color:var(--apimo-fg);font-size:.92rem;font-weight:700;cursor:pointer}',
     '.apimo-vt[aria-pressed=true]{border-color:var(--apimo-acc);color:var(--apimo-acc2)}',
@@ -296,25 +293,31 @@
     '.apimo-bur-c{display:none}',
     '@media(max-width:700px){.apimo-bur-l{display:none}.apimo-bur-c{display:inline}.apimo-bur{left:calc(100% + 4px);bottom:14px;max-width:120px;padding:8px 10px}.apimo-bur::after{left:-7px;top:50%;width:7px;height:12px;margin-top:-6px;background:rgba(57,255,20,.6);clip-path:polygon(100% 0,100% 100%,0 50%)}}',
     /* Api contesta en el sitio: sin ventana, sin fondo, la página sigue visible y usable */
-    '#api-modo{inset:auto;left:0;bottom:70px;width:124px;display:block;background:none;overflow:visible;z-index:41}',
+    '#api-modo{inset:auto;left:0;bottom:calc(70px + var(--sube,0px));width:124px;display:block;background:none;overflow:visible;z-index:41}',
     '@media(min-width:900px){#api-modo{width:152px}}',
     '#api-modo::after,.apimo-lluvia,.apimo-pie,#api-modo .apimo-bar button+button{display:none!important}',
-    /* La respuesta escrita va entre el aviso y los botones; si es larga, se desliza dentro */
-    '#api-modo .apimo-sub{order:1;width:min(300px,calc(100vw - 20px));max-width:none;max-height:34vh;max-height:max(96px,min(34dvh,calc(100dvh - 480px)));margin:0 0 0 calc(8px - var(--apimo-izq,0px));text-align:left;font-size:.95rem;background:rgba(5,10,16,.95);color:#f8f8f6;flex:none}',
-    '@media(min-width:701px){#api-modo .apimo-sub.apimo-saludo{width:min(480px,calc(100vw - 20px))}}', /* el saludo, en 2 líneas como máximo */
-    '.apimo-centro{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:8px;padding:0;max-width:none;width:max-content;max-width:calc(100vw - 14px)}',
-    '.apimo-escena{order:0;height:155px;width:124px;min-height:0;aspect-ratio:auto;flex:none}',
+    '.apimo-escena{height:155px;width:124px;min-height:0;aspect-ratio:auto;flex:none}',
     '@media(min-width:900px){.apimo-escena{height:190px;width:152px}}',
     '.apimo-halo{left:8%;right:8%;top:10%;bottom:4%;border-width:1px}',
     '.apimo-voz{display:none}',
-    '.apimo-est{order:1;min-height:0;max-width:250px;margin:0 0 -8px 22%;padding:9px 14px;border:1px solid rgba(57,255,20,.6);border-radius:14px;background:linear-gradient(180deg,rgba(57,255,20,.14),rgba(8,20,14,.42)),repeating-linear-gradient(0deg,rgba(57,255,20,.09) 0 1px,transparent 1px 4px);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#eaffd6;font-size:.95rem;letter-spacing:0;text-align:left;text-shadow:0 0 8px rgba(57,255,20,.75);box-shadow:0 0 18px rgba(57,255,20,.35)}',
-    '.apimo-est:empty{display:none}',
-    '.apimo-acc{order:2;flex-direction:column;align-items:stretch;width:min(250px,calc(100vw - 20px));gap:6px;margin-left:22%}',
-    '.apimo-acc a{flex:none;max-width:none;min-height:46px;font-size:.98rem;box-shadow:0 6px 18px rgba(0,0,0,.5)}',
-    '.apimo-esc{order:3;width:min(300px,calc(100vw - 20px));margin-left:22%}',
-    '.apimo-bar{position:absolute;left:100px;top:auto;bottom:14px;width:auto;padding:0;z-index:3}','@media(min-width:900px){.apimo-bar{left:124px}}',
-    '.apimo-ib{width:36px;height:36px}.apimo-ib svg{width:16px;height:16px}',
-    '#api-modo.apimo-mini .apimo-est,#api-modo.apimo-mini .apimo-sub,#api-modo.apimo-mini .apimo-acc,#api-modo.apimo-mini .apimo-esc,#api-modo.apimo-mini .apimo-bar{display:none}'
+    /* Panel único y opaco junto a Api: aviso, texto, enlaces y escritura viven dentro. En el móvil cabe entre Api y el botón de WhatsApp. */
+    '.apimo-centro{display:block;padding:0;width:auto;max-width:none}',
+    '.apimo-panel{position:absolute;left:98px;bottom:-60px;display:flex;flex-direction:column;gap:8px;width:min(290px,calc(100vw - 172px));max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);padding:10px;box-sizing:border-box;overflow:auto;border:1px solid var(--apimo-acc);border-radius:16px;background:#0c1420;box-shadow:0 10px 28px rgba(0,0,0,.6);text-align:left}',
+    '@media(min-width:900px){.apimo-panel{left:124px;bottom:-60px;width:350px;padding:12px}.apimo-acc{flex-direction:row!important}.apimo-acc a{flex:1 1 0!important}}',
+    '.apimo-cab{display:flex;align-items:center;justify-content:space-between;gap:8px}',
+    '.apimo-est{flex:1;min-width:0;min-height:0;font-size:.95rem;line-height:1.3;letter-spacing:0;text-align:left;color:#eaffd6}',
+    '.apimo-bar{position:static;flex:none;width:auto;padding:0}',
+    '.apimo-ib{width:44px;height:44px;margin:-4px -4px -4px 0;border-color:transparent;background:none}.apimo-ib svg{width:18px;height:18px}',
+    '.apimo-sub{width:auto;max-height:26vh;max-height:26dvh;padding:0;border:0;border-radius:0;background:none;font-size:.95rem;text-align:left}.apimo-sub[hidden]{display:none}',
+    '.apimo-acc{flex-flow:column nowrap;align-items:stretch;gap:6px}',
+    '.apimo-acc a{flex:none;max-width:none;min-height:46px;padding:6px 10px;font-size:.95rem}',
+    /* En el móvil, una sola franja baja a todo lo ancho: no tapa los botones de la página ni el de WhatsApp */
+    '@media(max-width:899px){#api-voz-btn{pointer-events:none}#api-voz-btn::after,.apimo-toca{content:"";position:absolute;inset:36% 20% 8%;border-radius:14px;pointer-events:auto}'
+    + '.apimo-escena{z-index:2;pointer-events:none;transform:scale(.78);transform-origin:40% 89%}.apimo-halo{display:none}'
+    + '.apimo-panel{position:fixed;left:8px;right:8px;max-width:560px;bottom:calc(max(6px,env(safe-area-inset-bottom)) + var(--sube,0px));width:auto;flex-flow:row wrap;align-items:center;gap:6px;padding:7px 9px 7px 66px}.apimo-cab{display:contents}.apimo-sub{order:-1;flex:1 0 100%}.apimo-est{flex:1 1 90px}.apimo-bar{order:9}.apimo-acc{flex:1 1 0;min-width:0;width:auto;order:1}.apimo-acc:empty{display:none}.apimo-acc{flex-flow:row nowrap}.apimo-acc a{flex:1 1 0;min-width:0;padding:4px 6px;font-size:.84rem;line-height:1.2}.apimo-panel.avisa .apimo-est{order:-1;flex:1 0 100%}.apimo-panel:not(.avisa):has(.apimo-acc a) .apimo-est{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);flex:none}}',
+    '#api-modo.apimo-mini .apimo-panel{display:none}',
+    /* Mientras se usa Api no se ve ningún otro robot */
+    'html.apimo-uso .rv:not(.rv-logo),html.apimo-uso .whatsapp-float-mascot{visibility:hidden}'
   ].join('');
   var st = document.createElement('style'); st.id = 'api-voz-style'; st.textContent = css; document.head.appendChild(st);
 
@@ -416,36 +419,24 @@
   function burbuja(on) { bur.classList.toggle('on', !!on && !abierto); }
   /* En el móvil el bocadillo no sale al cargar (tapaba el botón principal): aparece al bajar más de una pantalla y se oculta a los 3,5 s o al tocar fuera */
   if (!(window.matchMedia && matchMedia('(max-width: 700px)').matches)) setTimeout(function () { burbuja(true); }, 900);
-  else {
-    var burFuera = function (e) { if (!btn.contains(e.target)) { burbuja(false); document.removeEventListener('pointerdown', burFuera, true); } };
-    var burVista = false, burS = function () { if (!burVista && window.scrollY > window.innerHeight * 0.8) { burVista = true; window.removeEventListener('scroll', burS); burbuja(true); document.addEventListener('pointerdown', burFuera, true); burT = setTimeout(function () { burbuja(false); document.removeEventListener('pointerdown', burFuera, true); }, 3500); } };
-    window.addEventListener('scroll', burS, { passive: true }); setTimeout(burS, 1200);
+  else { var burS = function () { if (window.scrollY > window.innerHeight * 0.8) { window.removeEventListener('scroll', burS); burbuja(true); clearTimeout(burT); burT = setTimeout(function () { burbuja(false); }, 7000); } }; window.addEventListener('scroll', burS, { passive: true }); setTimeout(burS, 1200); }
+  function seVe(x) {
+    if (getComputedStyle(x).visibility === 'hidden') return false;
+    for (; x && x.nodeType === 1; x = x.parentNode) if (getComputedStyle(x).opacity === '0') return false;
+    return true;
   }
-  /* Portada, primera pantalla: ni el robot ni el globo tapan texto o botones. Si chocarían, esperan a que se baje. */
-  var inicio = document.getElementById('inicio'), pendiente = 0;
-  function pisa(a, b) { return b.width > 2 && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top; }
-  function choca(c) {
-    for (var s = inicio; s && s.getBoundingClientRect().top < c.bottom; s = s.nextElementSibling) {
-      var w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT), g = document.createRange(), n, r, i;
-      while ((n = w.nextNode())) { if (!n.textContent.trim() || n.parentElement.closest('script,style,noscript')) continue; g.selectNodeContents(n); r = g.getClientRects(); for (i = 0; i < r.length; i++) if (pisa(c, r[i])) return true; }
-      r = s.querySelectorAll('a.button,button'); for (i = 0; i < r.length; i++) if (pisa(c, r[i].getBoundingClientRect())) return true;
+  /* Lo que Api no puede tapar: todo lo que se pulsa o se rellena, el título y el aviso del teléfono de la portada. Solo lo que está en pantalla */
+  function obstaculos() {
+    var todos = document.querySelectorAll('a[href],button,input,select,textarea,summary,label,[role="button"],h1,.hero-phone'), r = [];
+    for (var i = 0; i < todos.length; i++) {
+      var x = todos[i], c = x.getBoundingClientRect();
+      if (!(c.width && c.height && c.bottom > 0 && c.top < innerHeight) || x.closest('#api-voz-btn,#api-modo') || !seVe(x)) continue;
+      if (!x.matches('h1,.hero-phone')) { r.push(c); continue; }
+      /* de un texto cuentan sus líneas, no el hueco vacío de su caja */
+      var linea = document.createRange(); linea.selectNodeContents(x);
+      [].forEach.call(linea.getClientRects(), function (l) { if (l.width && l.height) r.push({ left: l.left, right: l.right, top: l.top, bottom: l.bottom, texto: true }); });
     }
-    return false;
-  }
-  function despeja() {
-    pendiente = 0;
-    var arriba = window.scrollY < window.innerHeight * 0.5, r = btn.getBoundingClientRect(), d = r.width * 0.22;
-    var robot = arriba && choca({ left: r.left + d, right: r.right - d, top: r.top, bottom: r.bottom - r.height * 0.11 });
-    btn.classList.toggle('apimo-aparte', robot);
-    bur.classList.toggle('aparte', robot || (arriba && choca(bur.getBoundingClientRect())));
-    /* el botón de WhatsApp, igual: se aparta mientras tape texto en la primera pantalla */
-    if (wa0) wa0.classList.toggle('apimo-aparte', arriba && choca(wa0.getBoundingClientRect()));
-  }
-  function pideDespeje() { if (!pendiente) pendiente = window.requestAnimationFrame(despeja); }
-  if (inicio) {
-    ['scroll', 'resize', 'load'].forEach(function (e) { window.addEventListener(e, pideDespeje, { passive: true }); });
-    if (window.ResizeObserver) new ResizeObserver(pideDespeje).observe(inicio);
-    [0, 950, 2500].forEach(function (t) { setTimeout(pideDespeje, t); });
+    return r;
   }
   /* El 3D se prepara en diferido: si la página ya lo usa (index), tras idle; si no, al acercarse al lanzador */
   var paginaCon3d = !!document.querySelector('script[src*="api3d-web.js"]');
@@ -539,15 +530,13 @@
   var voz = el('div', { class: 'apimo-voz', 'aria-hidden': 'true' }, [el('i', { style: '--k:.7' }), el('i', { style: '--k:1' }), el('i', { style: '--k:.85' }), el('i', { style: '--k:1' }), el('i', { style: '--k:.6' })]);
   var sub = el('p', { class: 'apimo-sub', tabindex: '0', 'aria-live': 'polite', hidden: '' });
   var acc = el('div', { class: 'apimo-acc' });
-  var inp = el('input', { type: 'text', 'aria-label': 'Escribe tu pregunta a Api', placeholder: 'Escribe tu pregunta…', maxlength: '200', autocomplete: 'off', enterkeyhint: 'send' });
-  var esc = el('form', { class: 'apimo-esc', hidden: '' }, [inp, el('button', { type: 'submit', text: 'Enviar' })]);
   var bTexto = el('button', { type: 'button', class: 'apimo-vt', 'aria-pressed': 'false', text: 'Ver texto' });
   var nota = el('p', { class: 'apimo-nota', text: IA_ACTIVA ? NOTA_IA : NOTA_LOCAL });
+  var panel = el('div', { class: 'apimo-panel' }, [el('div', { class: 'apimo-cab' }, [est, el('div', { class: 'apimo-bar' }, [bCerrar, bPausa])]), sub, acc]);
   layer = el('div', { id: 'api-modo', role: 'group', 'aria-label': 'Api, tu asistente: conversación por voz', 'data-estado': 'reposo', hidden: '' }, [
-    lluvia, el('div', { class: 'apimo-bar' }, [bCerrar, bPausa]),
-    el('div', { class: 'apimo-centro' }, [escena, est, voz, sub, acc, esc]),
+    lluvia, el('div', { class: 'apimo-centro' }, [escena, voz, panel]),
     el('div', { class: 'apimo-pie' }, [bTexto, nota])]);
-  function estatus(t) { est.textContent = t || ''; }
+  function estatus(t) { est.textContent = t || ''; panel.classList.remove('avisa'); }
 
   /* Lluvia de código verde (Matrix), barata: 18 fps, sin movimiento si el visitante lo pide */
   var lluviaT = 0, cols = [];
@@ -868,7 +857,7 @@
     q = (q || '').trim(); if (!q) return;
     escrito = !!porEscrito;
     desbloquear(); parar(true); var mi = ++pet; if (abIA) { try { abIA.abort(); } catch (e) {} abIA = null; }
-    acc.textContent = ''; botonesAct = []; vacios = 0;
+    verTexto = false; pintaSub(); acc.textContent = ''; botonesAct = []; vacios = 0;
     if (IA_ACTIVA && !iaMuerta) {
       setEstado('pensando');
       preguntarIA(q, mi).then(function (j) {
@@ -962,14 +951,13 @@
     setEstado('reposo');
     if (cod === 'aborted') return;
     if (cod === 'no-speech') { hVacio(); return; }
-    if (cod === 'not-allowed' || cod === 'service-not-allowed') { micDenegado = true; mostrarEscribir('No tengo permiso para el micrófono. Puedes escribirme aquí'); return; }
-    if (cod === 'audio-capture') { micDenegado = true; mostrarEscribir('No encuentro un micrófono. Puedes escribirme aquí'); return; }
-    if (cod === 'network') { if (GRAB && SR === GRAB) { pausarEscucha('No he podido transcribir ahora. Toca a Api para repetir'); return; } mostrarEscribir('La voz necesita conexión y no la hay. Puedes escribirme aquí'); return; }
+    if (cod === 'not-allowed' || cod === 'service-not-allowed') { micDenegado = true; sinOido('No puedo oírte: activa el micrófono en tu navegador y tócame'); return; }
+    if (cod === 'audio-capture') { micDenegado = true; sinOido('No encuentro un micrófono. Conéctalo y tócame'); return; }
+    if (cod === 'network') { if (GRAB && SR === GRAB) { pausarEscucha('No he podido transcribir ahora. Toca a Api para repetir'); return; } sinOido('No hay conexión para oírte. Tócame para intentarlo otra vez'); return; }
     pausarEscucha('No he podido usar el micrófono. Toca a Api para reintentar');
   }
-  function mostrarEscribir(msg) {
-    pausa = true; actualizaPausa(); estatus(msg); esc.hidden = false; if (abierto && matchMedia && matchMedia('(pointer: fine)').matches) { try { inp.focus(); } catch (e) {} }
-  }
+  /* Api no puede oír: lo explica y ofrece la demo y WhatsApp, que es donde se escribe. Un toque vuelve a probar el micrófono */
+  function sinOido(msg) { pausarEscucha(msg || 'Este navegador no me deja oírte. Pruébame en la demo o por WhatsApp'); botones(['demo', 'wa']); panel.classList.add('avisa'); }
   function pausarEscucha(msg) { pausa = true; if (micro.s) microCortar(micro.s); actualizaPausa(); estatus(msg || 'En pausa. Toca a Api para hablar'); }
   function actualizaPausa() {
     bPausa.setAttribute('aria-pressed', pausa ? 'true' : 'false'); bPausa.innerHTML = pausa ? SVG_MIC_OFF : SVG_MIC;
@@ -983,12 +971,13 @@
     var espera = GUARDA_MIC_MS - (Date.now() - finVozT);
     if (espera > 0) { turnoT = setTimeout(escuchar, espera); return; }
     if (micro.s && micro.s.estado === 'cerrando') { turnoT = setTimeout(escuchar, 150); return; }
+    if (panel.classList.contains('avisa')) botones([]);
     estatus('Abriendo el micrófono…'); sesionAudio('auto');
     if (!microAbrir()) { setEstado('reposo'); pausarEscucha('No he podido usar el micrófono. Toca a Api para reintentar'); }
   }
   /* Tras hablar Api: de nuevo a escuchar sin tocar nada (salvo iOS, que exige un toque por turno) */
   function siguienteTurno(sinVoz) {
-    if (!abierto || pausa || !SR || micDenegado) { if (abierto && !pausa && !SR) estatus('Escríbeme tu pregunta'); return; }
+    if (!abierto || pausa || !SR || micDenegado) { if (abierto && !pausa && !SR) sinOido(); return; }
     if (recogido) { cerrarModo(); return; }
     if (!autoEscucha && !unaEscucha) { setTimeout(function () { if (estado === 'reposo' && !micro.s) dormirAudio(); }, 600); estatus('Tócame para preguntar otra cosa'); return; }
     unaEscucha = false;
@@ -1010,14 +999,13 @@
     abierto = true; yaAbierto = true; pausa = false; vacios = 0; micDenegado = false; unaEscucha = !ES_IOS; bur.classList.remove('on'); alinea();
     antesFoco = document.activeElement; layer.hidden = false; btn.setAttribute('aria-expanded', 'true'); btn.hidden = true;
     escena.insertBefore(robotEl, toca);
-    cargar3d(); actualizaPausa(); recogido = false; layer.classList.remove('apimo-mini'); scroll0 = window.pageYOffset;
-    esc.hidden = !!SR; acc.textContent = ''; botonesAct = [];
-    sinAudio = false; escrito = false; ultimoTexto = BY.hola.t; pintaSub();
+    cargar3d(); actualizaPausa(); recogido = false; layer.classList.remove('apimo-mini'); clearTimeout(ocioT); scroll0 = window.pageYOffset;
+    document.documentElement.classList.add('apimo-uso'); acc.textContent = ''; botonesAct = []; verTexto = false; bTexto.setAttribute('aria-pressed', 'false'); bTexto.textContent = 'Ver texto';
+    ultimoTexto = BY.hola.t; pintaSub();
     setEstado('reposo'); estatus('Api se presenta…');
-    if (!SR) estatus('Escríbeme tu pregunta');
     gesto('saludo'); r3('saluda');
-    /* Saludo corto: el mp3 se para en la pausa que sigue a «tu asistente personal» (2,86 s de fichero; unos 2,4 s al oído). El texto entero queda en pantalla. */
-    hablar(BY.hola.t, 'hola', null, null, null, 2.86);
+    acomoda();
+    hablar(BY.hola.t, 'hola', null, null);
     try { bCerrar.focus({ preventScroll: true }); } catch (e) {}
   }
   function cerrarModo() {
@@ -1025,33 +1013,64 @@
     abierto = false; pet++; clearTimeout(turnoT); if (abIA) { try { abIA.abort(); } catch (e) {} abIA = null; }
     if (micro.s) microCortar(micro.s);
     parar(true); setEstado('reposo'); paraLluvia(); acc.textContent = ''; botonesAct = [];
-    layer.hidden = true; btn.hidden = false; btn.setAttribute('aria-expanded', 'false'); btn.insertBefore(robotEl, bur);
-    recogido = false; layer.classList.remove('apimo-mini'); setTimeout(dormirAudio, 300);
+    document.documentElement.classList.remove('apimo-uso'); layer.hidden = true; btn.hidden = false; btn.setAttribute('aria-expanded', 'false'); btn.insertBefore(robotEl, bur); acomoda();
+    clearTimeout(ocioT); recogido = false; layer.classList.remove('apimo-mini'); setTimeout(dormirAudio, 300);
     try { btn.focus({ preventScroll: true }); } catch (e) {}
   }
   /* Tocar a Api: interrumpe si habla o piensa y pasa a escuchar; si ya escucha, envía lo oído; en pausa, reanuda */
   function tocarApi() {
-    desbloquear(); recogido = false; layer.classList.remove('apimo-mini'); scroll0 = window.pageYOffset;
-    if (estado === 'hablando' || estado === 'pensando') { pet++; if (abIA) { try { abIA.abort(); } catch (e) {} abIA = null; } parar(true); finVozT = 0; setEstado('reposo'); pausa = false; actualizaPausa(); vacios = 0; if (SR && !micDenegado) escuchar(); else estatus('Escríbeme tu pregunta'); return; }
+    desbloquear(); clearTimeout(ocioT); recogido = false; layer.classList.remove('apimo-mini'); scroll0 = window.pageYOffset;
+    if (estado === 'hablando' || estado === 'pensando') { pet++; if (abIA) { try { abIA.abort(); } catch (e) {} abIA = null; } parar(true); finVozT = 0; setEstado('reposo'); pausa = false; actualizaPausa(); vacios = 0; micDenegado = false; if (SR) escuchar(); else sinOido(); return; }
     if (micro.s && micro.s.estado !== 'cerrando') { microSoltar(micro.s); return; }
-    if (!SR || micDenegado) return;
-    pausa = false; actualizaPausa(); vacios = 0; finVozT = 0; escuchar();
+    parar(true); /* la voz puede estar aún cargando: que no empiece a sonar encima del micrófono */
+    if (!SR) { sinOido(); return; }
+    micDenegado = false; pausa = false; actualizaPausa(); vacios = 0; finVozT = 0; escuchar();
   }
   /* Alineado con el botón de WhatsApp: misma base */
   function alinea() {
     /* La imagen del robot trae margen transparente: 11,2 % bajo los pies y 21,75 % a cada lado. Se descuenta para que los pies
        queden a la altura de la base del botón de WhatsApp y el cuerpo guarde el mismo margen lateral que él. */
-    var w = document.querySelector('.whatsapp-float'); if (!w) return; var r = w.getBoundingClientRect(); if (!r.height) return;
-    var grande = window.innerWidth >= 900, ancho = grande ? 152 : 124, alto = grande ? 190 : 155;
-    var b = Math.round(window.innerHeight - r.bottom - alto * 0.112) + 'px', l = Math.round(Math.max(8, window.innerWidth - r.right) - ancho * 0.2175) + 'px';
-    btn.style.bottom = b; layer.style.bottom = b; btn.style.left = l; layer.style.left = l; layer.style.setProperty('--apimo-izq', l);
+    var w = document.querySelector('.whatsapp-float'); var r = w && w.getBoundingClientRect();
+    var grande = window.innerWidth >= 900; if (!r || !r.height) { if (grande) { [btn, layer].forEach(function (x) { x.style.bottom = x.style.left = ''; }); acomoda(); return; } r = { bottom: 0, right: window.innerWidth }; } /* páginas interiores: sin botón de WhatsApp */
+    var ancho = grande ? 152 : 124, alto = grande ? 190 : 155;
+    var b = Math.round(window.innerHeight - r.bottom - alto * 0.112) + 'px', cuerpo = Math.max(8, window.innerWidth - r.right), l = Math.round(cuerpo - ancho * 0.2175) + 'px'; /* l puede ser negativo: fuera solo queda el margen transparente; el cuerpo se ve a 8 px o más del borde */
+    if (!grande) b = Math.round(6 - alto * 0.112) + 'px'; /* en móvil y tableta, al pie: no pisa los botones de la portada */
+    b = 'calc(' + b + ' + var(--sube,0px))'; btn.style.bottom = b; layer.style.bottom = b; btn.style.left = l; layer.style.left = l; acomoda();
   }
+  /* Api está fijo en la pantalla y la página no le guarda sitio: si debajo queda un botón, sube lo justo hasta el primer hueco libre
+     (nunca se mueve de lado). Se mira al parar de desplazar, al abrir y cuando cambia de tamaño su panel o la página. */
+  var sube = 0, acomodaT = 0, subeAnim = null;
+  function acomoda() {
+    clearTimeout(acomodaT);
+    if (subeAnim) { subeAnim.cancel(); subeAnim = null; }
+    var zonas = [], c = (abierto ? escena : btn).getBoundingClientRect(), nuevo = 0, tope;
+    if (!c.width) return;
+    zonas.push({ left: c.left + c.width * 0.2175, right: c.right - c.width * 0.2175, top: c.top + c.height * 0.112, bottom: c.bottom - c.height * 0.112 });
+    if (abierto) { c = panel.getBoundingClientRect(); if (c.width) zonas.push(c); }
+    var quietos = obstaculos();
+    tope = Math.min.apply(null, zonas.map(function (z) { return z.top; })) + sube - 8;
+    /* si no hay hueco (una lista de preguntas que llena la pantalla), donde menos parte tape de lo que se pulsa; el texto, solo a igualdad */
+    for (var s = 0, menos = Infinity; s <= tope && menos; s += 4) {
+      var coste = 0, d = sube - s;
+      quietos.forEach(function (o) { zonas.forEach(function (z) {
+        var x = Math.min(o.right, z.right) - Math.max(o.left, z.left), y = Math.min(o.bottom, z.bottom + d + 2) - Math.max(o.top, z.top + d - 2);
+        if (x > 0 && y > 0) coste += x * y / ((o.right - o.left) * (o.bottom - o.top)) * (o.texto ? 0.001 : 1);
+      }); });
+      if (coste < menos) { menos = coste; nuevo = s; }
+    }
+    if (nuevo === sube) return;
+    var salto = nuevo - sube; sube = nuevo;
+    [btn, layer].forEach(function (x) { x.style.setProperty('--sube', sube + 'px'); });
+    if (robotEl.animate && !matchMedia('(prefers-reduced-motion:reduce)').matches) subeAnim = robotEl.animate([{ translate: '0 ' + salto + 'px' }, { translate: '0 0' }], { duration: 260, easing: 'cubic-bezier(.22,1,.36,1)' });
+  }
+  function pideAcomodo() { clearTimeout(acomodaT); acomodaT = setTimeout(acomoda, 140); }
+  window.addEventListener('scroll', pideAcomodo, { passive: true });
+  if (window.ResizeObserver) { var mide = new ResizeObserver(function () { acomoda(); }); mide.observe(panel); mide.observe(document.body); }
   alinea(); setTimeout(alinea, 600); setTimeout(alinea, 2500); window.addEventListener('load', alinea); window.addEventListener('resize', alinea);
   /* Poco invasivo: si el visitante sigue navegando (desliza la página o toca fuera), los botones y el aviso se recogen.
      Si Api está hablando termina la frase y se cierra; si no, se cierra al momento. El micrófono se suelta siempre. */
   function recoger() {
     if (!abierto || recogido) return;
-    if (document.activeElement === inp) return;
     if (micro.s) { var s = micro.s; s.cierre = 'cancelar'; microCortar(s); }
     clearTimeout(turnoT); unaEscucha = false;
     if (estado === 'hablando' || estado === 'pensando') { recogido = true; layer.classList.add('apimo-mini'); return; }
@@ -1064,11 +1083,10 @@
   bCerrar.addEventListener('click', cerrarModo);
   bPausa.addEventListener('click', function () {
     desbloquear();
-    if (pausa) { if (!SR || micDenegado) return; pausa = false; actualizaPausa(); vacios = 0; if (estado === 'reposo') { estatus(''); escuchar(); } }
+    if (pausa) { if (!SR) { sinOido(); return; } micDenegado = false; pausa = false; actualizaPausa(); vacios = 0; if (estado === 'reposo') { estatus(''); escuchar(); } }
     else { pausarEscucha('Micrófono en pausa. Toca a Api para hablar'); if (estado === 'escuchando') setEstado('reposo'); estatus('Micrófono en pausa. Toca a Api para hablar'); }
   });
   bTexto.addEventListener('click', function () { verTexto = !verTexto; bTexto.setAttribute('aria-pressed', verTexto ? 'true' : 'false'); bTexto.textContent = verTexto ? 'Ocultar texto' : 'Ver texto'; pintaSub(); });
-  esc.addEventListener('submit', function (e) { e.preventDefault(); var v = inp.value; inp.value = ''; if (v.trim()) ask(v, null, true); });
   acc.addEventListener('click', function (e) {
     var a = e.target && e.target.closest && e.target.closest('a'); if (!a) return;
     var h = a.getAttribute('href') || '';
@@ -1078,7 +1096,7 @@
   layer.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { e.stopPropagation(); cerrarModo(); return; }
     if (e.key === 'Tab') {
-      var f = Array.prototype.filter.call(layer.querySelectorAll('button,a[href],input,[tabindex="0"]'), function (x) { return !x.disabled && !x.closest('[hidden]') && x.offsetParent !== null; });
+      var f = Array.prototype.filter.call(layer.querySelectorAll('button,a[href]'), function (x) { return !x.disabled && !x.closest('[hidden]') && x.offsetParent !== null; });
       if (!f.length) return; var p = f[0], u = f[f.length - 1];
       if (e.shiftKey && document.activeElement === p) { e.preventDefault(); u.focus(); } else if (!e.shiftKey && document.activeElement === u) { e.preventDefault(); p.focus(); }
     }
