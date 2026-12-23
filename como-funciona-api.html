@@ -28,6 +28,21 @@
 /* El dorado pasa a verde. Acento editable aquí (p. ej. --verde:#25d366; --verde-rgb:37,211,102). */
 :root{--verde:#39ff14;--verde-rgb:57,255,20;--verde-claro:#c9f7a0;--verde-claro-rgb:201,247,160;--sobre-verde:#0e1116;--gold:var(--verde);--gold-light:var(--verde-claro)}
 </style>
+<style id="tactil">
+/* Zonas para el dedo de 44 px en movil; el relleno no mueve lo que se ve */
+@media (max-width:980px){
+.navlinks a,.nav-links a:not(.button),footer p:not(.footer-legal)>a,.center-note a,.roi-v2-case a,.roi-v2-reference a,.contact-email a{padding-block:13px}
+.brand,.wordmark,.social-chip,.nav-links a.button{min-height:44px}
+.guias a{padding-block:9px;margin-bottom:0}
+.footer-guias a,.footer-legal a{display:inline-block;padding:13px 4px}
+.hero-wa-btn{min-height:44px}
+.nav{gap:0 18px;padding-block:4px}.navlinks,.nav-links{row-gap:0}
+.footer a{margin-bottom:0}
+.route-nav a{min-height:44px}
+.hero-actions .text-link{min-height:44px}
+footer .wrap>a{display:inline-flex;align-items:center;min-height:44px}
+}
+</style>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>

@@ -26,6 +26,18 @@ h2{font-size:1.15rem;margin:26px 0 8px;color:var(--gold-light)} li{color:var(--m
 /* El dorado pasa a verde. Acento editable aquí (p. ej. --verde:#25d366; --verde-rgb:37,211,102). */
 :root{--verde:#39ff14;--verde-rgb:57,255,20;--verde-claro:#c9f7a0;--verde-claro-rgb:201,247,160;--sobre-verde:#0e1116;--gold:var(--verde);--gold-light:var(--verde-claro)}
 </style>
+<style id="tactil">
+/* Zonas para el dedo de 44 px en movil; el relleno no mueve lo que se ve */
+@media (max-width:980px){
+.navlinks a,.nav-links a:not(.button),footer p:not(.footer-legal)>a,.center-note a,.roi-v2-case a,.roi-v2-reference a,.contact-email a{padding-block:13px}
+.brand,.wordmark,.social-chip,.nav-links a.button{min-height:44px}
+.guias a{padding-block:9px;margin-bottom:0}
+.footer-guias a,.footer-legal a{display:inline-block;padding:13px 4px}
+.hero-wa-btn{min-height:44px}
+.nav{gap:0 18px;padding-block:4px}.navlinks,.nav-links{row-gap:0}
+.footer a{margin-bottom:0}
+}
+</style>
 </head>
 <body>
 <main>
@@ -43,7 +55,7 @@ h2{font-size:1.15rem;margin:26px 0 8px;color:var(--gold-light)} li{color:var(--m
 <h2>Propiedad intelectual</h2><p>Los textos, imágenes y diseño de esta web pertenecen a su titular o se usan con permiso. No se pueden copiar ni reutilizar sin autorización.</p>
 <h2>Responsabilidad</h2><p>Revisamos el contenido con cuidado, pero puede contener errores o quedar desactualizado. Los enlaces a otras webs se ofrecen como referencia y no controlamos su contenido.</p>
 <h2>Legislación</h2><p>Se aplica la legislación española.</p>
-<p style="margin-top:28px"><a href="index.html">Volver al inicio</a> · <a href="quienes-somos.html">Quiénes somos</a> · <a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a></p>
+<p style="margin-top:28px"><a href="/">Volver al inicio</a> · <a href="quienes-somos.html">Quiénes somos</a> · <a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a></p>
 </main>
 <script defer src="api-voz.js"></script></body>
 </html>
