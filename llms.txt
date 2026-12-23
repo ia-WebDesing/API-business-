@@ -16,10 +16,15 @@
 - Los sectores y casos de uso se describen en las páginas de servicios de APIbusiness.
 
 ## Planes y precios
+- Precios vigentes a diciembre de 2026.
 - Cada plan tiene tres opciones, siempre con el total (cuota mensual, implantación, primer año):
 - Autónomo: solo mensajería 85 €/mes (499 €; 1.519 €; hasta 1.000 mensajes); solo llamadas 105 €/mes (250 €; 1.510 €; 500 minutos, minuto extra 0,26 €); mensajería + llamadas 190 €/mes (624 €; 2.904 €).
 - Empresa: solo mensajería 159 €/mes (790 €; 2.698 €; hasta 1.500 mensajes); solo llamadas 215 €/mes (550 €; 3.130 €; 1.000 minutos, minuto extra 0,25 €); mensajería + llamadas 374 €/mes (1.065 €; 5.553 €).
 - Pyme: solo mensajería 299 €/mes (1.290 €; 4.878 €; hasta 2.000 mensajes); solo llamadas 345 €/mes (800 €; 4.940 €; 1.600 minutos, minuto extra 0,23 €); mensajería + llamadas 644 €/mes (1.690 €; 9.418 €).
+- En Colombia los precios son en pesos colombianos (COP), en el mismo orden: cuota mensual, implementación y primer año.
+- Independiente (Colombia): solo mensajería $320.000 COP/mes ($1.876.000; $5.716.000; hasta 1.000 mensajes); solo llamadas $395.000 COP/mes ($940.000; $5.680.000; 500 minutos, minuto extra $980); mensajería + llamadas $715.000 COP/mes ($2.346.000; $10.926.000).
+- Empresa (Colombia): solo mensajería $598.000 COP/mes ($2.970.000; $10.146.000; hasta 1.500 mensajes); solo llamadas $808.000 COP/mes ($2.068.000; $11.764.000; 1.000 minutos, minuto extra $940); mensajería + llamadas $1.406.000 COP/mes ($4.004.000; $20.876.000).
+- Pyme (Colombia): solo mensajería $1.124.000 COP/mes ($4.850.000; $18.338.000; hasta 2.000 mensajes); solo llamadas $1.297.000 COP/mes ($3.008.000; $18.572.000; 1.600 minutos, minuto extra $860); mensajería + llamadas $2.421.000 COP/mes ($6.354.000; $35.406.000).
 - Api se entrega llave en mano, ya funcionando: no se instala ni se programa nada.
 - Precios con IVA incluido y sin permanencia. El pago recurrente es una suscripción mensual; no se cobra una cuota de mantenimiento independiente. Las condiciones vigentes de mensajes adicionales y posibles costes externos se explican antes de aplicarlos.
 - SEO/SEM y creación web se contratan por separado cuando corresponda. No se garantizan posiciones concretas en buscadores ni resultados comerciales.
@@ -35,6 +40,8 @@
 
 ## Páginas principales
 - [Inicio](https://www.apibusiness.app/): información del servicio, sectores y planes.
+- [Versión para Colombia](https://www.apibusiness.app/colombia.html): el servicio, con precios en pesos colombianos (COP).
+- [Cómo funciona Api](https://www.apibusiness.app/como-funciona-api.html).
 - [Preguntas frecuentes](https://www.apibusiness.app/preguntas-frecuentes.html): funcionamiento, canales, citas, precios y privacidad.
 - [Posicionamiento SEO/SEM y redes](https://www.apibusiness.app/posicionamiento-y-redes.html).
 - [Más funciones de Api](https://www.apibusiness.app/mas-funciones-de-api.html): app, atención telefónica, catálogo de WhatsApp y agenda.
@@ -65,7 +72,7 @@
 - [Gimnasios y entrenadores](https://www.apibusiness.app/asistente-ia-para-gimnasios-y-entrenadores.html).
 
 ## Texto completo
-- [llms-full.txt](https://www.apibusiness.app/llms-full.txt): texto de las preguntas frecuentes, guías y sectores en un solo archivo.
+- [llms-full.txt](https://www.apibusiness.app/llms-full.txt): texto de las páginas de la web (inicio, Colombia, preguntas frecuentes, guías y sectores) en un solo archivo.
 
 ## Entidad y contacto
 - Marca: APIbusiness. Asistente: Api.
