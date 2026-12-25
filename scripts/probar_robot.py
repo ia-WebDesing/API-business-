@@ -1,7 +1,19 @@
-"""Prueba de Api (robot de la web): colocacion de Api, su panel y su saludo inicial.
+"""Prueba del robot (W3): Api contesta hablando (texto solo si la voz no suena), saludo inicial visible, solo se le habla (nada donde escribirle) y tope de espera.
 
 Uso: python scripts/probar_robot.py [URL_BASE]   (sin URL sirve esta carpeta en local)
 El Worker se simula siempre: no se llama al de verdad ni se usa ningun token.
+
+COMO ESPERA API (el codigo y estas pruebas salen de aqui; todos los tiempos cuentan desde la pregunta)
+ 1. PENSANDO: espera la respuesta hasta 9 s. Si vence: aviso escrito «Api esta tardando...» y Reintentar; lo que llegue despues se tira.
+ 2. Si la red falla antes de los 9 s: respuesta preparada, sin aviso. Tres fallos de red seguidos: solo respuestas preparadas. Tardar no cuenta como fallo.
+ 3. PREPARANDO LA VOZ: con la respuesta en la mano, espera a que suene hasta los 11,5 s. Si vence: se corta la voz y la respuesta queda escrita, sin aviso ni Reintentar.
+ 4. HABLANDO: en cuanto suena no hay ningun reloj; Api termina su frase aunque pase de 11,5 s, y no se ve texto.
+ 5. Los dos relojes van uno detras de otro, nunca a la vez.
+ 6. Cada pregunta acaba en una sola cosa: voz, respuesta escrita, aviso o cancelada por la persona.
+ 7. La cancela: cerrar, preguntar otra cosa, tocar a Api o irse de la pestana. Nada de lo cancelado aparece despues.
+ 8. Una pregunta que se quedo sin respuesta se recuerda en la siguiente, en pareja usuario-api; al reintentarla no va repetida.
+ 9. Si el panel esta recogido, se despliega para ensenar la respuesta escrita o el aviso.
+10. Si el navegador no puede hablar, la respuesta sale escrita al momento.
 """
 import concurrent.futures, functools, http.server, os, socketserver, subprocess, sys, threading, time
 from playwright.sync_api import sync_playwright
@@ -15,9 +27,15 @@ const real = window.fetch.bind(window);
 window.fetch = (u, o) => {
   if (!String(u).includes('/v1/api-web')) return real(u, o);
   const m = window.__modo;
-  if (String(u).includes('/voz')) return Promise.reject(new TypeError('sin red'));
+  if (!String(u).includes('/voz')) window.__t0 = performance.now(), (window.__roles = JSON.parse(o.body).historial.map(x => x.rol).join()), window.__historial = JSON.parse(o.body).historial.filter(x => x.rol === 'usuario').map(x => x.texto);
+  if (String(u).includes('/voz')) return new Promise((ok, ko) => o.signal.addEventListener('abort', () => { window.__vozFin = performance.now(); ko(new Error('abortado')); }));
+  if (m === 'voz') return new Promise(ok => setTimeout(() => ok(new Response(JSON.stringify({ texto: 'RESPUESTA DE PRUEBA', vozToken: 'falso', enlaces: [] }), { headers: { 'content-type': 'application/json' } })), 8000));
   const bien = t => new Response(JSON.stringify({ texto: t, enlaces: [] }), { headers: { 'content-type': 'application/json' } });
   if (m === 'caido') return Promise.reject(new TypeError('sin red'));
+  if (m === 'redtarde') return new Promise((ok, ko) => setTimeout(() => ko(new TypeError('sin red')), 1300));
+  if (m === 'lento') return new Promise((ok, ko) => o.signal.addEventListener('abort', () => ko(new Error('abortado'))));
+  if (m === 'muytarde') return new Promise(ok => setTimeout(() => ok(bien('RESPUESTA VIEJA')), 14000));
+  if (m === 'tarde') return new Promise(ok => setTimeout(() => ok(bien('RESPUESTA VIEJA')), 2500));
   return Promise.resolve(bien('RESPUESTA DE PRUEBA'));
 };
 """
@@ -28,6 +46,20 @@ window.SpeechRecognition = class {
   start() { if (window.__sinPermiso) return void setTimeout(() => this.onerror({ error: 'not-allowed' }), 20); window.__mic = this; setTimeout(() => this.onstart && this.onstart(), 20); }
   stop() {} abort() { if (window.__mic === this) window.__mic = null; } };
 window.__oye = t => { const m = window.__mic; if (!m) return false; window.__mic = null; m.onresult({ results: [Object.assign([{ transcript: t }], { isFinal: true })] }); if (m.onend) m.onend(); return true; };"""
+
+# iPhone con grabadora: un microfono que se calla solo a los 300 ms y un Worker que contesta HTML con codigo 200
+IPHONE = """
+Object.defineProperty(navigator, 'platform', { get: () => 'MacIntel' }); Object.defineProperty(navigator, 'maxTouchPoints', { get: () => 5 });
+window.__subidas = 0; window.__sueltos = 0; addEventListener('unhandledrejection', () => window.__sueltos++);
+Object.defineProperty(navigator, 'mediaDevices', { get: () => ({ getUserMedia: () => Promise.resolve({ getTracks: () => [{ stop() {} }] }) }) });
+window.MediaRecorder = class { constructor() { this.mimeType = 'audio/mp4'; this.state = 'inactive'; }
+  start() { this.state = 'recording'; setTimeout(() => this.stop(), 300); }
+  stop() { if (this.state === 'inactive') return; this.state = 'inactive'; this.ondataavailable({ data: new Blob(['audio']) }); this.onstop(); } };
+{ const antes = window.fetch; window.fetch = (u, o) => {
+  if (String(u).endsWith('/config')) return Promise.resolve(new Response('{"transcribir":true}'));
+  if (String(u).includes('/transcribir')) { window.__subidas++; return Promise.resolve(new Response('<html></html>', { headers: { 'content-type': 'text/html' } })); }
+  return antes(u, o); }; }
+"""
 
 # Lista de lo que esta mal en el panel de Api (vacia = bien)
 PANEL = """() => {
@@ -189,7 +221,137 @@ def dialogo(nav, base, ruta):
     ctx.close()
     ctx, pag = abrir(nav, base, ruta, 375, False, "Object.defineProperty(window, 'speechSynthesis', { value: undefined });", sin_audio=True)
     pag.click('#api-voz-btn', force=True)
-    mira(esperar(pag, lambda: 'soy api' in sub(pag).lower(), 6), ruta + ' si la voz no puede sonar, el saludo sale por escrito')
+    mira(esperar(pag, lambda: 'Soy Api' in sub(pag), 6), ruta + ' si la voz no puede sonar, el saludo sale por escrito')
+    ctx.close()
+
+    print(ruta, 'con microfono, Worker lento')
+    ctx, pag = abrir(nav, base, ruta, 1024, True)
+    pag.click('#api-voz-btn', force=True)
+    pag.evaluate("window.__modo='lento'")
+    pregunta(pag, 'cuanto cuesta')
+    t0 = time.time()
+    re = '#api-modo button:has-text("Reintentar")'
+    llego = esperar(pag, lambda: pag.is_visible(re), 13)
+    seg = time.time() - t0
+    mira(llego and 8.5 <= seg <= 10.5, ruta + ' aviso y Reintentar a los %.1f s' % seg)
+    mira('tardando' in sub(pag) and not pag.evaluate(ESCRIBIR), ruta + ' aviso claro, sin pedir que se escriba')
+    pag.evaluate("window.__modo='normal'")
+    pag.click(re)
+    mira(esperar(pag, lambda: contesta(pag, 'RESPUESTA DE PRUEBA'), 4) and not pag.is_visible(re), ruta + ' Reintentar responde')
+    mira(pag.evaluate('window.__historial.length') == 0, ruta + ' al reintentar, la pregunta no va repetida en el historial')
+    pag.evaluate("window.__modo='tarde'")
+    pregunta(pag, 'primera')
+    pag.evaluate("window.__modo='normal'")
+    pregunta(pag, 'segunda')
+    pag.wait_for_timeout(3500)
+    mira('RESPUESTA DE PRUEBA' in dicho(pag) and sub(pag) == '', ruta + ' la respuesta tardia no pisa la siguiente')
+    mira(pag.evaluate('window.__historial') == ['cuanto cuesta', 'primera'], ruta + ' la pregunta sin respuesta se recuerda en la siguiente')
+    mira(pag.evaluate('window.__roles') == 'usuario,api,usuario,api', ruta + ' el historial alterna siempre usuario y api')
+    ctx.close()
+
+    print(ruta, 'respuesta que llega despues del aviso')
+    ctx, pag = abrir(nav, base, ruta, 1024, True)
+    pag.click('#api-voz-btn', force=True)
+    pag.evaluate("window.__modo = 'muytarde'")
+    pregunta(pag, 'primera')
+    pag.wait_for_timeout(12000)
+    mira('tardando' in sub(pag), ruta + ' aviso por escrito')
+    pag.wait_for_timeout(2500)
+    pag.wait_for_timeout(300)
+    mira('VIEJA' not in sub(pag) and 'tardando' in sub(pag), ruta + ' la respuesta tardia no pisa el aviso')
+    ctx.close()
+
+    for modo, queda in (('lento', 'el aviso y Reintentar'), ('caido', 'la respuesta escrita')):
+        print(ruta, 'recogido mientras espera:', queda)
+        ctx, pag = abrir(nav, base, ruta, 1024, True)
+        pag.click('#api-voz-btn', force=True)
+        pag.evaluate("m => { window.__modo = m; HTMLMediaElement.prototype.play = () => new Promise(() => {}); }", modo)
+        pregunta(pag, 'cuanto cuesta')
+        pag.evaluate("() => { document.activeElement.blur(); window.scrollTo(0, 500); }")
+        recogido = lambda: 'apimo-mini' in (pag.get_attribute('#api-modo', 'class') or '')
+        mira(esperar(pag, recogido, 3), '%s %s: el modo se recoge' % (ruta, queda))
+        llego = esperar(pag, lambda: sub(pag) != '' and not recogido(), 14)
+        aviso = 'tardando' in sub(pag) and pag.is_visible('#api-modo button:has-text("Reintentar")')
+        mira(llego and aviso == (modo == 'lento'), '%s recogido, se despliega con %s' % (ruta, queda))
+        ctx.close()
+
+    for modo, sigue in (('lento', True), ('caido', False)):
+        print(ruta, 'tres preguntas seguidas:', modo)
+        ctx, pag = abrir(nav, base, ruta, 1024, True, 'window.APIVOZ_CFG = { timeout: 300 };')
+        pag.click('#api-voz-btn', force=True)
+        pag.evaluate("window.__modo='%s'" % modo)
+        for n in range(3):
+            pregunta(pag, 'cuanto cuesta %d' % n)
+            pag.wait_for_timeout(900)
+        pag.evaluate("window.__modo='normal'")
+        pregunta(pag, 'otra')
+        llega = esperar(pag, lambda: contesta(pag, 'RESPUESTA DE PRUEBA'), 3)
+        mira(llega == sigue, '%s %s x3: %s' % (ruta, modo, 'la IA sigue encendida' if sigue else 'pasa a respuestas locales'))
+        ctx.close()
+
+    print(ruta, 'la red falla justo antes del plazo')
+    ctx, pag = abrir(nav, base, ruta, 1024, True, 'window.APIVOZ_CFG = { timeout: 1500 };')
+    pag.click('#api-voz-btn', force=True)
+    pag.evaluate("window.__modo='redtarde'")
+    pregunta(pag, 'cuanto cuesta')
+    pag.wait_for_timeout(2500)
+    mira('tardando' not in sub(pag) and not pag.is_visible('#api-modo button:has-text("Reintentar")') and len(dicho(pag)) > 40, ruta + ' un fallo de red da la respuesta preparada, no el aviso de tardanza')
+    ctx.close()
+
+    print(ruta, 'respuesta a los 8 s y voz colgada')
+    ctx, pag = abrir(nav, base, ruta, 1024, True)
+    pag.click('#api-voz-btn', force=True)
+    pag.evaluate("window.__modo='voz'")
+    pag.evaluate("window.__vozFin = 0")
+    pregunta(pag, 'cuanto cuesta')
+    pag.wait_for_timeout(13500)
+    fin = pag.evaluate("window.__vozFin ? window.__vozFin - window.__t0 : 0")
+    mira(11000 < fin <= 12000, '%s respuesta a los 8 s: la voz se corta en el tope total de 11,5 s (%.1f s)' % (ruta, fin / 1000))
+    mira('RESPUESTA DE PRUEBA' in sub(pag), ruta + ' la respuesta escrita no se pisa con el aviso')
+    ctx.close()
+
+    print(ruta, 'respuesta guardada y su audio colgado')
+    ctx, pag = abrir(nav, base, ruta, 1024, True)
+    pag.click('#api-voz-btn', force=True)
+    pag.evaluate("() => { window.__modo = 'caido'; HTMLMediaElement.prototype.play = () => new Promise(() => {}); }")
+    pregunta(pag, 'cuanto cuesta')
+    t0 = time.time()
+    mira(esperar(pag, lambda: sub(pag) != '', 13) and 'tardando' not in sub(pag), '%s la voz que nunca empieza acaba en el texto de la respuesta (%.1f s)' % (ruta, time.time() - t0))
+    mira(not pag.is_visible('#api-modo button:has-text("Reintentar")'), ruta + ' con la respuesta en pantalla no se pide reintentar')
+    ctx.close()
+
+    print(ruta, 'voz cortada mientras se espera su audio')
+    ctx, pag = abrir(nav, base, ruta, 1024, True)
+    pag.click('#api-voz-btn', force=True)
+    pag.evaluate("() => { window.__modo = 'caido'; HTMLMediaElement.prototype.play = () => new Promise(() => {}); }")
+    pregunta(pag, 'cuanto cuesta')
+    pag.wait_for_timeout(2500)
+    pag.evaluate("() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); }")
+    pag.wait_for_timeout(11000)
+    mira(len(dicho(pag)) > 40 and sub(pag) == '', ruta + ' el reloj de una voz ya cortada no saca su texto')
+    ctx.close()
+
+    print(ruta, 'respuesta que empieza a hablar antes del tope y sigue despues')
+    ctx, pag = abrir(nav, base, ruta, 1024, True)
+    pag.click('#api-voz-btn', force=True)
+    pag.evaluate("() => { window.__modo = 'normal'; window.speechSynthesis.speak = u => setTimeout(() => u.onstart(), 50); }")
+    pregunta(pag, 'cuanto cuesta')
+    pag.wait_for_timeout(12500)
+    mira(contesta(pag, 'RESPUESTA DE PRUEBA'), ruta + ' el tope no corta a Api mientras habla')
+    ctx.close()
+
+    print(ruta, 'iPhone: la transcripcion devuelve una pagina en vez de datos')
+    ctx, pag = abrir(nav, base, ruta, 1024, True, IPHONE)
+    esperar(pag, lambda: pag.evaluate("!!window.VozGrabadora"), 5)
+    pag.click('#api-voz-btn', force=True)
+    pag.wait_for_timeout(600)
+    pag.click('#api-modo .apimo-toca', force=True)  # calla el saludo
+    pag.wait_for_timeout(600)
+    if pag.evaluate('window.__subidas') == 0 and pag.get_attribute('#api-modo', 'data-estado') == 'reposo':
+        pag.click('#api-modo .apimo-toca', force=True)  # y este abre el microfono
+    aviso = lambda: 'No he podido transcribir' in pag.inner_text('#api-modo')
+    mira(esperar(pag, aviso, 12), ruta + ' iPhone: Api avisa de que no ha podido transcribir')
+    mira(pag.evaluate("window.__subidas") == 2 and pag.evaluate("window.__sueltos") == 0, '%s iPhone: un reintento y ningun error suelto (%s)' % (ruta, pag.evaluate("[window.__subidas, window.__sueltos]")))
     ctx.close()
 
 
