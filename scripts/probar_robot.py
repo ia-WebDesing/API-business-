@@ -1,4 +1,4 @@
-"""Prueba de Api (robot de la web): colocacion de Api y su panel.
+"""Prueba de Api (robot de la web): colocacion de Api, su panel y su saludo inicial.
 
 Uso: python scripts/probar_robot.py [URL_BASE]   (sin URL sirve esta carpeta en local)
 El Worker se simula siempre: no se llama al de verdad ni se usa ningun token.
@@ -51,12 +51,12 @@ ROBOT = """() => {
   const r = q.getBoundingClientRect(), l = r.left + r.width * .2175, d = r.right - r.width * .2175, a = r.top + r.height * .112, b = r.bottom - r.height * .112;
   return [...document.querySelectorAll('.hero a[href]')].filter(x => { const c = x.getBoundingClientRect(); return c.width && c.left < d && c.right > l && c.top < b && c.bottom > a; }).map(x => x.textContent.trim() || x.className); }"""
 
-# Todo lo que se pulsa o se rellena y pisa, aunque sea por un borde, el cuerpo de Api o su panel; y el aviso del telefono de la portada
+# Todo lo que se pulsa o se rellena y pisa, aunque sea por un borde, el cuerpo de Api, su saludo o su panel; y el aviso del telefono de la portada
 SOLAPE = """parado => {
   const ve = x => x.checkVisibility({ visibilityProperty: true, opacityProperty: true }), zonas = [], mal = new Set();
   const q = [...document.querySelectorAll('.apimo-r')].find(x => x.getBoundingClientRect().width); if (!q) return ['no se ve a Api'];
   const r = q.getBoundingClientRect(); zonas.push(['Api', r.left + r.width * .2175, r.top + r.height * .112, r.right - r.width * .2175, r.bottom - r.height * .112]);
-  for (const [n, s] of [['panel', '#api-modo .apimo-panel']]) { const e = document.querySelector(s), c = e && ve(e) && e.getBoundingClientRect(); if (c && c.width) zonas.push([n, c.left, c.top, c.right, c.bottom]); }
+  for (const [n, s] of [['saludo', '.apimo-bur.on'], ['panel', '#api-modo .apimo-panel']]) { const e = document.querySelector(s), c = e && ve(e) && e.getBoundingClientRect(); if (c && c.width) zonas.push([n, c.left, c.top, c.right, c.bottom]); }
   for (const z of zonas) if (z[1] < -1 || z[2] < -1 || z[3] > innerWidth + 1 || z[4] > innerHeight + 1) mal.add(z[0] + ' fuera de la pantalla');
   const cajas = [];
   for (const x of document.querySelectorAll('a[href],button,input,select,textarea,summary,[role="button"],h1,.hero-phone')) {
@@ -193,12 +193,68 @@ def dialogo(nav, base, ruta):
     ctx.close()
 
 
-def colocacion(nav, base, ruta):
+def globo(nav, base, ruta):
+    casos = (('texto', 'p', 'texto', '', False), ('boton', 'button', 'texto', '', True), ('enlace', 'a href="#"', 'texto', '', True),
+             ('campo', 'textarea', '', '', True), ('boton visibility:hidden', 'button', 'texto', 'visibility:hidden', False), ('boton opacity:0', 'button', 'texto', 'opacity:0', False))
+    # el obstaculo llena la pantalla: con un hueco libre, Api sube hasta el y el globo si sale
+    for ancho in (375, 1024):
+        for nombre, etiqueta, texto, estilo, tapa in casos:
+            poner = """addEventListener('DOMContentLoaded', () => {
+              [...document.body.children].forEach(x => { if (!x.matches('script,#api-voz-btn,#api-modo')) x.style.display = 'none'; });
+              const largo = document.createElement('div'); largo.style.height = '4000px'; document.body.prepend(largo);
+              const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;height:100vh;%s';
+              d.innerHTML = '<%s style="display:block;width:100%%;height:100vh;margin:0">%s</%s>'; document.body.prepend(d); });""" % (estilo, etiqueta, texto, etiqueta.split()[0])
+            ctx, pag = abrir(nav, base, ruta, ancho, False, poner)
+            pag.wait_for_timeout(300)
+            pag.evaluate("window.scrollTo(0, 1500)")
+            pag.wait_for_timeout(1500)
+            puesto = pag.evaluate("document.querySelector('#api-voz-btn .apimo-bur').classList.contains('on')")
+            mira(puesto != tapa, '%s %d bajo el globo, %s: el globo %s' % (ruta, ancho, nombre, 'no sale' if tapa else 'sale'))
+            ctx.close()
+
+    for ancho in (375, 1024):
+        ctx, pag = abrir(nav, base, ruta, ancho, False, """addEventListener('DOMContentLoaded', () => {
+          [...document.body.children].forEach(x => { if (!x.matches('script,#api-voz-btn,#api-modo')) x.style.display = 'none'; });
+          const largo = document.createElement('div'); largo.style.height = '4000px'; document.body.prepend(largo); });""")
+        pag.wait_for_timeout(300)
+        pag.evaluate("window.scrollTo(0, 1500)")
+        pag.wait_for_timeout(1500)
+        puesto = "document.querySelector('#api-voz-btn .apimo-bur').classList.contains('on')"
+        antes = pag.evaluate(puesto)
+        pag.evaluate("const s = document.createElement('button'); s.id = 'estorbo'; s.textContent = 'texto'; s.style.cssText = 'position:fixed;left:0;width:100%;bottom:0;height:400px;display:block'; document.body.append(s); window.scrollBy(0, 20)")
+        pag.wait_for_timeout(400)
+        mira(antes and not pag.evaluate(puesto), '%s %d al desplazar, el globo se aparta si llega un boton debajo' % (ruta, ancho))
+        pag.evaluate("document.querySelector('#estorbo').remove(); window.scrollBy(0, 20)")
+        pag.wait_for_timeout(400)
+        mira(pag.evaluate(puesto), '%s %d el globo vuelve cuando queda sitio' % (ruta, ancho))
+        pag.wait_for_timeout(12000)
+        mira(not pag.evaluate(puesto), '%s %d el globo se va solo a los 12 s' % (ruta, ancho))
+        ctx.close()
+
     for ancho in (375, 768, 1024, 1440):
         ctx, pag = abrir(nav, base, ruta, ancho, True)
         pag.wait_for_timeout(700)
         pisa = pag.evaluate(ROBOT)
         mira(not pisa, '%s %d Api en reposo no pisa ningun boton de la portada %s' % (ruta, ancho, pisa or ''))
+        pag.wait_for_timeout(1500)
+        visto = pag.evaluate("document.querySelector('#api-voz-btn .apimo-bur').classList.contains('on')")
+        for _ in range(8):
+            if visto:
+                break
+            pag.evaluate("window.scrollBy(0, 100)")
+            pag.wait_for_timeout(200)
+            visto = pag.evaluate("document.querySelector('#api-voz-btn .apimo-bur').classList.contains('on')")
+        mira(visto, '%s %d el saludo se ve en la pagina real (bajando %d px)' % (ruta, ancho, pag.evaluate("scrollY")))
+        pag.wait_for_timeout(500)
+        malo = pag.evaluate("""() => {
+          const b = document.querySelector('#api-voz-btn .apimo-bur');
+          if (!b.classList.contains('on')) return false;
+          const r = b.getBoundingClientRect();
+          return [...document.querySelectorAll('a[href],button,input,select,textarea,label,summary')].some(x => {
+            if (x.closest('#api-voz-btn,#api-modo')) return false;
+            const c = x.getBoundingClientRect();
+            return c.width && c.height && c.left < r.right && c.right > r.left && c.top < r.bottom && c.bottom > r.top; }); }""")
+        mira(not malo, '%s %d el globo no tapa ningun boton' % (ruta, ancho))
         pag.click('#api-voz-btn', force=True)
         for estado in ('escuchando', 'pensando', 'hablando'):
             pag.evaluate("e => document.querySelector('#api-modo').setAttribute('data-estado', e)", estado)
@@ -277,7 +333,7 @@ def main():
     parte, ruta = os.environ.get('PARTE'), os.environ.get('RUTA')
     if not parte:  # sin PARTE: todas las partes a la vez, cada una en su proceso
         hijos = [subprocess.Popen([sys.executable, os.path.abspath(__file__), base], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=dict(os.environ, PARTE=x, RUTA=r, MSYS_NO_PATHCONV='1', PYTHONIOENCODING='utf-8'))
-                 for x, r in [(x, r) for r in ('/', '/colombia.html') for x in ('dialogo', 'colocacion')] + [('solape', m) for m in ('375x812', '375x667', '1366x768')]]
+                 for x, r in [(x, r) for r in ('/', '/colombia.html') for x in ('dialogo', 'globo')] + [('solape', m) for m in ('375x812', '375x667', '1366x768')]]
         with concurrent.futures.ThreadPoolExecutor(7) as hilos:
             salidas = list(hilos.map(lambda h: h.communicate()[0].decode('utf-8', 'replace'), hijos))
         print('\n'.join(salidas))
@@ -286,7 +342,7 @@ def main():
         sys.exit(1 if mal else 0)
     with sync_playwright() as p:
         nav = p.chromium.launch(args=['--disable-3d-apis'] if parte == 'solape' else [])  # aqui solo se miden rectangulos
-        {'dialogo': dialogo, 'colocacion': colocacion, 'solape': solape}[parte](nav, base, ruta)
+        {'dialogo': dialogo, 'globo': globo, 'solape': solape}[parte](nav, base, ruta)
         nav.close()
     print('FALLOS: %d' % len(fallos) if fallos else 'VERDE')
     sys.exit(1 if fallos else 0)

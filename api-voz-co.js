@@ -38,7 +38,7 @@
 
   /* Ids que ya existían: textos conservados tal cual salvo «precio» */
   E('hola', '', ['hola', 'buenas', 'buenos dias', 'buenas tardes', 'buenas noches', 'saludos', 'hey', 'que tal'],
-    'Hola, soy Api, tu asistente personal. En esta página encontrarás todo lo que hago por ti. Pregúntame lo que quieras.', null, ['que', 'precio', 'probar']);
+    '¡Hola! ¡Qué alegría verte! Soy Api, tu asistente. Es muy fácil: háblame y pregúntame qué hago por tu negocio, cuánto cuesta o cómo probarlo. Y cuando quieras otra cosa, tócame y dime. ¡Venga, empezamos!', null, ['que', 'precio', 'probar']);
   E('que', '¿Qué es Api y qué hace?', ['que es api', 'que es', 'que hace', 'para que sirve', 'quien es api', 'a que se dedica', 'quien eres', 'como te llamas', 'presentate', 'que haces', 'que es apibusiness'],
     'Api es una inteligencia artificial hecha a medida de tu negocio, con tu forma de contestar, tus precios y tu catálogo. Atiende a tus clientes por llamadas, WhatsApp, Instagram, Facebook, Telegram y correo, y tienes una app para controlarlo todo. Pruébala gratis en la demo.', [], ['cita', 'canales', 'h24']);
   E('cita', '¿Cómo contesta a un cliente que pide cita?', ['cita', 'reserva', 'reservar', 'paso a paso', 'ejemplo', 'atiende a un cliente', 'contesta a un cliente', 'como contesta', 'como responde', 'responde a un cliente'],
@@ -284,7 +284,8 @@
     '#api-voz-btn[hidden]{display:none}',
     /* Holograma que proyecta Api */
     '.apimo-bur,.apimo-est{font-family:inherit}',
-    '.apimo-bur{left:22%;bottom:calc(100% - 12px);max-width:min(272px,calc(100vw - 20px));padding:10px 14px;border:1px solid rgba(57,255,20,.6);border-radius:14px;background:linear-gradient(180deg,rgba(57,255,20,.14),rgba(8,20,14,.42)),repeating-linear-gradient(0deg,rgba(57,255,20,.09) 0 1px,transparent 1px 4px);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#eaffd6;font-size:.8rem;text-shadow:0 0 8px rgba(57,255,20,.75);box-shadow:0 0 18px rgba(57,255,20,.35),inset 0 0 16px rgba(57,255,20,.14)}',
+    '.apimo-bur{left:22%;bottom:calc(100% - 12px);max-width:min(250px,calc(100vw - 20px));padding:10px 14px;border:1px solid rgba(57,255,20,.6);border-radius:14px;background:repeating-linear-gradient(0deg,rgba(57,255,20,.09) 0 1px,transparent 1px 4px),#0a1c12;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#eaffd6;font-size:.95rem;text-shadow:0 0 8px rgba(57,255,20,.75);box-shadow:0 0 18px rgba(57,255,20,.35),inset 0 0 16px rgba(57,255,20,.14)}',
+    '.apimo-bur.lado{left:calc(100% + 4px);bottom:0;max-width:min(230px,calc(100vw - 174px));font-size:.84rem;padding:8px 12px}.apimo-bur.medio{bottom:-32px}.apimo-bur.bajo{bottom:-64px}.apimo-bur.lado::after{display:none}',
     '.apimo-bur::after{content:"";position:absolute;left:34px;top:100%;width:46px;height:18px;background:linear-gradient(180deg,rgba(57,255,20,.4),rgba(57,255,20,0));clip-path:polygon(0 0,100% 0,62% 100%,38% 100%)}',
     '@media(prefers-reduced-motion:no-preference){.apimo-bur.on{animation:apimoHolo 3.2s ease-in-out infinite}@keyframes apimoHolo{0%,100%{opacity:1}48%{opacity:.86}52%{opacity:.97}}}',
     /* Móvil: saludo corto en dos líneas como máximo, a la derecha del robot sin tapar el botón de WhatsApp */
@@ -310,7 +311,7 @@
     '.apimo-acc{flex-flow:column nowrap;align-items:stretch;gap:6px}',
     '.apimo-acc a{flex:none;max-width:none;min-height:46px;padding:6px 10px;font-size:.95rem}',
     /* En el móvil, una sola franja baja a todo lo ancho: no tapa los botones de la página ni el de WhatsApp */
-    '@media(max-width:899px){#api-voz-btn{pointer-events:none}#api-voz-btn::after,.apimo-toca{content:"";position:absolute;inset:36% 20% 8%;border-radius:14px;pointer-events:auto}'
+    '@media(max-width:899px){#api-voz-btn{pointer-events:none}#api-voz-btn::after,.apimo-toca{content:"";position:absolute;inset:36% 20% 8%;border-radius:14px;pointer-events:auto}.apimo-bur.lado,.apimo-bur.medio,.apimo-bur.bajo{left:calc(100% - 22px);bottom:24px}'
     + '.apimo-escena{z-index:2;pointer-events:none;transform:scale(.78);transform-origin:40% 89%}.apimo-halo{display:none}'
     + '.apimo-panel{position:fixed;left:8px;right:8px;max-width:560px;bottom:calc(max(6px,env(safe-area-inset-bottom)) + var(--sube,0px));width:auto;flex-flow:row wrap;align-items:center;gap:6px;padding:7px 9px 7px 66px}.apimo-cab{display:contents}.apimo-sub{order:-1;flex:1 0 100%}.apimo-est{flex:1 1 90px}.apimo-bar{order:9}.apimo-acc{flex:1 1 0;min-width:0;width:auto;order:1}.apimo-acc:empty{display:none}.apimo-acc{flex-flow:row nowrap}.apimo-acc a{flex:1 1 0;min-width:0;padding:4px 6px;font-size:.84rem;line-height:1.2}.apimo-panel.avisa .apimo-est{order:-1;flex:1 0 100%}.apimo-panel:not(.avisa):has(.apimo-acc a) .apimo-est{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);flex:none}}',
     '#api-modo.apimo-mini .apimo-panel{display:none}',
@@ -411,17 +412,22 @@
   var G3D = { saludo: ['saluda', 2.8], celebra: ['celebra', 3.6], 'senala-demo': ['senala', 2.8, { lado: 'derecha' }], 'niega-amable': ['niega', 2.2], piensa: ['idea', 2.8] };
 
   /* ---------- Lanzador ---------- */
-  var bur = el('span', { class: 'apimo-bur', 'aria-hidden': 'true' }, [el('span', { class: 'apimo-bur-l', text: 'Tócame y pregúntame lo que quieras sobre la página o sobre API Business' }), el('span', { class: 'apimo-bur-c', text: 'Tócame y pregúntame' })]);
+  var bur = el('span', { class: 'apimo-bur', 'aria-hidden': 'true', text: '¡Hola! Soy Api 👋 ¡Tócame y hablamos! Pregúntame lo que quieras y te respondo al momento' });
   var btn = el('button', { id: 'api-voz-btn', type: 'button', 'aria-label': 'Hablar con Api, tu asistente: tócalo y pregúntale por voz', 'aria-haspopup': 'dialog', 'aria-controls': 'api-modo' }, [robotEl, bur]);
-  var burT = 0, abierto = false, yaAbierto = false;
-  function burbuja(on) { bur.classList.toggle('on', !!on && !abierto); }
-  /* En el móvil el bocadillo no sale al cargar (tapaba el botón principal): aparece al bajar más de una pantalla y se oculta a los 3,5 s o al tocar fuera */
-  if (!(window.matchMedia && matchMedia('(max-width: 700px)').matches)) setTimeout(function () { burbuja(true); }, 900);
-  else { var burS = function () { if (window.scrollY > window.innerHeight * 0.8) { window.removeEventListener('scroll', burS); burbuja(true); clearTimeout(burT); burT = setTimeout(function () { burbuja(false); }, 7000); } }; window.addEventListener('scroll', burS, { passive: true }); setTimeout(burS, 1200); }
+  var abierto = false, yaAbierto = false;
   function seVe(x) {
     if (getComputedStyle(x).visibility === 'hidden') return false;
     for (; x && x.nodeType === 1; x = x.parentNode) if (getComputedStyle(x).opacity === '0') return false;
     return true;
+  }
+  /* El saludo puede pasar unos segundos sobre un texto, pero nunca sobre algo que se pulsa o se rellena */
+  function tapa(caja) {
+    if (!caja.offsetParent) return true; /* oculto o fuera de la página: no hay sitio */
+    /* medida final, sin el encogido de la entrada */
+    var p = caja.offsetParent.getBoundingClientRect(), r = { left: p.left + caja.offsetLeft, top: p.top + caja.offsetTop };
+    r.right = r.left + caja.offsetWidth; r.bottom = r.top + caja.offsetHeight;
+    if (r.left < 0 || r.top < 0 || r.right > innerWidth || r.bottom > innerHeight) return true;
+    return obstaculos().some(function (c) { return c.left < r.right && c.right > r.left && c.top < r.bottom && c.bottom > r.top; });
   }
   /* Lo que Api no puede tapar: todo lo que se pulsa o se rellena, el título y el aviso del teléfono de la portada. Solo lo que está en pantalla */
   function obstaculos() {
@@ -436,6 +442,26 @@
     }
     return r;
   }
+  /* Encima de Api o, si ahí hay un botón, a su lado: se queda donde está mientras siga libre */
+  var SITIOS = ['', 'lado', 'lado medio', 'lado bajo'], sitio = 0;
+  function ponSitio(n) { bur.className = ('apimo-bur ' + SITIOS[n]).trim(); sitio = n; }
+  function haySitio() {
+    if (!tapa(bur)) return true;
+    var era = sitio;
+    for (var i = 0; i < SITIOS.length; i++) if (i !== era) { ponSitio(i); if (!tapa(bur)) return true; }
+    ponSitio(era); return false;
+  }
+  function burbuja(on) { bur.classList.toggle('on', !!on && !abierto && haySitio()); }
+  /* Saludo inicial: sale al cargar o, si ahí hay un botón, en cuanto queda sitio al bajar. Se aparta de los botones y se va a los 12 s o al abrir a Api */
+  var burRaf = 0, burFin = 0;
+  function saluda() {
+    burRaf = 0;
+    if (yaAbierto || (burFin && Date.now() >= burFin)) { burbuja(false); window.removeEventListener('scroll', pideSaludo); return; }
+    burbuja(true);
+    if (!burFin && bur.classList.contains('on')) { burFin = Date.now() + 12000; setTimeout(saluda, 12050); }
+  }
+  function pideSaludo() { if (!burRaf) burRaf = requestAnimationFrame(saluda); }
+  setTimeout(function () { saluda(); window.addEventListener('scroll', pideSaludo, { passive: true }); }, 900);
   /* El 3D se prepara en diferido: si la página ya lo usa (index), tras idle; si no, al acercarse al lanzador */
   var paginaCon3d = !!document.querySelector('script[src*="api3d-web.js"]');
   /* En la portada el 3D (~3 MB) espera al primer gesto del visitante o, si no hace nada, a 5 s de reposo; antes se ve la foto del robot. */
@@ -1061,6 +1087,7 @@
     var salto = nuevo - sube; sube = nuevo;
     [btn, layer].forEach(function (x) { x.style.setProperty('--sube', sube + 'px'); });
     if (robotEl.animate && !matchMedia('(prefers-reduced-motion:reduce)').matches) subeAnim = robotEl.animate([{ translate: '0 ' + salto + 'px' }, { translate: '0 0' }], { duration: 260, easing: 'cubic-bezier(.22,1,.36,1)' });
+    if (!abierto && bur.classList.contains('on')) saluda();
   }
   function pideAcomodo() { clearTimeout(acomodaT); acomodaT = setTimeout(acomoda, 140); }
   window.addEventListener('scroll', pideAcomodo, { passive: true });
