@@ -193,6 +193,8 @@ html,body{overflow-x:clip}
 .brand-vivo{display:flex!important;align-items:center;gap:2.5%;filter:none!important}
 .brand-vivo .rv-logo{--w:14.5%;flex:0 0 var(--w);cursor:default}
 .brand-vivo .rv-logo .rv-fig{opacity:1;transform:none}
+/* La foto de Api trae margen transparente: se amplía para que el robot llene la caja del logo sin cortarse */
+.rv-logo img.rv-api{left:-31.05%;top:-14.29%;width:162.1%;height:127.55%}
 .rv-logo.rv-dentro .rv-fig{animation:rvMecer 4.4s ease-in-out infinite,rvBrillo 5s ease-in-out 1s infinite!important}
 .rv-logo.rv-dentro .rv-cab-in{animation:rvMiraLenta 5.6s ease-in-out infinite!important}
 .rv-logo.rv-dentro .rv-brazo{animation:rvBrazoLento 3.9s ease-in-out infinite!important}

@@ -2,16 +2,10 @@
    la hace entrar al verla, parpadear, mirar hacia el cursor y hablar al pasar o tocar. Sin dependencias. */
 (function () {
   var base = window.RV_BASE || (document.currentScript && document.currentScript.src || '').replace(/robot\.js.*$/, '');
-  // Dos figuras: de costado (rs-) y de frente (fr-). En la de frente, rv-brazo es su brazo derecho (a la derecha de la imagen).
-  var FIG = { costado: { pre: 'rs-', w: 275, h: 372, a: 'brazo', b: 'brazo2' }, frente: { pre: 'fr-', w: 226, h: 359, a: 'brazod', b: 'brazoi' } };
-  function img(f, n, fichero) { return '<img class="rv-' + n + '" src="' + base + f.pre + (fichero || n) + '.webp" alt="" width="' + f.w + '" height="' + f.h + '" decoding="async" loading="lazy">'; }
   function monta(r) {
-    var f = FIG[r.dataset.figura] || FIG.costado, b = r.querySelector('.rv-bocadillo');
-    // Fuera del logo superior la mascota es Api (foto de frente); el logo conserva su figura de siempre
-    var api = !r.classList.contains('rv-logo');
-    var fig = api ? '<span class="rv-salto"><span class="rv-fig"><img class="rv-api" src="' + base + 'marca/api3d-frente.webp" alt="" width="400" height="500" decoding="async" loading="lazy"></span></span>' : '<span class="rv-salto"><span class="rv-fig">' + img(f, 'brazo2', f.b) + img(f, 'cuerpo') +
-      '<span class="rv-cab"><span class="rv-cab-in">' + img(f, 'cabeza') + '<span class="rv-visor"></span><i class="rv-parpado"></i></span></span>' +
-      '<span class="rv-nube"><i></i><i></i><i></i></span>' + img(f, 'brazo', f.a) + '</span></span>';
+    var b = r.querySelector('.rv-bocadillo');
+    // La mascota es siempre Api (foto de frente), también en el logo superior
+    var fig = '<span class="rv-salto"><span class="rv-fig"><img class="rv-api" src="' + base + 'marca/api3d-frente.webp" alt="" width="400" height="500" decoding="async" loading="lazy"></span></span>';
     var vieja = r.querySelector('.rv-salto');
     if (vieja) vieja.outerHTML = fig; else r.insertAdjacentHTML('afterbegin', fig);
     if (!b && r.dataset.frase) r.insertAdjacentHTML('beforeend', '<span class="rv-bocadillo">' + r.dataset.frase + '</span>');
