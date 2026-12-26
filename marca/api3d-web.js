@@ -1,5 +1,5 @@
 // Api en 3D en la web: UN solo robot vivo que salta al sitio que se está mirando; en los demás huecos queda su foto de frente.
-// Se carga cuando la página ya está pintada. Con ahorro de datos, 2G o sin WebGL se queda el robot 2D de siempre.
+// Se carga cuando la página ya está pintada. Con ahorro de datos, 2G o sin WebGL se queda la foto de Api de frente.
 (function () {
   const red = navigator.connection;
   if (red && (red.saveData || /(^|-)2g$/.test(red.effectiveType || ''))) return;
