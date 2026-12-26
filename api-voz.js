@@ -281,6 +281,9 @@
     '.apimo-bur{left:22%;bottom:calc(100% - 12px);max-width:min(250px,calc(100vw - 20px));padding:10px 14px;border:1px solid rgba(57,255,20,.6);border-radius:14px;background:linear-gradient(180deg,rgba(57,255,20,.14),rgba(8,20,14,.42)),repeating-linear-gradient(0deg,rgba(57,255,20,.09) 0 1px,transparent 1px 4px);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#eaffd6;font-size:.95rem;text-shadow:0 0 8px rgba(57,255,20,.75);box-shadow:0 0 18px rgba(57,255,20,.35),inset 0 0 16px rgba(57,255,20,.14)}',
     '.apimo-bur::after{content:"";position:absolute;left:34px;top:100%;width:46px;height:18px;background:linear-gradient(180deg,rgba(57,255,20,.4),rgba(57,255,20,0));clip-path:polygon(0 0,100% 0,62% 100%,38% 100%)}',
     '@media(prefers-reduced-motion:no-preference){.apimo-bur.on{animation:apimoHolo 3.2s ease-in-out infinite}@keyframes apimoHolo{0%,100%{opacity:1}48%{opacity:.86}52%{opacity:.97}}}',
+    /* Móvil: saludo corto en dos líneas como máximo, a la derecha del robot sin tapar el botón de WhatsApp */
+    '.apimo-bur-c{display:none}',
+    '@media(max-width:700px){.apimo-bur-l{display:none}.apimo-bur-c{display:inline}.apimo-bur{left:calc(100% + 4px);bottom:14px;max-width:120px;padding:8px 10px}.apimo-bur::after{left:-7px;top:50%;width:7px;height:12px;margin-top:-6px;background:rgba(57,255,20,.6);clip-path:polygon(100% 0,100% 100%,0 50%)}}',
     /* Api contesta en el sitio: sin ventana, sin fondo, la página sigue visible y usable */
     '#api-modo{inset:auto;left:0;bottom:70px;width:124px;display:block;background:none;overflow:visible;z-index:41}',
     '@media(min-width:900px){#api-modo{width:152px}}',
@@ -393,13 +396,17 @@
   var G3D = { saludo: ['saluda', 2.8], celebra: ['celebra', 3.6], 'senala-demo': ['senala', 2.8, { lado: 'derecha' }], 'niega-amable': ['niega', 2.2], piensa: ['idea', 2.8] };
 
   /* ---------- Lanzador ---------- */
-  var bur = el('span', { class: 'apimo-bur', 'aria-hidden': 'true', text: 'Tócame y pregúntame lo que quieras sobre la página o sobre API Business' });
+  var bur = el('span', { class: 'apimo-bur', 'aria-hidden': 'true' }, [el('span', { class: 'apimo-bur-l', text: 'Tócame y pregúntame lo que quieras sobre la página o sobre API Business' }), el('span', { class: 'apimo-bur-c', text: 'Tócame y pregúntame' })]);
   var btn = el('button', { id: 'api-voz-btn', type: 'button', 'aria-label': 'Hablar con Api, tu asistente: tócalo y pregúntale por voz', 'aria-haspopup': 'dialog', 'aria-controls': 'api-modo' }, [robotEl, bur]);
   var burT = 0, abierto = false, yaAbierto = false;
   function burbuja(on) { bur.classList.toggle('on', !!on && !abierto); }
-  /* En el móvil el bocadillo no sale al cargar (tapaba el botón principal): aparece al bajar más de una pantalla y se oculta a los 7 s */
+  /* En el móvil el bocadillo no sale al cargar (tapaba el botón principal): aparece al bajar más de una pantalla y se oculta a los 3,5 s o al tocar fuera */
   if (!(window.matchMedia && matchMedia('(max-width: 700px)').matches)) setTimeout(function () { burbuja(true); }, 900);
-  else { var burS = function () { if (window.scrollY > window.innerHeight * 0.8) { window.removeEventListener('scroll', burS); burbuja(true); clearTimeout(burT); burT = setTimeout(function () { burbuja(false); }, 7000); } }; window.addEventListener('scroll', burS, { passive: true }); setTimeout(burS, 1200); }
+  else {
+    var burFuera = function (e) { if (!btn.contains(e.target)) { burbuja(false); document.removeEventListener('pointerdown', burFuera, true); } };
+    var burVista = false, burS = function () { if (!burVista && window.scrollY > window.innerHeight * 0.8) { burVista = true; window.removeEventListener('scroll', burS); burbuja(true); document.addEventListener('pointerdown', burFuera, true); burT = setTimeout(function () { burbuja(false); document.removeEventListener('pointerdown', burFuera, true); }, 3500); } };
+    window.addEventListener('scroll', burS, { passive: true }); setTimeout(burS, 1200);
+  }
   /* El 3D se prepara en diferido: si la página ya lo usa (index), tras idle; si no, al acercarse al lanzador */
   var paginaCon3d = !!document.querySelector('script[src*="api3d-web.js"]');
   /* En la portada el 3D (~3 MB) espera al primer gesto del visitante o, si no hace nada, a 5 s de reposo; antes se ve la foto del robot. */
