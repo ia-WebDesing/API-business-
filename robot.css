@@ -193,20 +193,9 @@ html,body{overflow-x:clip}
 .brand-vivo{display:flex!important;align-items:center;gap:2.5%;filter:none!important}
 .brand-vivo .rv-logo{--w:14.5%;flex:0 0 var(--w);cursor:default}
 .brand-vivo .rv-logo .rv-fig{opacity:1;transform:none}
-/* La foto de Api trae margen transparente: se amplía para que el robot llene la caja del logo sin cortarse */
-.rv-logo img.rv-api{left:-31.05%;top:-14.29%;width:162.1%;height:127.55%}
 .rv-logo.rv-dentro .rv-fig{animation:rvMecer 4.4s ease-in-out infinite,rvBrillo 5s ease-in-out 1s infinite!important}
-.rv-logo.rv-dentro .rv-cab-in{animation:rvMiraLenta 5.6s ease-in-out infinite!important}
-.rv-logo.rv-dentro .rv-brazo{animation:rvBrazoLento 3.9s ease-in-out infinite!important}
-.rv-logo.rv-dentro .rv-brazo2{animation:rvBrazoLento2 4.3s ease-in-out infinite!important}
-.rv-logo .rv-cab{transition:transform .8s ease-in-out}
-.rv-logo .rv-ojo{transition:transform .45s ease-in-out}
 @keyframes rvMecer{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-2deg) translateY(-1px)}50%{transform:rotate(0) translateY(0)}75%{transform:rotate(2deg) translateY(-1px)}}
-@keyframes rvMiraLenta{0%,100%{transform:rotate(0)}20%,32%{transform:rotate(-5deg)}52%,64%{transform:rotate(4deg)}82%{transform:rotate(0)}}
-@keyframes rvBrazoLento{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
-@keyframes rvBrazoLento2{0%,100%{transform:rotate(0)}50%{transform:rotate(8deg)}}
 .brand-vivo .brand-texto{flex:1 1 auto;width:83%;height:auto;display:block;filter:drop-shadow(0 5px 16px rgba(0,0,0,.35))}
-.brand-vivo .rv-visor{font-size:7px}
 
 /* Botón del banner principal: abre WhatsApp */
 .hero-wa-btn{position:absolute;left:29.4%;top:83.6%;width:41.6%;height:7.4%;border-radius:8px;z-index:2;animation:heroWaBrillo 2.8s ease-in-out infinite}

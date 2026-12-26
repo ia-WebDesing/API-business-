@@ -6,8 +6,16 @@
     var b = r.querySelector('.rv-bocadillo');
     // La mascota es siempre Api (foto de frente), también en el logo superior
     var fig = '<span class="rv-salto"><span class="rv-fig"><img class="rv-api" src="' + base + 'marca/api3d-frente.webp" alt="" width="400" height="500" decoding="async" loading="lazy"></span></span>';
+    var logo = r.classList.contains('rv-logo');
+    // El logo no depende de robot.css: si no llega, o llega uno viejo de caché, la foto no sale a 400×500
+    if (logo) Object.assign(r.style, { position: 'relative', display: 'inline-block', width: '14.5%', flex: '0 0 14.5%', aspectRatio: '226/359', verticalAlign: 'bottom' });
+    // Y va al lado del rótulo, no encima: así la cabecera no crece
+    if (logo) Object.assign(r.parentNode.style, { display: 'flex', alignItems: 'center' });
+    if (logo && r.nextElementSibling) r.nextElementSibling.style.minWidth = '0'; // el rótulo cede el sitio del robot
     var vieja = r.querySelector('.rv-salto');
     if (vieja) vieja.outerHTML = fig; else r.insertAdjacentHTML('afterbegin', fig);
+    // La foto trae margen transparente: se amplía para que el robot llene la caja del logo sin cortarse
+    if (logo) Object.assign(r.querySelector('img.rv-api').style, { position: 'absolute', left: '-31.05%', top: '-14.29%', width: '162.1%', height: '127.55%' });
     if (!b && r.dataset.frase) r.insertAdjacentHTML('beforeend', '<span class="rv-bocadillo">' + r.dataset.frase + '</span>');
   }
   var GUIONES = {
