@@ -1,13 +1,17 @@
 /* Habla con Api: Api (el robot, en 3D si el equipo lo aguanta y si no en 2D animado) flota abajo a la izquierda. Al tocarlo se abre el MODO ASISTENTE
    a pantalla completa: Api se presenta hablando y conversa por voz sin manos (escuchar -> pensar -> hablar -> escuchar), sin chat ni menús.
-   La respuesta no se escribe en pantalla: solo 1-2 botones de acción y, a petición, subtítulos («Ver texto»). Sin micrófono o con el permiso denegado, un campo de texto.
+   La respuesta se lee en pantalla mientras habla y se queda después, con 1-2 botones de acción. Sin micrófono o con el permiso denegado, un campo de texto.
    IA_ACTIVA = false (por defecto): respuestas preparadas locales con su mp3, sin servidor. Con true: IA en directo (Worker propio) y voz,
    y si algo falla se usan las respuestas locales. Orden de la voz: audio de IA (voz de Api) > mp3 local > voz del navegador > solo texto. */
 (function () {
   'use strict';
+  /* Si pais.js falta o falla, no se deja la pregunta sin respuesta */
+  function paisActual() { try { return window.apiPais() === 'CO' ? 'CO' : 'ES'; } catch (e) { return /\/colombia(\.html)?$/.test(location.pathname) ? 'CO' : 'ES'; } }
   if (document.getElementById('api-voz-btn')) return;
   var miScript = document.currentScript || document.querySelector('script[src*="api-voz.js"]');
   var base = (miScript && miScript.src || '').replace(/api-voz\.js.*$/, '');
+  /* Con Colombia elegida, las páginas comunes usan el robot en pesos */
+  if (paisActual() === 'CO') { var co = document.createElement('script'); co.src = base + 'api-voz-co.js'; document.body.appendChild(co); return; }
   var WA = 'https://wa.me/34685758321?text=INFO';
   var wa0 = document.querySelector('.whatsapp-float');
   if (wa0 && wa0.getAttribute('href')) WA = wa0.getAttribute('href');
@@ -44,9 +48,9 @@
   E('nosabe', '¿Qué pasa si Api no sabe algo?', ['no sabe', 'no sepa', 'no entiende', 'no puede responder', 'no conoce', 'derivar', 'no tiene la respuesta', 'si no sabe', 'queja', 'se enfada', 'enfadado', 'enfadada', 'cabrea', 'reclama', 'reclamacion', 'caso especial', 'criterio'],
     'Si Api no sabe algo, no se lo inventa: lo pasa a una persona. El cliente recibe un aviso de que le atenderá alguien y el equipo recibe el aviso en la app como «cliente para atender».', ['quepuede'], ['errores', 'recep', 'desconfio']);
   E('tel', '¿Atiende llamadas de teléfono?', ['llamada', 'llamadas', 'telefono', 'telefonica', 'llamar', 'coger el telefono', 'atender el telefono', 'por telefono'],
-    'Sí: atiendo las llamadas telefónicas de tu negocio, a cualquier hora. Contesto con la información y las reglas de tu negocio, aviso de que soy una IA y, si hace falta una persona, te lo paso con aviso. Hay tres opciones, siempre con el total: solo llamadas, Autónomo 105 €/mes (implantación 250 €; primer año 1.510 € (sin extras)), Empresa 215 €/mes (550 €; 3.130 €), Pyme 345 €/mes (800 €; 4.940 €), con 500, 1.000 o 1.600 minutos al mes; o mensajería + llamadas, Autónomo 190 €/mes (624 €; 2.904 €), Empresa 374 €/mes (1.065 €; 5.553 €), Pyme 644 €/mes (1.690 €; 9.418 €). Api se entrega llave en mano, ya funcionando: no instalas ni programas nada. Mira la sección del teléfono o escríbenos por WhatsApp.', ['tel'], ['canales', 'h24', 'precio']);
+    'Sí: atiendo las llamadas telefónicas de tu negocio, a cualquier hora. Contesto con la información y las reglas de tu negocio, aviso de que soy una IA y, si hace falta una persona, te lo paso con aviso. Hay tres opciones, siempre con el total: solo llamadas, Autónomo 105 €/mes (implantación 250 €; primer año 1.510 € (sin extras)), Empresa 215 €/mes (550 €; 3.130 €), Pyme 345 €/mes (800 €; 4.940 €), con 500, 1.000 o 1.600 minutos al mes; o mensajería + llamadas, Autónomo 190 €/mes (624 €; 2.904 €), Empresa 374 €/mes (1.065 €; 5.553 €), Pyme 644 €/mes (1.690 €; 9.418 €). Te lo entregamos funcionando. Tú no instalas nada. Mira la sección del teléfono o escríbenos por WhatsApp.', ['tel'], ['canales', 'h24', 'precio']);
   E('precio', '¿Cuánto cuesta?', ['precio', 'precios', 'cuesta', 'cuanto cuesta', 'cuanto vale', 'cuanto sale', 'cuanto cobrais', 'cuanto me va a costar', 'coste', 'costes', 'tarifa', 'tarifas', 'pack', 'packs', 'mensualidad', 'cuanto es', 'salir al mes', 'cuanto va a salir', 'cuanto me sale', 'al mes'],
-    'Todo con IVA incluido y sin permanencia. Cada plan tiene tres opciones, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes), solo llamadas 105 €/mes (250 €; 1.510 €, 500 minutos, minuto extra 0,26 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (implantación 790 €; primer año 2.698 € (sin extras), hasta 1.500 mensajes), solo llamadas 215 €/mes (550 €; 3.130 €, 1.000 minutos, minuto extra 0,25 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (implantación 1.290 €; primer año 4.878 € (sin extras), hasta 2.000 mensajes), solo llamadas 345 €/mes (800 €; 4.940 €, 1.600 minutos, minuto extra 0,23 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Api se entrega llave en mano, ya funcionando: no instalas ni programas nada.', ['precios', 'costes'], ['packs', 'permanencia', 'mensajes']);
+    'Todo con IVA incluido y sin permanencia. Cada plan tiene tres opciones, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes), solo llamadas 105 €/mes (250 €; 1.510 €, 500 minutos, minuto extra 0,26 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (implantación 790 €; primer año 2.698 € (sin extras), hasta 1.500 mensajes), solo llamadas 215 €/mes (550 €; 3.130 €, 1.000 minutos, minuto extra 0,25 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (implantación 1.290 €; primer año 4.878 € (sin extras), hasta 2.000 mensajes), solo llamadas 345 €/mes (800 €; 4.940 €, 1.600 minutos, minuto extra 0,23 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Te lo entregamos funcionando. Tú no instalas nada.', ['precios', 'costes'], ['packs', 'permanencia', 'mensajes']);
   E('probar', '¿Puedo probarlo gratis?', ['probar', 'prueba', 'probarlo', 'demo', 'gratis', 'gratuita', 'gratuito', 'ver como funciona', 'test', 'sin registro', 'verlo funcionando', 'verlo en accion', 'ver funcionando', 'version de prueba', 'probarlo antes', 'antes de contratar', 'antes de pagar', 'probarte'],
     'Puedes probarlo gratis en la demo de la web, sin compromiso, y ver cómo contesta Api.', [], ['demopasos', 'precio', 'empezar']);
   E('persona', '¿Cómo hablo con una persona?', ['persona', 'humano', 'contratar', 'contacto', 'contactar', 'hablar con', 'comercial', 'escribir por whatsapp', 'hablar por whatsapp', 'quiero empezar', 'quiero contratar', 'quiero hablar'],
@@ -70,14 +74,20 @@
     'Atiendo llamadas telefónicas, WhatsApp, Instagram, Facebook, Telegram y correo electrónico, a cualquier hora y todo en un mismo sitio. Concretamos contigo qué canales usas según tu pack. Pruébalo gratis en la demo o escríbenos por WhatsApp.', [], ['numero', 'h24', 'correo']);
   E('h24', '¿Atiende de noche y festivos?', ['24 7', '24h', '24 horas', 'fuera de horario', 'de noche', 'festivos', 'domingos', 'fin de semana', 'fines de semana', 'a cualquier hora', 'siempre disponible', 'vacaciones', 'cuando duermo', 'mientras duermo'],
     'Sí: respondo a cualquier hora, también de noche, domingos y festivos, con tu información, tus precios y tu tono. Aviso al cliente de que le atiende una IA y, si necesita una persona, te paso la conversación. Así no pierdes al cliente que escribe cuando tú no puedes. Pruébalo gratis en la demo o escríbenos por WhatsApp.', [], ['nosabe', 'agenda', 'precio']);
-  E('numero', '¿Puedo conservar mi número de WhatsApp?', ['mi numero', 'numero de whatsapp', 'mismo numero', 'cambiar de numero', 'cambiar el numero', 'conservar', 'numero que ya conocen', 'bloquear', 'bloqueo', 'restricciones', 'baneo', 'me bloquea', 'numero personal', 'numero nuevo', 'perder mi numero'],
+  E('numero', '¿Puedo conservar mi número de WhatsApp?', ['mi numero', 'numero de whatsapp', 'mismo numero', 'cambiar de numero', 'cambiar el numero', 'conservar', 'numero que ya conocen', 'numero personal', 'numero nuevo', 'perder mi numero'],
     'Nuestra prioridad es que conserves el número que tus clientes ya conocen. Revisamos contigo tu cuenta, los permisos y las opciones de conexión, y si usas el móvil también para lo personal, te ayudamos a separar ambos usos. Meta puede limitar cuentas por distintos motivos, así que no prometemos que nunca habrá restricciones. Revisemos tu caso por WhatsApp o prueba antes la demo gratis.', ['apioficial'], ['apioficial', 'empezar', 'rgpd']);
   E('apioficial', '¿Qué es la API oficial de WhatsApp?', ['api oficial', 'api de whatsapp', 'whatsapp business', 'business api', 'api de meta', 'whatsapp api', 'diferencia entre', 'meta'],
     'La app WhatsApp Business es la aplicación gratuita que maneja una persona. La API oficial de Meta es una conexión para que un programa autorizado, como Api, reciba y envíe mensajes siguiendo las reglas de Meta, y es la vía que usamos. Pruébalo en la demo o escríbenos por WhatsApp.', ['apioficial'], ['yatengo', 'numero', 'precio']);
+  E('verificado', '¿Qué significa que seáis un negocio verificado por Meta?', ['negocio verificado', 'empresa verificada', 'verificado', 'verificada', 'verificacion de meta', 'verificacion del negocio', 'verificacion de empresa'],
+    'Significa que Meta ha comprobado los datos de nuestra empresa en su proceso de verificación del negocio. Es una comprobación de la empresa, no una valoración del servicio por parte de Meta.', ['apioficial'], ['ganoapi', 'bloqueo', 'apioficial']);
+  E('ganoapi', '¿Qué gano con la API oficial de WhatsApp?', ['gano con la api', 'gano con la oficial', 'gano con la conexion', 'conexion oficial', 'ventaja de la api', 'ventajas de la api', 'ventajas tiene la api', 'beneficios de la api', 'por que la api', 'por que usar la api', 'que aporta la api'],
+    'Tu WhatsApp funciona por la vía que ofrece Meta, sin aplicaciones no oficiales, que pueden acabar en bloqueo. Y las reglas son claras: permiso del cliente para escribirle y plantillas aprobadas pasadas 24 horas desde su último mensaje.', ['apioficial'], ['bloqueo', 'verificado', 'apioficial']);
+  E('bloqueo', '¿Me pueden bloquear el número?', ['bloquea', 'bloqueo', 'me pueden bloquear', 'bloquear el numero', 'bloquear mi numero', 'restricciones', 'baneo', 'banea'],
+    'La vía oficial evita el riesgo de las aplicaciones no oficiales, pero no elimina los límites. Meta puede limitar o bloquear por incumplimientos o quejas, así que se escribe solo a quien dio permiso.', ['apioficial'], ['ganoapi', 'numero', 'apioficial']);
   E('presupuestos', '¿Prepara presupuestos?', ['presupuesto', 'presupuestos', 'cotizacion', 'cotizar', 'precio a un cliente', 'tarifas de mis servicios'],
     'Sí: prepara y envía presupuestos con los servicios, precios y reglas que tú facilitas, y puedes mantenerlos al día enseñándole los cambios. No se inventa cifras: si el caso está incompleto o es especial, lo pasa a una persona con lo que ya ha recogido. Pruébalo gratis en la demo o pide el tuyo por WhatsApp.', [], ['talleres', 'cobros', 'nosabe']);
   E('agenda', '¿Gestiona citas, cambios y recordatorios?', ['agenda', 'recordatorio', 'recordatorios', 'recordar', 'cancelar cita', 'cancelaciones', 'cambiar cita', 'cambios de cita', 'huecos', 'hueco libre', 'no show', 'no se presentan', 'olvidan la cita', 'cancelan una cita', 'me avisa si cancelan', 'aviso de cita', 'organizar citas', 'gestionar citas', 'gestiona las citas', 'gestiona citas', 'organiza las citas', 'gestionar las citas'],
-    'Con tu calendario conectado, recibe solicitudes de cita, confirma las que encajan con tu disponibilidad y tus reglas, gestiona cambios y cancelaciones, envía recordatorios y ofrece los huecos que se liberan. Agenda y recordatorios van incluidos en los tres packs. Pruébalo gratis en la demo o cuéntanos tu caso por WhatsApp.', ['citaswa'], ['calendar', 'peluq', 'cita']);
+    'Con tu calendario conectado, recibe solicitudes de cita, confirma las que encajan con tu disponibilidad y tus reglas, gestiona cambios y cancelaciones, envía recordatorios y ofrece los huecos que se liberan. La agenda con citas, cambios, recordatorios y Google Calendar, la ficha de clientes (CRM) y la importación de clientes van incluidas en los tres packs. Pruébalo gratis en la demo o cuéntanos tu caso por WhatsApp.', ['citaswa'], ['calendar', 'peluq', 'cita']);
   E('calendar', '¿Se conecta con Google Calendar?', ['google calendar', 'calendar', 'calendario', 'integraciones', 'integrar', 'conectar', 'conexiones', 'otras herramientas', 'mi programa de gestion', 'programa de gestion', 'erp'],
     'Sí, la agenda puede conectarse con Google Calendar tras autorizarla y probarla. Los permisos y las reglas de uso se confirman antes de iniciar el servicio. Si usas otra herramienta, revisamos su compatibilidad antes de prometerte nada. Compruébalo en la demo o pregúntanos por WhatsApp.', [], ['agenda', 'correo', 'empezar']);
   E('audios', '¿Entiende notas de voz?', ['audio', 'audios', 'nota de voz', 'notas de voz', 'mensaje de voz', 'mensajes de voz', 'idioma', 'idiomas', 'ingles', 'extranjero', 'extranjeros', 'turistas', 'traduce', 'traduccion', 'otro idioma'],
@@ -107,7 +117,7 @@
   E('mensajes', '¿Qué pasa si me paso de mensajes?', ['limite de mensajes', 'mensajes incluidos', 'mensajes al mes', 'me paso', 'superar', 'bloques', '1000 mensajes', 'cuantos mensajes', 'tarifas de meta', 'coste de los mensajes', 'plantillas', 'mas mensajes'],
     'Cada pack cubre el coste de los mensajes estándar de atención por WhatsApp: hasta 1.000 al mes en Autónomo, 1.500 en Empresa y 2.000 en Pyme. Si superas el límite, puedes ampliar en bloques de 1.000 mensajes por 25 €/mes. Las campañas promocionales y otras plantillas con coste especial se informan aparte, y si Meta cambia sus tarifas te avisamos antes de aplicarlo. Consúltanos por WhatsApp qué pack encaja con tu volumen.', ['precios', 'costes'], ['packs', 'campanas', 'precio']);
   E('packs', '¿Qué pack me conviene?', ['que pack', 'cual pack', 'pack me conviene', 'que plan', 'cual elegir', 'diferencia entre packs', 'autonomo', 'pyme', 'recomendado', 'cuantos usuarios', 'cuantas personas', 'planes', 'plan', 'que me recomiendas', 'cual contratar'],
-    'Autónomo es para quien lleva su negocio y atiende personalmente a sus clientes: 1 usuario y soporte en un máximo de 24 horas. Empresa es para equipos pequeños: hasta 3 usuarios, CRM ligero, agenda conectada y soporte en 12 horas. Pyme es para equipos de 10 a 15 personas: hasta 5 usuarios y atención prioritaria. Cuéntanos tu caso por WhatsApp y te orientamos.', ['precios'], ['precio', 'mensajes', 'implantacion']);
+    'La diferencia entre packs está primero en los mensajes y los minutos al mes que elijas, y en los tres van la agenda, con citas, cambios, recordatorios y Google Calendar, la ficha de clientes (CRM) y la importación de clientes. Autónomo es para quien lleva su negocio y atiende personalmente a sus clientes: 1 usuario y soporte en un máximo de 24 horas. Empresa es para equipos pequeños: hasta 3 usuarios y soporte en 12 horas. Pyme es para equipos de 10 a 15 personas: hasta 5 usuarios y atención prioritaria. Cuéntanos tu caso por WhatsApp y te orientamos.', ['precios'], ['precio', 'mensajes', 'implantacion']);
   E('implantacion', '¿Qué es la implantación?', ['implantacion', 'que incluye', 'que incluyen', 'suscripcion', 'mantenimiento', 'cuota', 'cuota mensual', 'alta inicial', 'pagar algo', 'pagar al empezar', 'pago inicial', 'pago unico', 'tengo que pagar'],
     'La implantación se paga una vez y sirve para conocer tu negocio y configurar tu guía de atención: tus servicios, procesos, tono y criterios para responder o pasar la consulta a una persona. La suscripción mantiene Api trabajando: asistente, canales, mensajes del pack, resúmenes, mantenimiento y soporte. No hay cuota de mantenimiento aparte. Pruébalo gratis o escríbenos por WhatsApp.', ['precios', 'costes'], ['permanencia', 'packs', 'empezar']);
   E('soporte', '¿Qué soporte tengo?', ['soporte', 'ayuda tecnica', 'asistencia', 'si algo falla', 'problemas', 'incidencias', 'atencion al cliente de api', 'quien me ayuda', 'acompanamiento', 'acompanais'],
@@ -152,7 +162,7 @@
     'Escribes el nombre de tu empresa y tu web o redes; la IA lee tus productos, servicios y precios públicos y responde como lo haría tu propio asistente. Son hasta 10 preguntas, sin usuario ni contraseña. Es orientativa: no equivale a configurar Api para tu empresa. Pruébala ahora o escríbenos por WhatsApp.', [], ['datosdemo', 'precio', 'empezar']);
   E('seo', '¿Hacéis posicionamiento SEO y redes?', ['seo', 'sem', 'posicionamiento', 'primeros resultados', 'google', 'aparecer en google', 'anuncios', 'publicidad', 'gestion de redes', 'gestionar redes', 'community manager', 'crear mi web', 'pagina web', 'hacer una web', 'redes'],
     'Sí, como servicio aparte de los planes de Api: SEO y SEM con un plan acordado contigo, y gestión de redes sociales, que no incluye creación de contenido salvo que se contrate. No prometemos un puesto concreto en Google, porque la posición final la deciden Google y la competencia. La creación de la web se presupuesta aparte. Cuéntanos tu caso por WhatsApp.', ['seo'], ['garantia', 'precio', 'persona']);
-  E('competencia', '¿En qué se diferencia de otras herramientas?', ['manychat', 'landbot', 'competencia', 'chatbot', 'chatbots', 'diferencia con', 'mejor asistente', 'alternativa', 'alternativas', 'botpress', 'otras empresas'],
+  E('competencia', '¿En qué se diferencia de otras herramientas?', ['competencia', 'chatbot', 'chatbots', 'diferencia con', 'mejor asistente', 'alternativa', 'alternativas', 'otras empresas'],
     'No hay una única solución mejor para todos. Api está pensada para autónomos y pymes y acompaña tareas habituales como atención por mensajería, citas, presupuestos y derivación a una persona, con apoyo cercano. Otras herramientas de automatización ofrecen cosas distintas; la mejor opción depende de tus canales, integraciones y procesos. Compruébalo con la demo gratis o escríbenos por WhatsApp.', ['costes'], ['precio', 'yatengo', 'probar']);
   E('empresa', '¿Quién está detrás de APIbusiness?', ['quien esta detras', 'quienes sois', 'quien sois', 'quien os', 'que empresa', 'la empresa', 'sociedad', 'blackservice', 'domicilio', 'donde estais', 'colombia', 'espana', 'quien hay detras', 'sois de', 'de autonomos a autonomos'],
     'APIbusiness es una marca de Blackservice S.A.S., sociedad constituida en 2019 con domicilio en Bogotá (Colombia), y ofrece sus servicios a autónomos y pymes de todo el mundo. Nuestro lema es «De autónomos a autónomos»: una solución independiente de IA con aplicación propia. Si quieres conocernos, escríbenos por WhatsApp.', ['faq'], ['contacto', 'rgpd', 'probar']);
@@ -161,7 +171,7 @@
   E('analiza', '¿Puede analizar reseñas y mi competencia?', ['resena', 'resenas', 'valoraciones', 'analiza', 'analizar', 'analisis', 'ideas para mis redes', 'mejorar mi negocio', 'sugerencias', 'mejoras'],
     'Sí: puede analizar reseñas, valoraciones, quejas y conversaciones que facilites o autorices, además de tu web, tus redes y la presencia pública de otros negocios de tu sector, para sugerir mejoras y nuevas campañas. Pregúntanos por WhatsApp cómo lo haríamos con tu negocio.', [], ['resumenes', 'campanas', 'seo']);
   E('crm', '¿Tiene CRM o ficha de clientes?', ['crm', 'ficha de cliente', 'fichas', 'base de datos de clientes', 'seguimiento de clientes', 'equipo', 'usuarios', 'varios empleados', 'trabajo en equipo'],
-    'En la app tienes la ficha de cada cliente y lo que ha escrito, y el pack Empresa suma un CRM ligero y agenda conectada, según la configuración acordada. El pack Pyme añade herramientas de equipo y seguimiento según el alcance acordado. Pregúntanos por WhatsApp qué te encajaría.', ['precios'], ['packs', 'app', 'agenda']);
+    'En la app tienes la ficha de cada cliente (CRM) y lo que ha escrito. La ficha de clientes, importar tus clientes y la agenda van en los tres packs. El pack Pyme añade herramientas de equipo y seguimiento según el alcance acordado. Pregúntanos por WhatsApp qué te encajaría.', ['precios'], ['packs', 'app', 'agenda']);
   E('modelo', '¿Qué tecnología de IA usáis?', ['que tecnologia', 'modelo de ia', 'modelos de ia', 'gpt', 'openai', 'que ia usais', 'que inteligencia', 'tecnologia de ia'],
     'Trabajamos con modelos de IA actualizados y los adaptamos al alcance y a la información aprobada de cada proyecto. Lo importante para ti es que respondo con tus datos y tus reglas, y que lo que no sé lo paso a una persona. Pruébalo gratis en la demo.', [], ['errores', 'rgpd', 'probar']);
   E('queinfo', '¿Qué información necesitas de mi negocio?', ['que informacion', 'que necesitas', 'que necesitais', 'que datos necesitas', 'que tengo que darte', 'que debo preparar', 'preparar mi negocio', 'formulario', 'guia de atencion', 'dar mis precios', 'que tengo que dar', 'que os doy', 'que necesito darte'],
@@ -224,6 +234,7 @@
     '.apimo-r.con3d .r3d{opacity:1}.apimo-r.con3d .r2d{opacity:0}',
     '.apimo-bur{position:absolute;left:4px;bottom:calc(100% - 6px);width:max-content;max-width:min(232px,calc(100vw - 24px));padding:9px 13px;border:1px solid var(--apimo-line);border-radius:14px 14px 14px 4px;background:#0c1420;color:var(--apimo-fg);font-size:.86rem;line-height:1.3;font-weight:700;text-align:left;opacity:0;visibility:hidden;transform:translateY(6px) scale(.97);transition:opacity .3s,transform .3s,visibility .3s;pointer-events:none;box-shadow:0 8px 22px rgba(0,0,0,.4)}',
     '.apimo-bur.on{opacity:1;visibility:visible;transform:none}',
+    '#api-voz-btn.apimo-aparte,#api-voz-btn .apimo-bur.aparte,.whatsapp-float.apimo-aparte{visibility:hidden}',
     /* Robot 2D animado (respaldo sin WebGL o en equipos lentos) */
     '@media(prefers-reduced-motion:no-preference){',
     '.apimo-r .r2d{animation:apimoResp 4.4s ease-in-out infinite}',
@@ -278,7 +289,7 @@
     '#api-voz-btn[hidden]{display:none}',
     /* Holograma que proyecta Api */
     '.apimo-bur,.apimo-est{font-family:inherit}',
-    '.apimo-bur{left:22%;bottom:calc(100% - 12px);max-width:min(250px,calc(100vw - 20px));padding:10px 14px;border:1px solid rgba(57,255,20,.6);border-radius:14px;background:linear-gradient(180deg,rgba(57,255,20,.14),rgba(8,20,14,.42)),repeating-linear-gradient(0deg,rgba(57,255,20,.09) 0 1px,transparent 1px 4px);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#eaffd6;font-size:.95rem;text-shadow:0 0 8px rgba(57,255,20,.75);box-shadow:0 0 18px rgba(57,255,20,.35),inset 0 0 16px rgba(57,255,20,.14)}',
+    '.apimo-bur{left:22%;bottom:calc(100% - 12px);max-width:min(272px,calc(100vw - 20px));padding:10px 14px;border:1px solid rgba(57,255,20,.6);border-radius:14px;background:linear-gradient(180deg,rgba(57,255,20,.14),rgba(8,20,14,.42)),repeating-linear-gradient(0deg,rgba(57,255,20,.09) 0 1px,transparent 1px 4px);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#eaffd6;font-size:.8rem;text-shadow:0 0 8px rgba(57,255,20,.75);box-shadow:0 0 18px rgba(57,255,20,.35),inset 0 0 16px rgba(57,255,20,.14)}',
     '.apimo-bur::after{content:"";position:absolute;left:34px;top:100%;width:46px;height:18px;background:linear-gradient(180deg,rgba(57,255,20,.4),rgba(57,255,20,0));clip-path:polygon(0 0,100% 0,62% 100%,38% 100%)}',
     '@media(prefers-reduced-motion:no-preference){.apimo-bur.on{animation:apimoHolo 3.2s ease-in-out infinite}@keyframes apimoHolo{0%,100%{opacity:1}48%{opacity:.86}52%{opacity:.97}}}',
     /* Móvil: saludo corto en dos líneas como máximo, a la derecha del robot sin tapar el botón de WhatsApp */
@@ -287,7 +298,9 @@
     /* Api contesta en el sitio: sin ventana, sin fondo, la página sigue visible y usable */
     '#api-modo{inset:auto;left:0;bottom:70px;width:124px;display:block;background:none;overflow:visible;z-index:41}',
     '@media(min-width:900px){#api-modo{width:152px}}',
-    '#api-modo::after,.apimo-lluvia,.apimo-pie,.apimo-sub,#api-modo .apimo-bar button+button{display:none!important}',
+    '#api-modo::after,.apimo-lluvia,.apimo-pie,#api-modo .apimo-bar button+button{display:none!important}',
+    /* La respuesta escrita va entre el aviso y los botones; si es larga, se desliza dentro */
+    '#api-modo .apimo-sub{order:1;width:min(300px,calc(100vw - 20px));max-width:none;max-height:34vh;max-height:max(96px,min(34dvh,calc(100dvh - 480px)));margin:0 0 0 calc(8px - var(--apimo-izq,0px));text-align:left;font-size:.95rem;background:rgba(5,10,16,.95);color:#f8f8f6;flex:none}',
     '.apimo-centro{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:8px;padding:0;max-width:none;width:max-content;max-width:calc(100vw - 14px)}',
     '.apimo-escena{order:0;height:155px;width:124px;min-height:0;aspect-ratio:auto;flex:none}',
     '@media(min-width:900px){.apimo-escena{height:190px;width:152px}}',
@@ -300,7 +313,7 @@
     '.apimo-esc{order:3;width:min(300px,calc(100vw - 20px));margin-left:22%}',
     '.apimo-bar{position:absolute;left:100px;top:auto;bottom:14px;width:auto;padding:0;z-index:3}','@media(min-width:900px){.apimo-bar{left:124px}}',
     '.apimo-ib{width:36px;height:36px}.apimo-ib svg{width:16px;height:16px}',
-    '#api-modo.apimo-mini .apimo-est,#api-modo.apimo-mini .apimo-acc,#api-modo.apimo-mini .apimo-esc,#api-modo.apimo-mini .apimo-bar{display:none}'
+    '#api-modo.apimo-mini .apimo-est,#api-modo.apimo-mini .apimo-sub,#api-modo.apimo-mini .apimo-acc,#api-modo.apimo-mini .apimo-esc,#api-modo.apimo-mini .apimo-bar{display:none}'
   ].join('');
   var st = document.createElement('style'); st.id = 'api-voz-style'; st.textContent = css; document.head.appendChild(st);
 
@@ -407,6 +420,32 @@
     var burVista = false, burS = function () { if (!burVista && window.scrollY > window.innerHeight * 0.8) { burVista = true; window.removeEventListener('scroll', burS); burbuja(true); document.addEventListener('pointerdown', burFuera, true); burT = setTimeout(function () { burbuja(false); document.removeEventListener('pointerdown', burFuera, true); }, 3500); } };
     window.addEventListener('scroll', burS, { passive: true }); setTimeout(burS, 1200);
   }
+  /* Portada, primera pantalla: ni el robot ni el globo tapan texto o botones. Si chocarían, esperan a que se baje. */
+  var inicio = document.getElementById('inicio'), pendiente = 0;
+  function pisa(a, b) { return b.width > 2 && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top; }
+  function choca(c) {
+    for (var s = inicio; s && s.getBoundingClientRect().top < c.bottom; s = s.nextElementSibling) {
+      var w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT), g = document.createRange(), n, r, i;
+      while ((n = w.nextNode())) { if (!n.textContent.trim() || n.parentElement.closest('script,style,noscript')) continue; g.selectNodeContents(n); r = g.getClientRects(); for (i = 0; i < r.length; i++) if (pisa(c, r[i])) return true; }
+      r = s.querySelectorAll('a.button,button'); for (i = 0; i < r.length; i++) if (pisa(c, r[i].getBoundingClientRect())) return true;
+    }
+    return false;
+  }
+  function despeja() {
+    pendiente = 0;
+    var arriba = window.scrollY < window.innerHeight * 0.5, r = btn.getBoundingClientRect(), d = r.width * 0.22;
+    var robot = arriba && choca({ left: r.left + d, right: r.right - d, top: r.top, bottom: r.bottom - r.height * 0.11 });
+    btn.classList.toggle('apimo-aparte', robot);
+    bur.classList.toggle('aparte', robot || (arriba && choca(bur.getBoundingClientRect())));
+    /* el botón de WhatsApp, igual: se aparta mientras tape texto en la primera pantalla */
+    if (wa0) wa0.classList.toggle('apimo-aparte', arriba && choca(wa0.getBoundingClientRect()));
+  }
+  function pideDespeje() { if (!pendiente) pendiente = window.requestAnimationFrame(despeja); }
+  if (inicio) {
+    ['scroll', 'resize', 'load'].forEach(function (e) { window.addEventListener(e, pideDespeje, { passive: true }); });
+    if (window.ResizeObserver) new ResizeObserver(pideDespeje).observe(inicio);
+    [0, 950, 2500].forEach(function (t) { setTimeout(pideDespeje, t); });
+  }
   /* El 3D se prepara en diferido: si la página ya lo usa (index), tras idle; si no, al acercarse al lanzador */
   var paginaCon3d = !!document.querySelector('script[src*="api3d-web.js"]');
   /* En la portada el 3D (~3 MB) espera al primer gesto del visitante o, si no hace nada, a 5 s de reposo; antes se ve la foto del robot. */
@@ -432,6 +471,7 @@
       if (g && G3D[g]) gesto3d(g); else r3('habla');
       if (!reducido) bucleAmp();
     } else { detenerAmp(); r3(ESTADO3D[e] || 'reposo'); }
+    cuentaCierre();
   }
   function gesto3d(g) {
     var d = G3D[g]; if (!d) { r3('habla'); return; }
@@ -496,7 +536,7 @@
   var escena = el('div', { class: 'apimo-escena' }, [halo, toca]);
   var est = el('p', { class: 'apimo-est', role: 'status', 'aria-live': 'polite' });
   var voz = el('div', { class: 'apimo-voz', 'aria-hidden': 'true' }, [el('i', { style: '--k:.7' }), el('i', { style: '--k:1' }), el('i', { style: '--k:.85' }), el('i', { style: '--k:1' }), el('i', { style: '--k:.6' })]);
-  var sub = el('p', { class: 'apimo-sub', 'aria-live': 'polite', hidden: '' });
+  var sub = el('p', { class: 'apimo-sub', tabindex: '0', 'aria-live': 'polite', hidden: '' });
   var acc = el('div', { class: 'apimo-acc' });
   var inp = el('input', { type: 'text', 'aria-label': 'Escribe tu pregunta a Api', placeholder: 'Escribe tu pregunta…', maxlength: '200', autocomplete: 'off', enterkeyhint: 'send' });
   var esc = el('form', { class: 'apimo-esc', hidden: '' }, [inp, el('button', { type: 'submit', text: 'Enviar' })]);
@@ -599,7 +639,8 @@
     sesionAudio('playback');
     var pasos = [];
     if (token && IA_ACTIVA) pasos.push(function () { return pasoIA(token, mi, arranca, termina); });
-    if (id) pasos.push(function () { return pasoMp3(id, mi, arranca, termina); });
+    /* packs, crm y agenda: el mp3 grabado dice el texto anterior; hasta regrabarlo suena la voz de IA o la del navegador. */
+    if (id && !/^(packs|crm|agenda)$/.test(id)) pasos.push(function () { return pasoMp3(id, mi, arranca, termina); });
     pasos.push(function () { return pasoNavegador(texto, mi, arranca, termina); });
     intenta(pasos, 0);
   }
@@ -693,13 +734,14 @@
         u.onstart = function () { empezado = true; rutaVoz = 'navegador'; arranca(); ok(); };
         u.onend = function () { termina(); }; u.onerror = function () { if (!empezado) ko(); else termina(); };
         speechSynthesis.cancel(); speechSynthesis.speak(u);
-        setTimeout(function () { if (!empezado && mi === llamada) ko(); }, 1500);
+        /* Si no ha arrancado se abandona y se cancela: si sonara tarde gastaría dos veces el turno de escucha */
+        setTimeout(function () { if (!empezado && mi === llamada) { u.onstart = u.onend = u.onerror = null; speechSynthesis.cancel(); ko(); } }, 1500);
       } catch (e) { ko(); }
     });
   }
 
   /* ---------- Respuesta en pantalla: sin chat; solo botones de acción y, a petición, subtítulos ---------- */
-  var asked = {}, lastId = null, ultimoTexto = '', verTexto = false, botonesAct = [];
+  var asked = {}, lastId = null, ultimoTexto = '', verTexto = true, botonesAct = [];
   var RE_HREF = /^(https:\/\/www\.apibusiness\.app\/[A-Za-z0-9\-_\/.#?=]*|https:\/\/wa\.me\/34685758321(\?text=[A-Za-z0-9%+]*)?|\/[A-Za-z0-9\-_\/.#?=]*)$/;
   function pintaSub() { sub.textContent = ultimoTexto; sub.hidden = !(verTexto && ultimoTexto); }
   /* links: ids de L ('demo', 'wa'…) o {etiqueta, href} del Worker. Máximo 2 botones grandes, la demo primero. */
@@ -735,7 +777,7 @@
       abIA = ab;
       var pagina = /^\/[A-Za-z0-9\-_\/.]*$/.test(location.pathname) ? location.pathname : '/';
       fetch(IA_URL + '/v1/api-web', { method: 'POST', headers: { 'content-type': 'application/json' }, signal: ab ? ab.signal : undefined, credentials: 'omit', cache: 'no-store',
-        body: JSON.stringify({ pregunta: q.slice(0, 400), historial: hist.slice(-6), pagina: pagina }) })
+        body: JSON.stringify({ pregunta: q.slice(0, 400), historial: hist.slice(-6), pagina: pagina, pais: paisActual() }) })
         .then(function (r) { return r.json().then(function (j) { return { r: r, j: j }; }); })
         .then(function (x) {
           clearTimeout(t); var j = x.j;
@@ -885,20 +927,28 @@
   function siguienteTurno(sinVoz) {
     if (!abierto || pausa || !SR || micDenegado) { if (abierto && !pausa && !SR) estatus('Escríbeme tu pregunta'); return; }
     if (recogido) { cerrarModo(); return; }
-    if (!autoEscucha && !unaEscucha) { setTimeout(function () { if (estado === 'reposo' && !micro.s) dormirAudio(); }, 600); estatus('Tócame para preguntar otra cosa'); clearTimeout(ocioT); ocioT = setTimeout(function () { if (abierto && estado === 'reposo' && !micro.s) cerrarModo(); }, 12000); return; }
+    if (!autoEscucha && !unaEscucha) { setTimeout(function () { if (estado === 'reposo' && !micro.s) dormirAudio(); }, 600); estatus('Tócame para preguntar otra cosa'); return; }
     unaEscucha = false;
     clearTimeout(turnoT); turnoT = setTimeout(escuchar, sinVoz ? 700 : GUARDA_MIC_MS);
   }
 
   /* ---------- Abrir y cerrar el Modo asistente ---------- */
   var antesFoco = null, antesOverflow = '', recogido = false, ocioT = 0, scroll0 = 0;
+  /* Cuenta de cierre, en un solo sitio (la llama setEstado): abierto y en reposo, por la vía que sea, el saludo se cierra a los 12 s
+     sin actividad y una respuesta a los 60 s; tocar o escribir vuelve a contar. Con texto a medias o el micrófono abriéndose, espera. */
+  function cuentaCierre() {
+    clearTimeout(ocioT); ocioT = 0;
+    if (!abierto || estado !== 'reposo') return;
+    ocioT = setTimeout(function () { if (inp.value.trim() || (micro.s && micro.s.estado !== 'cerrando')) cuentaCierre(); else cerrarModo(); }, ultimoTexto === BY.hola.t ? 12000 : 60000);
+  }
+  ['pointerdown', 'keydown', 'input', 'wheel'].forEach(function (ev) { document.addEventListener(ev, function () { if (ocioT) cuentaCierre(); }, { capture: true, passive: true }); });
   function abrirModo() {
     desbloquear(); setSpk(true);
     abierto = true; yaAbierto = true; pausa = false; vacios = 0; micDenegado = false; unaEscucha = !ES_IOS; bur.classList.remove('on'); alinea();
     antesFoco = document.activeElement; layer.hidden = false; btn.setAttribute('aria-expanded', 'true'); btn.hidden = true;
     escena.insertBefore(robotEl, toca);
-    cargar3d(); actualizaPausa(); recogido = false; layer.classList.remove('apimo-mini'); clearTimeout(ocioT); scroll0 = window.pageYOffset;
-    esc.hidden = !!SR; acc.textContent = ''; botonesAct = []; verTexto = false; bTexto.setAttribute('aria-pressed', 'false'); bTexto.textContent = 'Ver texto';
+    cargar3d(); actualizaPausa(); recogido = false; layer.classList.remove('apimo-mini'); scroll0 = window.pageYOffset;
+    esc.hidden = !!SR; acc.textContent = ''; botonesAct = []; verTexto = true; bTexto.setAttribute('aria-pressed', 'true'); bTexto.textContent = 'Ocultar texto';
     ultimoTexto = BY.hola.t; pintaSub();
     setEstado('reposo'); estatus('Api se presenta…');
     if (!SR) estatus('Escríbeme tu pregunta');
@@ -912,12 +962,12 @@
     if (micro.s) microCortar(micro.s);
     parar(true); setEstado('reposo'); paraLluvia(); acc.textContent = ''; botonesAct = [];
     layer.hidden = true; btn.hidden = false; btn.setAttribute('aria-expanded', 'false'); btn.insertBefore(robotEl, bur);
-    clearTimeout(ocioT); recogido = false; layer.classList.remove('apimo-mini'); setTimeout(dormirAudio, 300);
+    recogido = false; layer.classList.remove('apimo-mini'); setTimeout(dormirAudio, 300);
     try { btn.focus({ preventScroll: true }); } catch (e) {}
   }
   /* Tocar a Api: interrumpe si habla o piensa y pasa a escuchar; si ya escucha, envía lo oído; en pausa, reanuda */
   function tocarApi() {
-    desbloquear(); clearTimeout(ocioT); recogido = false; layer.classList.remove('apimo-mini'); scroll0 = window.pageYOffset;
+    desbloquear(); recogido = false; layer.classList.remove('apimo-mini'); scroll0 = window.pageYOffset;
     if (estado === 'hablando' || estado === 'pensando') { pet++; if (abIA) { try { abIA.abort(); } catch (e) {} abIA = null; } parar(true); finVozT = 0; setEstado('reposo'); pausa = false; actualizaPausa(); vacios = 0; if (SR && !micDenegado) escuchar(); else estatus('Escríbeme tu pregunta'); return; }
     if (micro.s && micro.s.estado !== 'cerrando') { microSoltar(micro.s); return; }
     if (!SR || micDenegado) return;
@@ -930,7 +980,7 @@
     var w = document.querySelector('.whatsapp-float'); if (!w) return; var r = w.getBoundingClientRect(); if (!r.height) return;
     var grande = window.innerWidth >= 900, ancho = grande ? 152 : 124, alto = grande ? 190 : 155;
     var b = Math.round(window.innerHeight - r.bottom - alto * 0.112) + 'px', l = Math.round(Math.max(8, window.innerWidth - r.right) - ancho * 0.2175) + 'px';
-    btn.style.bottom = b; layer.style.bottom = b; btn.style.left = l; layer.style.left = l;
+    btn.style.bottom = b; layer.style.bottom = b; btn.style.left = l; layer.style.left = l; layer.style.setProperty('--apimo-izq', l);
   }
   alinea(); setTimeout(alinea, 600); setTimeout(alinea, 2500); window.addEventListener('load', alinea); window.addEventListener('resize', alinea);
   /* Poco invasivo: si el visitante sigue navegando (desliza la página o toca fuera), los botones y el aviso se recogen.
@@ -964,7 +1014,7 @@
   layer.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { e.stopPropagation(); cerrarModo(); return; }
     if (e.key === 'Tab') {
-      var f = Array.prototype.filter.call(layer.querySelectorAll('button,a[href],input'), function (x) { return !x.disabled && !x.closest('[hidden]') && x.offsetParent !== null; });
+      var f = Array.prototype.filter.call(layer.querySelectorAll('button,a[href],input,[tabindex="0"]'), function (x) { return !x.disabled && !x.closest('[hidden]') && x.offsetParent !== null; });
       if (!f.length) return; var p = f[0], u = f[f.length - 1];
       if (e.shiftKey && document.activeElement === p) { e.preventDefault(); u.focus(); } else if (!e.shiftKey && document.activeElement === u) { e.preventDefault(); p.focus(); }
     }

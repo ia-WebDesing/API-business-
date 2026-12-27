@@ -18,6 +18,8 @@
     if (logo) Object.assign(r.querySelector('img.rv-api').style, { position: 'absolute', left: '-31.05%', top: '-14.29%', width: '162.1%', height: '127.55%' });
     if (!b && r.dataset.frase) r.insertAdjacentHTML('beforeend', '<span class="rv-bocadillo">' + r.dataset.frase + '</span>');
   }
+  /* Misma protección que en el robot de voz; si pais.js falla, manda la página */
+  function paisActual() { var co = /\/colombia(\.html)?$/.test(location.pathname); try { return window.apiPais() === (co ? 'ES' : 'CO') ? (co ? 'ES' : 'CO') : (co ? 'CO' : 'ES'); } catch (e) { return co ? 'CO' : 'ES'; } }
   var GUIONES = {
     piensa: ['·', '··', '···', '?', '···', 'IA'],
     cuenta: ['2+3', '=5', '45€', '×12', '✓', 'IA'],
@@ -60,7 +62,7 @@
       var guion = GUIONES[r.dataset.modo];
       var espejo = r.classList.contains('rv-espejo');
       if (!guion || !r.classList.contains('rv-dentro')) { if (espejo) { visor.textContent = 'IA'; visor.classList.add('on'); } else visor.classList.remove('on'); return; }
-      var v = guion[paso++ % guion.length]; visor.textContent = v; visor.classList.toggle('on', v !== 'IA' || espejo);
+      var v = guion[paso++ % guion.length]; if (v === '45€' && paisActual() === 'CO') v = '$'; visor.textContent = v; visor.classList.toggle('on', v !== 'IA' || espejo);
     }
     r.addEventListener('mouseenter', function () { alegre = Date.now() + 1500; pinta(); });
     r._pinta = pinta;
