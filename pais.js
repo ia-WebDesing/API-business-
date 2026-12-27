@@ -59,6 +59,9 @@
     [/RGPD y asistentes de IA/g, 'Protección de datos y asistentes de IA'],
     [/la revisión antes de la ITV/g, 'la revisión técnico-mecánica'], [/\bITV\b/g, 'revisión técnico-mecánica'],
     [/\b([Pp])iso(s?)\b/g, function (_, p, s) { return (p === 'P' ? 'A' : 'a') + 'partamento' + s; }]];
+  /* «coche» es «carro»: en los sectores y en «más funciones»; solo la palabra entera, nunca dentro de una dirección */
+  var conCoche = sector || /\/mas-funciones-de-api(\.html)?$/.test(ruta);
+  var RE_COCHE = /(^|[^-\/\wÁÉÍÓÚáéíóúñ%=.])([Cc])oche(s?)(?![-\wÁÉÍÓÚáéíóúñ])/g;
   /* De vosotros a ustedes */
   var PLURAL = { 'miráis': 'miran', 'tenéis': 'tienen', 'Tenéis': 'Tienen', 'uséis': 'usen', 'Atendéis': 'Atienden', 'recomendáis': 'recomiendan', 'vuestro': 'su' };
   var RE_PLURAL = /(^|[^A-Za-záéíóúñ])(miráis|tenéis|Tenéis|uséis|Atendéis|recomendáis|vuestro)(?![A-Za-záéíóúñ])/g;
@@ -67,6 +70,7 @@
       DE_SECTOR.forEach(function (x) { t = t.replace(x[0], x[1]); });
       t = t.replace(RE_PLURAL, function (_, a, p) { return a + PLURAL[p]; });
     }
+    if (conCoche) t = t.replace(RE_COCHE, function (_, a, c, s) { return a + (c === 'C' ? 'C' : 'c') + 'arro' + s; });
     SIN_CIFRA.forEach(function (x) { t = t.replace(x[0], x[1]); });
     /* En Colombia se llaman escuelas de conducción; las direcciones (URL) no se tocan */
     t = t.replace(/(^|[^-\/\wÁÉÍÓÚáéíóúñ%=.])([Aa])utoescuela(s?)(?![-\wáéíóúñ]|\.html)/g, function (_, a, l, s) { return a + (l === 'A' ? 'E' : 'e') + 'scuela' + s + ' de conducción'; });

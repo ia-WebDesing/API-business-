@@ -49,7 +49,7 @@ Sí. Con tu autorización y un buzón conectado, puede responder y enviar correo
 
 **¿Cómo organiza citas, cambios y recordatorios?**
 
-Con el calendario conectado, autorizado y probado, ayuda a recibir solicitudes de cita, confirmar las que encajan con la disponibilidad y las reglas acordadas, gestionar cambios y cancelaciones, enviar recordatorios y ofrecer huecos que queden libres.
+Con la agenda propia, ayuda a recibir solicitudes de cita, confirmar las que encajan con la disponibilidad y las reglas acordadas, gestionar cambios y cancelaciones, enviar recordatorios y ofrecer huecos que queden libres.
 
 **¿Cómo funcionan las campañas y los avisos de promociones?**
 
@@ -502,7 +502,7 @@ Un precio así suele corresponder a una herramienta que montas tú: diseñas los
 Si tienes una clínica, un taller, un restaurante o un centro de estética, seguramente te has planteado automatizar tus mensajes para dejar de perder clientes cuando estás trabajando. Al buscar precios es fácil encontrarse con tarifas incompletas en las que el IVA, la conexión oficial o el coste por mensaje de Meta aparecen como sorpresas a final de mes. Estas son las tres opciones habituales:
 
 - **Herramientas «hazlo tú mismo» (30 € – 120 €/mes):** pagas el acceso al software, pero tú diseñas los flujos, conectas la API oficial de WhatsApp Business, redactas las respuestas y pruebas que todo funcione. Ventaja: coste inicial bajo. Inconveniente: requiere conocimientos técnicos y muchas horas de mantenimiento; el precio anunciado casi nunca incluye el IVA ni el saldo de mensajes que cobra Meta.
-- **Asistente de IA gestionado llave en mano (mensajería, 85 € – 299 €/mes):** un equipo especializado entrena la inteligencia artificial con tus tarifas, horarios y servicios, la conecta con tu calendario y la deja operativa. La implantación inicial va de 499 € a 1.290 € en solo mensajería y de 624 € a 1.690 € con llamadas (pago único por configuración, pruebas y puesta en marcha) y la suscripción mensual de solo mensajería parte de 85 €/mes (con llamadas, desde 190 €/mes), con IVA incluido y hasta 1.000 mensajes estándar de WhatsApp incluidos al mes, como en los planes de APIbusiness. Ventaja: sabes cuánto pagas cada mes, puedes usar tu número si cumple los requisitos de WhatsApp (lo comprobamos antes) y cuentas con soporte técnico y cumplimiento del RGPD europeo.
+- **Asistente de IA gestionado llave en mano (mensajería, 85 € – 299 €/mes):** un equipo especializado entrena la inteligencia artificial con tus tarifas, horarios y servicios, incluye agenda propia (conexión con Google Calendar en preparación) y la deja operativa. La implantación inicial va de 499 € a 1.290 € en solo mensajería y de 624 € a 1.690 € con llamadas (pago único por configuración, pruebas y puesta en marcha) y la suscripción mensual de solo mensajería parte de 85 €/mes (con llamadas, desde 190 €/mes), con IVA incluido y hasta 1.000 mensajes estándar de WhatsApp incluidos al mes, como en los planes de APIbusiness. Ventaja: sabes cuánto pagas cada mes, puedes usar tu número si cumple los requisitos de WhatsApp (lo comprobamos antes) y cuentas con soporte técnico y cumplimiento del RGPD europeo.
 - **Desarrollos a medida y consultoras (desde 3.000 €):** pensados para grandes empresas que necesitan conectar el chatbot con sistemas internos complejos (ERP propios, logística internacional o miles de agentes simultáneos). Para una pyme o un autónomo suele ser una inversión innecesaria.
 
 ## Qué incluyen los tres packs
@@ -867,7 +867,7 @@ Lo que tardes en reunir la información de tu negocio y revisar dos rondas de pr
 
 **¿Qué pasa si no tengo calendario digital?**
 
-El asistente puede recoger solicitudes de cita y avisarte; la confirmación automática necesita un calendario conectado, autorizado y probado.
+El asistente puede recoger solicitudes de cita y avisarte; la confirmación automática necesita la agenda propia.
 
 **¿Se activa solo?**
 
@@ -965,7 +965,7 @@ Un asistente de mensajería no es un servicio de urgencias. En la configuración
 
 ## Citas y recordatorios
 
-Con el calendario conectado, autorizado y probado, Api puede recibir solicitudes de cita, confirmar las que encajan con la disponibilidad y las reglas de la consulta, gestionar cambios y cancelaciones y enviar recordatorios.
+Con la agenda propia, Api puede recibir solicitudes de cita, confirmar las que encajan con la disponibilidad y las reglas de la consulta, gestionar cambios y cancelaciones y enviar recordatorios.
 
 - Qué tipos de visita se pueden pedir por mensaje y cuáles no.
 
@@ -1043,7 +1043,7 @@ No. Api ayuda con información administrativa aprobada. Las preguntas clínicas,
 
 **¿Puede organizar citas por WhatsApp?**
 
-Puede recibir solicitudes y coordinarse con un calendario conectado, autorizado y probado, siguiendo las reglas de la clínica.
+Puede recibir solicitudes y coordinarse con la agenda propia, siguiendo las reglas de la clínica.
 
 **¿Cómo se trata la información personal?**
 
@@ -1093,7 +1093,7 @@ Api recibe esos mensajes por WhatsApp Business y responde con la información qu
 Las funciones concretas se acuerdan contigo según el pack y las herramientas que conectes.
 
 - Contestar sobre tratamientos, duración orientativa, precios, horarios y cómo llegar, con los datos que facilites.
-- Recibir solicitudes de cita y, con el calendario conectado, autorizado y probado, confirmar las que encajan con tu disponibilidad y tus reglas.
+- Recibir solicitudes de cita y, con la agenda propia, confirmar las que encajan con tu disponibilidad y tus reglas.
 - Gestionar cambios y cancelaciones y enviar recordatorios.
 - Ofrecer huecos que queden libres a clientes que hayan aceptado recibir avisos.
 - Informar de bonos y packs de tratamientos con las condiciones que tú marques.
@@ -1157,7 +1157,7 @@ Conversación ficticia de ejemplo. Lo que Api puede hacer en tu negocio depende 
 
 ## Preguntas frecuentes
 
-Sí. Con el calendario conectado, autorizado y probado, recibe solicitudes de cita, confirma las que encajan con tu disponibilidad y tus reglas, gestiona cambios y cancelaciones y envía recordatorios.
+Sí. Con la agenda propia, recibe solicitudes de cita, confirma las que encajan con tu disponibilidad y tus reglas, gestiona cambios y cancelaciones y envía recordatorios.
 
 Informa de los bonos y packs con las condiciones y precios que tú cargues. Si hace falta una valoración profesional, deriva la consulta a tu equipo y no inventa condiciones ni resultados.
 
@@ -1194,7 +1194,7 @@ Un asistente de mensajería no es un servicio de urgencias. En la configuración
 
 ## Citas, cambios y recordatorios
 
-Con el calendario conectado, autorizado y probado, Api puede recibir solicitudes de cita, confirmar las que encajan con la disponibilidad y las reglas del centro, gestionar cambios y cancelaciones y enviar recordatorios.
+Con la agenda propia, Api puede recibir solicitudes de cita, confirmar las que encajan con la disponibilidad y las reglas del centro, gestionar cambios y cancelaciones y enviar recordatorios.
 
 - Qué tipos de visita se pueden pedir por mensaje o por voz y cuáles no.
 - Duración de cada visita y márgenes entre ellas.
@@ -1258,7 +1258,7 @@ Conversación ficticia de ejemplo. Lo que Api puede hacer en tu negocio depende 
 
 No. Api se limita a la gestión administrativa. Cualquier pregunta clínica, de síntomas o de tratamiento se deriva al equipo profesional del centro.
 
-Sí. Con el calendario conectado, autorizado y probado, recibe solicitudes, confirma las que encajan con la disponibilidad y las reglas del centro, gestiona cambios y cancelaciones y envía recordatorios.
+Sí. Con la agenda propia, recibe solicitudes, confirma las que encajan con la disponibilidad y las reglas del centro, gestiona cambios y cancelaciones y envía recordatorios.
 
 Se usan los mínimos necesarios y solo para la gestión administrativa de la cita, los recordatorios y la derivación al equipo. La configuración define qué información se utiliza, con qué permisos y para qué, bajo contrato de Encargado del Tratamiento conforme al RGPD.
 
@@ -1395,7 +1395,7 @@ Si la solicitud está incompleta, es especial o necesita ver el coche, no se inv
 
 ## Citas, avisos y seguimiento
 
-Con un calendario conectado, autorizado y probado, Api puede recibir solicitudes de cita, confirmar las que encajan con tus reglas, gestionar cambios y enviar recordatorios. También reúne en un resumen las solicitudes, presupuestos y tareas pendientes, con la frecuencia que acordemos.
+Con la agenda propia, Api puede recibir solicitudes de cita, confirmar las que encajan con tus reglas, gestionar cambios y enviar recordatorios. También reúne en un resumen las solicitudes, presupuestos y tareas pendientes, con la frecuencia que acordemos.
 
 La conexión con el programa de gestión del taller no se da por hecha: revisamos el programa, los accesos y las opciones disponibles antes de confirmarla. Sin esa conexión, Api no sabe en qué estado está una reparación y lo deriva a una persona.
 
@@ -1598,7 +1598,7 @@ Sí, con tus tarifas reales y las reglas que marques. Las solicitudes incompleta
 
 **¿Puede ayudar a organizar las citas?**
 
-Sí. Recibe solicitudes y, con el calendario conectado, autorizado y probado, ayuda a coordinarlas según tus reglas.
+Sí. Recibe solicitudes y, con la agenda propia, ayuda a coordinarlas según tus reglas.
 
 **¿Puedo conservar mi número de WhatsApp?**
 
@@ -1651,7 +1651,7 @@ Un asistente de mensajería no es un servicio de urgencias. Conviene dejar por e
 
 ## Citas y recordatorios
 
-Con el calendario conectado, autorizado y probado, Api puede recibir solicitudes de cita, confirmar las que encajan con la disponibilidad y las reglas de la clínica, gestionar cambios y cancelaciones y enviar recordatorios.
+Con la agenda propia, Api puede recibir solicitudes de cita, confirmar las que encajan con la disponibilidad y las reglas de la clínica, gestionar cambios y cancelaciones y enviar recordatorios.
 
 - Qué tipos de visita se pueden pedir por mensaje (primera visita, revisión, vacunación) y cuáles se piden por teléfono.
 
@@ -1721,7 +1721,7 @@ No. Api ayuda con información administrativa aprobada. Los síntomas, diagnóst
 
 **¿Puede organizar citas por WhatsApp?**
 
-Puede recibir solicitudes y coordinarse con un calendario conectado, autorizado y probado, siguiendo las reglas de la clínica.
+Puede recibir solicitudes y coordinarse con la agenda propia, siguiendo las reglas de la clínica.
 
 **¿El tutor sabe que habla con una IA?**
 
@@ -1780,7 +1780,7 @@ Api contesta con los datos que la agencia le facilita de cada inmueble. Si un da
 
 ## Solicitudes de visita
 
-Con el calendario conectado, autorizado y probado, Api puede recoger la solicitud de visita, proponer las franjas que el agente haya dejado libres, confirmar las que encajan y avisar al agente. Los cambios y las cancelaciones siguen las mismas reglas.
+Con la agenda propia, Api puede recoger la solicitud de visita, proponer las franjas que el agente haya dejado libres, confirmar las que encajan y avisar al agente. Los cambios y las cancelaciones siguen las mismas reglas.
 
 ## Datos personales de quien pregunta
 
@@ -1834,7 +1834,7 @@ No. Solo comunica los datos que la agencia haya aprobado para cada inmueble. Las
 
 **¿Puede organizar visitas por WhatsApp?**
 
-Puede recoger solicitudes y coordinarse con un calendario conectado, autorizado y probado, con las franjas que deje libres el agente.
+Puede recoger solicitudes y coordinarse con la agenda propia, con las franjas que deje libres el agente.
 
 **¿Qué hace si no tiene un dato del inmueble?**
 
@@ -1885,7 +1885,7 @@ Api no valora lesiones, no recomienda ejercicios para un problema físico, no da
 
 ## Sesiones, clases de prueba y recordatorios
 
-Con el calendario conectado, autorizado y probado, Api puede recibir solicitudes de sesión o de clase de prueba, confirmar las que encajan con tu agenda, gestionar cambios y cancelaciones y enviar recordatorios.
+Con la agenda propia, Api puede recibir solicitudes de sesión o de clase de prueba, confirmar las que encajan con tu agenda, gestionar cambios y cancelaciones y enviar recordatorios.
 
 - Qué sesiones o clases se pueden pedir por mensaje.
 
@@ -1949,7 +1949,7 @@ No. Api no da consejo de salud, de lesiones ni de alimentación. Esas consultas 
 
 **¿Puede gestionar reservas de clases o sesiones?**
 
-Puede recoger solicitudes y coordinarse con un calendario conectado, autorizado y probado, siguiendo tus reglas de cancelación y aforo.
+Puede recoger solicitudes y coordinarse con la agenda propia, siguiendo tus reglas de cancelación y aforo.
 
 **¿Puede informar de tarifas y bonos?**
 
@@ -2553,7 +2553,7 @@ Api puede contestar por WhatsApp Business lo que la autoescuela haya aprobado y 
 
 Clases prácticas: reservar y cambiar
 
-Con el calendario conectado, autorizado y probado, Api puede recoger la petición de una clase práctica, proponer las franjas que el equipo haya dejado libres, confirmar la que encaja y avisar a la autoescuela. Los cambios y las cancelaciones siguen las mismas reglas. Si no hay hueco, puede apuntar al alumno en una lista de espera.
+Con la agenda propia, Api puede recoger la petición de una clase práctica, proponer las franjas que el equipo haya dejado libres, confirmar la que encaja y avisar a la autoescuela. Los cambios y las cancelaciones siguen las mismas reglas. Si no hay hueco, puede apuntar al alumno en una lista de espera.
 
 Qué responde y qué no
 
@@ -2625,7 +2625,7 @@ No. Solo comunica los precios, requisitos y condiciones que la autoescuela haya 
 
 ¿Puede reservar y cambiar clases prácticas por WhatsApp?
 
-Puede recoger la petición y coordinarse con un calendario conectado, autorizado y probado, con las franjas que deje libres la autoescuela. Los cambios y las cancelaciones siguen las mismas reglas.
+Puede recoger la petición y coordinarse con la agenda propia, con las franjas que deje libres la autoescuela. Los cambios y las cancelaciones siguen las mismas reglas.
 
 ¿Avisa de las clases y de los exámenes?
 
