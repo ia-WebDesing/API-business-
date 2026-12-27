@@ -135,7 +135,7 @@
   E('peluq', '¿Sirve para peluquerías y estética?', ['peluqueria', 'peluquerias', 'estetica', 'centro de estetica', 'barberia', 'barbero', 'peluquero', 'masajes', 'belleza', 'tratamientos', 'esteticista', 'salon'],
     'Sí. Con su agenda propia, recibe solicitudes de cita por WhatsApp, confirma las que encajan con su disponibilidad, gestiona cambios y cancelaciones, envía recordatorios y ofrece huecos libres. Las dudas sobre tratamientos que necesitan valoración profesional las pasa a una persona del centro. Pruebe la demo gratis o escríbanos por WhatsApp.', ['peluq'], ['agenda', 'talleres', 'precio']);
   E('talleres', '¿Sirve para talleres mecánicos?', ['taller', 'talleres', 'mecanico', 'mecanicos', 'coche', 'coches', 'reparacion', 'reparaciones', 'itv', 'vehiculo', 'vehiculos', 'cambio de aceite', 'neumaticos'],
-    'Sí. Atiendo las consultas del cliente, recojo los datos del vehículo (matrícula o marca y modelo, kilómetros y síntoma) y preparo y envío presupuestos con las tarifas reales que apruebe el taller. Si la solicitud está incompleta o necesita ver el coche, no me invento una cifra: lo paso al equipo. Pruébalo gratis o escríbenos por WhatsApp.', ['taller'], ['presupuestos', 'bici', 'tel']);
+    'Sí. Atiendo las consultas del cliente, recojo los datos del vehículo (matrícula o marca y modelo, kilómetros y síntoma) y preparo y envío presupuestos con las tarifas reales que apruebe el taller. Si la solicitud está incompleta o necesita ver el carro, no me invento una cifra: lo paso al equipo. Pruébalo gratis o escríbenos por WhatsApp.', ['taller'], ['presupuestos', 'bici', 'tel']);
   E('bici', '¿Y talleres de bicicletas y patinetes?', ['bicicleta', 'bicicletas', 'bici', 'bicis', 'patinete', 'patinetes', 'bicicleteria'],
     'También: atiendo consultas, organizo citas y preparo y envío presupuestos para talleres de bicicletas y patinetes. Si la consulta requiere valoración, la derivo a una persona del taller. También atiendo por teléfono las consultas sobre reparaciones y plazos. Pruébalo gratis o escríbenos por WhatsApp.', ['bici'], ['presupuestos', 'tel', 'talleres']);
   E('clinica', '¿Sirve para clínicas y consultas?', ['clinica', 'clinicas', 'consulta medica', 'medico', 'dentista', 'dental', 'doctor', 'salud', 'terapia', 'terapias', 'fisioterapia', 'farmacia', 'farmacias', 'paciente', 'pacientes', 'fisioterapeuta', 'psicologo', 'psicologa', 'nutricionista', 'podologo', 'osteopata', 'logopeda', 'terapeuta', 'diagnostico', 'consejo medico'],
@@ -641,8 +641,8 @@
     var pasos = [];
     if (token && IA_ACTIVA) pasos.push(function () { return trozos ? pasoTrozos(trozos, mi, arranca, termina) : pasoIA(token, texto, mi, arranca, termina); });
     /* Los mp3 grabados dicen euros y «Independiente»: no valen para una respuesta en pesos o de independientes */
-    /* packs, crm y agenda: el mp3 grabado dice el texto anterior. */
-    if (id && !/^(packs|crm|agenda|calendar|peluq)$/.test(id) && !/\$|pesos|COP|ndependiente/i.test(texto)) pasos.push(function () { return pasoMp3(id, mi, arranca, termina, corte); });
+    /* packs, crm, agenda, calendar, peluq y talleres: el mp3 grabado dice el texto anterior. */
+    if (id && !/^(packs|crm|agenda|calendar|peluq|talleres)$/.test(id) && !/\$|pesos|COP|ndependiente/i.test(texto)) pasos.push(function () { return pasoMp3(id, mi, arranca, termina, corte); });
     pasos.push(function () { return pasoNavegador(texto, mi, arranca, termina); });
     intenta(pasos, 0);
   }

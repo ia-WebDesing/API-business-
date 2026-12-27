@@ -5,7 +5,7 @@
 ## Qué ofrece
 - Atención de consultas por WhatsApp Business, Telegram y correo; otros canales, como Instagram y Facebook, dependen del plan y de la configuración acordada.
 - Respuestas basadas en la información, los servicios, las tarifas y el tono facilitados por cada negocio.
-- Organización de solicitudes de cita, cambios y cancelaciones, y recordatorios cuando el calendario y los permisos correspondientes están conectados y probados.
+- Organización de solicitudes de cita, cambios y cancelaciones, y recordatorios con la agenda de Api, una vez probada.
 - Preparación y envío de presupuestos con las tarifas y reglas aprobadas por el negocio, basadas en la información inicial y las actualizaciones que facilita.
 - Comprensión y resumen de notas de voz, y atención en el idioma del cliente cuando la configuración lo permite.
 - Resúmenes de actividad y derivación a una persona cuando falta información o se necesita criterio profesional.
@@ -30,7 +30,7 @@
 - Precios con IVA incluido.
 
 ## Privacidad y funcionamiento
-- Las conexiones a calendarios, correo y otras herramientas se acuerdan con cada negocio y requieren los permisos correspondientes.
+- Las conexiones a correo y otras herramientas se acuerdan con cada negocio y requieren los permisos correspondientes.
 - Api informa al cliente de que está interactuando con un asistente de IA y deriva la conversación a una persona cuando se solicita o hace falta.
 - El alcance, las conexiones y los costes externos aplicables se explican antes de iniciar el servicio.
 

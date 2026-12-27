@@ -31,7 +31,7 @@ Atiende consultas por WhatsApp, Telegram y correo; puede explicar servicios, pre
 
 **¿Sirve para un centro de estética?**
 
-Sí. Con tu calendario conectado, recibe solicitudes de cita por WhatsApp, confirma las que encajan con tu disponibilidad, gestiona cambios y cancelaciones, envía recordatorios y ofrece los huecos libres. Las consultas sobre tratamientos que requieren valoración profesional se derivan a una persona.
+Sí. Con su agenda, recibe solicitudes de cita por WhatsApp, confirma las que encajan con tu disponibilidad, gestiona cambios y cancelaciones, envía recordatorios y ofrece los huecos libres. Las consultas sobre tratamientos que requieren valoración profesional se derivan a una persona.
 
 **¿Qué incluyen los resúmenes y con qué frecuencia llegan?**
 
@@ -214,7 +214,7 @@ Suele empezar a tener sentido cuando se juntan varias de estas situaciones.
 
 - Quieres respuestas que usen tus precios y servicios, no un texto fijo.
 
-- Quieres que las solicitudes de cita se cotejen con tu calendario.
+- Quieres que las solicitudes de cita se cotejen con la agenda de Api.
 
 - Varias personas tienen que ver y repartirse las conversaciones.
 
@@ -293,7 +293,7 @@ Con la información aprobada y las conexiones acordadas:
 
 - Preguntas sobre servicios, precios, horarios y condiciones.
 
-- Solicitudes de cita, cambios, cancelaciones y recordatorios con el calendario conectado.
+- Solicitudes de cita, cambios, cancelaciones y recordatorios con la agenda de Api.
 
 - Preparación y envío de presupuestos con tus tarifas.
 
@@ -372,11 +372,11 @@ Fuente: https://www.apibusiness.app/como-automatizar-citas-por-whatsapp.html
 
 # Cómo automatizar citas por WhatsApp, paso a paso
 
-Necesitas WhatsApp por la API oficial, un asistente, un calendario conectado y reglas claras. Estos son los cinco pasos, en el orden que evita fallos.
+Necesitas WhatsApp por la API oficial, un asistente, la agenda de Api y reglas claras. Estos son los cinco pasos, en el orden que evita fallos.
 
 ## Las cuatro piezas que hacen falta
 
-Para que una cita se pida y quede apuntada sin que tú intervengas hacen falta cuatro cosas: un canal que reciba el mensaje, en este caso WhatsApp mediante su API oficial; un asistente que entienda lo que pide el cliente; un calendario conectado donde mirar la disponibilidad; y unas reglas claras que digan qué se puede confirmar y qué no.
+Para que una cita se pida y quede apuntada sin que tú intervengas hacen falta cuatro cosas: un canal que reciba el mensaje, en este caso WhatsApp mediante su API oficial; un asistente que entienda lo que pide el cliente; la agenda de Api donde mirar la disponibilidad; y unas reglas claras que digan qué se puede confirmar y qué no.
 
 Si falta alguna, no es una automatización: es un formulario que alguien tendrá que revisar a mano.
 
@@ -515,7 +515,7 @@ La base es común y las diferencias están en el volumen, los usuarios y el sopo
 
 - Preparación y envío de presupuestos con tus tarifas.
 
-- Citas y recordatorios, con el calendario conectado y probado contigo.
+- Citas y recordatorios, con la agenda de Api, probada contigo.
 
 - Enlaces de pago, si se acuerdan.
 
@@ -633,7 +633,7 @@ Según el pack, las conexiones y el alcance acordado:
 
 - Preparar y enviar presupuestos con las tarifas y reglas aprobadas.
 
-- Recibir solicitudes de cita y gestionar cambios, cancelaciones y recordatorios con el calendario conectado y probado.
+- Recibir solicitudes de cita y gestionar cambios, cancelaciones y recordatorios con la agenda de Api ya probada.
 
 - Entender notas de voz, resumirlas y responder en el idioma del cliente cuando la configuración lo permite.
 
@@ -839,7 +839,7 @@ El asistente solo puede contestar con lo que le des. Reúne, aunque sea en un do
 
 ## 4. Cómo gestionas hoy las citas
 
-Si usas un calendario, apunta cuál, quién lo mantiene y qué reglas sigues: duración de cada servicio, margen entre citas, antelación mínima. La conexión con el calendario se acuerda y se prueba antes de confirmarla; hasta entonces el asistente solo recoge solicitudes.
+Si usas un calendario, apunta cuál, quién lo mantiene y qué reglas sigues: duración de cada servicio, margen entre citas, antelación mínima. La agenda de Api se configura con esas reglas y se prueba antes de confirmar citas; hasta entonces el asistente solo recoge solicitudes.
 
 ## 5. Quién recibe lo que el asistente deriva
 
@@ -1107,7 +1107,7 @@ Tampoco inventa precios ni disponibilidad. Cuando falta un dato, lo dice y te av
 
 ## Cancelaciones y huecos libres
 
-Una cancelación de última hora suele quedarse sin cubrir porque nadie tiene tiempo de escribir a la lista de espera. Con el calendario conectado, Api puede avisar a las personas interesadas que hayan dado su consentimiento y coger la primera respuesta que encaje con tus reglas. Api avisa al momento a los clientes de tu lista de espera que lo hayan aceptado, para que el hueco se pueda volver a ocupar. Solo avisa si puede escribirle; si no puede, avisa a tu equipo.
+Una cancelación de última hora suele quedarse sin cubrir porque nadie tiene tiempo de escribir a la lista de espera. Con su agenda, Api puede avisar a las personas interesadas que hayan dado su consentimiento y coger la primera respuesta que encaje con tus reglas. Api avisa al momento a los clientes de tu lista de espera que lo hayan aceptado, para que el hueco se pueda volver a ocupar. Solo avisa si puede escribirle; si no puede, avisa a tu equipo.
 
 ## Bonos y packs de tratamientos
 
@@ -1530,7 +1530,7 @@ Api prepara y envía presupuestos con tus tarifas y reglas, facilitadas en el fo
 
 ## Citas y temporada alta
 
-Con un calendario conectado y autorizado, Api puede ayudar a coordinar solicitudes de cita según tu forma de trabajar, gestionar cambios y enviar recordatorios. En primavera y verano, cuando todo el mundo saca la bici a la vez, tener las solicitudes ordenadas evita que alguna se pierda entre mensajes.
+Con su agenda, Api puede ayudar a coordinar solicitudes de cita según tu forma de trabajar, gestionar cambios y enviar recordatorios. En primavera y verano, cuando todo el mundo saca la bici a la vez, tener las solicitudes ordenadas evita que alguna se pierda entre mensajes.
 
 También puede preparar resúmenes con las solicitudes, presupuestos y tareas pendientes, con la frecuencia que acordemos.
 
