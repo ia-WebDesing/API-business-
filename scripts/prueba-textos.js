@@ -27,7 +27,7 @@ for (const f of ['index.html', 'colombia.html']) {
   const s = lee(f);
   for (const id of ['seguridad', 'confianza-meta', 'sin-24-horas', 'hace-por-ti']) if (s.split(`id="${id}"`).length !== 2) mal.push(`${f}: falta el bloque #${id}`);
   for (const t of ['Los datos de tus clientes, protegidos', 'Copias de seguridad cifradas', 'Conexión cifrada', 'protocolo Signal', 'Claves de tus conexiones guardadas cifradas',
-    'Cada negocio ve solo sus datos', 'No vendemos tus datos', 'Tu número de toda la vida, sin jugártela', 'En preparación', 'No dependes de las 24 horas', 'Lo que hace por ti']) if (!s.includes(t)) mal.push(`${f}: falta «${t}»`);
+    'Cada negocio ve solo sus datos', 'No vendemos tus datos', 'Tu número de toda la vida, sin jugártela', 'Tu móvil y Api, a la vez', 'No dependes de las 24 horas', 'Lo que hace por ti']) if (!s.includes(t)) mal.push(`${f}: falta «${t}»`);
 }
 console.log(mal.length ? 'FALLO\n  ' + mal.join('\n  ') : `BIEN  ${paginas.length} páginas sin frases retiradas y las dos portadas con sus bloques`);
 process.exit(mal.length ? 1 : 0);

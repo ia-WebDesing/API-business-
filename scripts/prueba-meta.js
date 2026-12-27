@@ -44,7 +44,7 @@ prueba('bloque «Qué ganas tú» en las dos portadas, con el sello publicado in
     const s = n.p.locator('#confianza-meta');
     ok(await s.count() === 1, pais + ': la sección no es única');
     ok(await s.locator('h3').textContent() === 'Qué ganas tú', pais + ': falta el título');
-    ok(JSON.stringify(await s.locator('li strong').allTextContents()) === JSON.stringify(['Conexión oficial', 'Empresa comprobada', 'Tu móvil y Api, a la vezEn preparación']), pais + ': tarjetas');
+    ok(JSON.stringify(await s.locator('li strong').allTextContents()) === JSON.stringify(['Conexión oficial', 'Empresa comprobada', 'Tu móvil y Api, a la vez']), pais + ': tarjetas');
     ok(JSON.stringify(await s.locator('thead th[scope="col"]').allTextContents()) === JSON.stringify(['En qué cambia', 'Conexión oficial', 'Aplicación no oficial']), pais + ': columnas');
     ok(await s.locator('tbody th[scope="row"]').count() === 3 && await s.locator('caption').isVisible(), pais + ': tabla sin cabeceras de fila o título');
     ok(await n.p.locator('.meta-sello img[src$="meta-developers.webp"]').count() === 1 && /Negocio verificado por Meta/.test(await n.p.locator('.meta-sello').textContent()), pais + ': el sello cambió');

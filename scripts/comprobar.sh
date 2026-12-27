@@ -128,6 +128,12 @@ for f in ficheros:
             if not os.path.exists(dest) and not os.path.exists(dest + ".html"):
                 rojo(f"{f}: enlace interno roto {u}")
 
+# 6) Nada de avisos «en preparación», «próximamente» y similares en lo publicado (Kamilo, 27/12)
+AVISOS = re.compile(r"en preparaci[oó]n|pr[oó]ximamente|muy pronto|en desarrollo|en construcci[oó]n|estamos trabajando|por conectar|coming soon|todav[ií]a no:|(todav[ií]a|a[uú]n) no( est[aá]n?)? disponible", re.I)
+for f in ficheros:
+    m = AVISOS.search(html.unescape(leer(f)))
+    if m: rojo(f"{f}: aviso de producto sin terminar «{m.group(0)}»")
+
 # 5) Voz de Api en el navegador (trozos, cortes, memoria de audio, Colombia)
 import shutil, subprocess
 if shutil.which("node"):

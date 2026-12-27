@@ -79,7 +79,7 @@ Sí. En la web puedes abrir una demo gratuita con el nombre de tu negocio para v
 
 **¿Qué herramientas se pueden conectar?**
 
-Revisamos la compatibilidad, los accesos y los permisos antes de incluir cada herramienta. Podemos valorar correo y otras plataformas que use tu negocio (la conexión con Google Calendar está en preparación); te explicamos cualquier coste externo antes de contratar.
+Revisamos la compatibilidad, los accesos y los permisos antes de incluir cada herramienta. Podemos valorar correo y otras plataformas que use tu negocio (la agenda de Api se conecta con Google Calendar); te explicamos cualquier coste externo antes de contratar.
 
 **¿Cómo se protege la información?**
 
@@ -139,7 +139,7 @@ Sí. Es nuestro objetivo. En la oficina usamos procesos automatizados de anális
 
 **¿Se puede conectar Api con Google Calendar?**
 
-Todavía no: la conexión con Google Calendar está en preparación. La agenda propia de Api va incluida en los tres packs; la disponibilidad y las reglas de uso se confirman antes de iniciar el servicio. La ficha de clientes (CRM) y la importación de clientes también están incluidas en los tres packs.
+Sí: la agenda propia de Api, con citas, cambios y recordatorios, va incluida en los tres packs y se conecta con Google Calendar; la disponibilidad y las reglas de uso se confirman antes de iniciar el servicio. La ficha de clientes (CRM) y la importación de clientes también están incluidas en los tres packs.
 
 **¿El asistente de IA sirve para clínicas, centros de estética y talleres mecánicos?**
 
@@ -400,7 +400,7 @@ Es el paso que más fallos evita. Responde por escrito a estas preguntas.
 
 El asistente solo puede ofrecer huecos fiables si el calendario es fiable. Todo debe estar en él: citas que entran por teléfono, vacaciones, festivos, descansos y bloqueos. Si apuntas algunas citas en una libreta, aparecerán huecos que en realidad están ocupados.
 
-Api trae su propia agenda; la conexión con Google Calendar está en preparación.
+Api trae su propia agenda y se conecta con Google Calendar.
 
 ## Paso 3: define la conversación
 
@@ -420,7 +420,7 @@ Los más frecuentes son dar por buena una cita sin comprobar el calendario, no a
 
 ## Cuánto cuesta hacerlo con Api
 
-La agenda propia con citas, cambios y recordatorios (conexión con Google Calendar en preparación), la ficha de clientes (CRM) y la importación de clientes están incluidas en los tres planes, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras)), solo llamadas 105 €/mes (250 €; 1.510 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (790 €; 2.698 €), solo llamadas 215 €/mes (550 €; 3.130 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (1.290 €; 4.878 €), solo llamadas 345 €/mes (800 €; 4.940 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Las opciones con llamadas incluyen 500 minutos al mes en Autónomo, 1.000 en Empresa y 1.600 en Pyme. IVA incluido y sin permanencia. Te lo entregamos funcionando. Tú no instalas nada. Si usas otro programa de reservas, revisamos si se puede conectar antes de prometerlo.
+La agenda propia con citas, cambios y recordatorios (y se conecta con Google Calendar), la ficha de clientes (CRM) y la importación de clientes están incluidas en los tres planes, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras)), solo llamadas 105 €/mes (250 €; 1.510 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (790 €; 2.698 €), solo llamadas 215 €/mes (550 €; 3.130 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (1.290 €; 4.878 €), solo llamadas 345 €/mes (800 €; 4.940 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Las opciones con llamadas incluyen 500 minutos al mes en Autónomo, 1.000 en Empresa y 1.600 en Pyme. IVA incluido y sin permanencia. Te lo entregamos funcionando. Tú no instalas nada. Si usas otro programa de reservas, revisamos si se puede conectar antes de prometerlo.
 
 ## Ejemplo de conversación
 
@@ -442,7 +442,7 @@ Api puede recibir solicitudes por WhatsApp y gestionar en su agenda propia la di
 
 **¿Tengo que cambiar de calendario?**
 
-Api trae su propia agenda. La conexión con Google Calendar está en preparación; si usas otra herramienta, revisamos las opciones antes de confirmar nada.
+Api trae su propia agenda y se conecta con Google Calendar; si usas otra herramienta, revisamos las opciones antes de confirmar nada.
 
 **¿Puede equivocarse y duplicar una cita?**
 
@@ -502,7 +502,7 @@ Un precio así suele corresponder a una herramienta que montas tú: diseñas los
 Si tienes una clínica, un taller, un restaurante o un centro de estética, seguramente te has planteado automatizar tus mensajes para dejar de perder clientes cuando estás trabajando. Al buscar precios es fácil encontrarse con tarifas incompletas en las que el IVA, la conexión oficial o el coste por mensaje de Meta aparecen como sorpresas a final de mes. Estas son las tres opciones habituales:
 
 - **Herramientas «hazlo tú mismo» (30 € – 120 €/mes):** pagas el acceso al software, pero tú diseñas los flujos, conectas la API oficial de WhatsApp Business, redactas las respuestas y pruebas que todo funcione. Ventaja: coste inicial bajo. Inconveniente: requiere conocimientos técnicos y muchas horas de mantenimiento; el precio anunciado casi nunca incluye el IVA ni el saldo de mensajes que cobra Meta.
-- **Asistente de IA gestionado llave en mano (mensajería, 85 € – 299 €/mes):** un equipo especializado entrena la inteligencia artificial con tus tarifas, horarios y servicios, incluye agenda propia (conexión con Google Calendar en preparación) y la deja operativa. La implantación inicial va de 499 € a 1.290 € en solo mensajería y de 624 € a 1.690 € con llamadas (pago único por configuración, pruebas y puesta en marcha) y la suscripción mensual de solo mensajería parte de 85 €/mes (con llamadas, desde 190 €/mes), con IVA incluido y hasta 1.000 mensajes estándar de WhatsApp incluidos al mes, como en los planes de APIbusiness. Ventaja: sabes cuánto pagas cada mes, puedes usar tu número si cumple los requisitos de WhatsApp (lo comprobamos antes) y cuentas con soporte técnico y cumplimiento del RGPD europeo.
+- **Asistente de IA gestionado llave en mano (mensajería, 85 € – 299 €/mes):** un equipo especializado entrena la inteligencia artificial con tus tarifas, horarios y servicios, incluye agenda propia, que se conecta con Google Calendar, y la deja operativa. La implantación inicial va de 499 € a 1.290 € en solo mensajería y de 624 € a 1.690 € con llamadas (pago único por configuración, pruebas y puesta en marcha) y la suscripción mensual de solo mensajería parte de 85 €/mes (con llamadas, desde 190 €/mes), con IVA incluido y hasta 1.000 mensajes estándar de WhatsApp incluidos al mes, como en los planes de APIbusiness. Ventaja: sabes cuánto pagas cada mes, puedes usar tu número si cumple los requisitos de WhatsApp (lo comprobamos antes) y cuentas con soporte técnico y cumplimiento del RGPD europeo.
 - **Desarrollos a medida y consultoras (desde 3.000 €):** pensados para grandes empresas que necesitan conectar el chatbot con sistemas internos complejos (ERP propios, logística internacional o miles de agentes simultáneos). Para una pyme o un autónomo suele ser una inversión innecesaria.
 
 ## Qué incluyen los tres packs
@@ -529,7 +529,7 @@ Empresa es para equipos pequeños: hasta 1.500 mensajes, hasta tres usuarios, re
 
 Pyme está pensado para equipos más grandes: hasta 2.000 mensajes, hasta cinco usuarios de atención, atención prioritaria y herramientas de equipo según el alcance.
 
-Los tres packs incluyen agenda propia con citas, cambios y recordatorios (conexión con Google Calendar en preparación), ficha de clientes (CRM) e importación de tus clientes.
+Los tres packs incluyen agenda propia con citas, cambios y recordatorios (y se conecta con Google Calendar), ficha de clientes (CRM) e importación de tus clientes.
 
 ## Cómo se cuentan los mensajes
 
@@ -1011,7 +1011,7 @@ No necesitas saber de tecnología. Nos cuentas cómo trabajas y montamos el asis
 
 ## Qué pack encaja con tu negocio
 
-Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda propia con citas, cambios y recordatorios (conexión con Google Calendar en preparación), ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
+Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda propia con citas, cambios y recordatorios (y se conecta con Google Calendar), ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
 
 - Autónomo: para quien atiende personalmente a sus clientes. Un usuario de atención y respuesta de soporte en un máximo de 24 horas.
 
@@ -1133,7 +1133,7 @@ No necesitas saber de tecnología. Nos cuentas cómo trabajas y montamos el asis
 
 ## Qué pack encaja con tu negocio
 
-Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda propia con citas, cambios y recordatorios (conexión con Google Calendar en preparación), ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
+Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda propia con citas, cambios y recordatorios (y se conecta con Google Calendar), ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
 
 - Autónomo: para quien atiende personalmente a sus clientes. Un usuario de atención y respuesta de soporte en un máximo de 24 horas.
 - Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas.
@@ -1232,7 +1232,7 @@ No necesitas saber de tecnología. Nos cuentas cómo trabajas y montamos el asis
 
 ## Qué pack encaja con tu negocio
 
-Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda propia con citas, cambios y recordatorios (conexión con Google Calendar en preparación), ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
+Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda propia con citas, cambios y recordatorios (y se conecta con Google Calendar), ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
 
 - Autónomo: para quien atiende personalmente a sus clientes. Un usuario de atención y respuesta de soporte en un máximo de 24 horas.
 - Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas.
@@ -1326,7 +1326,7 @@ No necesitas saber de tecnología. Nos cuentas cómo trabajas y montamos el asis
 
 ## Qué pack encaja con tu negocio
 
-Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda propia con citas, cambios y recordatorios (conexión con Google Calendar en preparación), ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
+Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda propia con citas, cambios y recordatorios (y se conecta con Google Calendar), ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
 
 - Autónomo: para quien atiende personalmente a sus clientes. Un usuario de atención y respuesta de soporte en un máximo de 24 horas.
 - Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas.
@@ -1427,7 +1427,7 @@ No necesitas saber de tecnología. Nos cuentas cómo trabajas y montamos el asis
 
 ## Qué pack encaja con tu negocio
 
-Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda propia con citas, cambios y recordatorios (conexión con Google Calendar en preparación), ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
+Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda propia con citas, cambios y recordatorios (y se conecta con Google Calendar), ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
 
 - Autónomo: para quien atiende personalmente a sus clientes. Un usuario de atención y respuesta de soporte en un máximo de 24 horas.
 
@@ -1566,7 +1566,7 @@ No necesitas saber de tecnología. Nos cuentas cómo trabajas y montamos el asis
 
 ## Qué pack encaja con tu negocio
 
-Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda propia con citas, cambios y recordatorios (conexión con Google Calendar en preparación), ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
+Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda propia con citas, cambios y recordatorios (y se conecta con Google Calendar), ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
 
 - Autónomo: para quien atiende personalmente a sus clientes. Un usuario de atención y respuesta de soporte en un máximo de 24 horas.
 
@@ -1689,7 +1689,7 @@ No necesitas saber de tecnología. Nos cuentas cómo trabajas y montamos el asis
 
 ## Qué pack encaja con tu negocio
 
-Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda propia con citas, cambios y recordatorios (conexión con Google Calendar en preparación), ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
+Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda propia con citas, cambios y recordatorios (y se conecta con Google Calendar), ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
 
 - Autónomo: para quien atiende personalmente a sus clientes. Un usuario de atención y respuesta de soporte en un máximo de 24 horas.
 
@@ -1806,7 +1806,7 @@ No necesitas saber de tecnología. Nos cuentas cómo trabajas y montamos el asis
 
 ## Qué pack encaja con tu negocio
 
-Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda propia con citas, cambios y recordatorios (conexión con Google Calendar en preparación), ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
+Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda propia con citas, cambios y recordatorios (y se conecta con Google Calendar), ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
 
 - Autónomo: para quien atiende personalmente a sus clientes. Un usuario de atención y respuesta de soporte en un máximo de 24 horas.
 
@@ -1921,7 +1921,7 @@ No necesitas saber de tecnología. Nos cuentas cómo trabajas y montamos el asis
 
 ## Qué pack encaja con tu negocio
 
-Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda propia con citas, cambios y recordatorios (conexión con Google Calendar en preparación), ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
+Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda propia con citas, cambios y recordatorios (y se conecta con Google Calendar), ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
 
 - Autónomo: para quien atiende personalmente a sus clientes. Un usuario de atención y respuesta de soporte en un máximo de 24 horas.
 
@@ -2182,7 +2182,7 @@ Ver en YouTube
 Agenda y nuevas oportunidades
 
 ## Automatiza citas por WhatsApp y organiza tu agenda con Api
-La agenda se adapta a las reglas de tu negocio para coordinar citas, cambios y avisos. La conexión con Google Calendar está en preparación.
+La agenda se adapta a las reglas de tu negocio para coordinar citas, cambios y avisos. La agenda de Api se conecta con Google Calendar.
 La agenda se adapta a las reglas y al funcionamiento de cada negocio. Imagen ilustrativa creada con IA.
 
 
@@ -2293,7 +2293,7 @@ Con tus servicios, tarifas y condiciones como referencia, la IA recoge los datos
 Microempresas y pymes
 
 ### Más apoyo en las tareas de cada día.
-Los tres packs incluyen agenda propia con citas, cambios y recordatorios (conexión con Google Calendar en preparación), ficha de clientes (CRM) e importación de tus clientes.
+Los tres packs incluyen agenda propia con citas, cambios y recordatorios (y se conecta con Google Calendar), ficha de clientes (CRM) e importación de tus clientes.
 
 
 
@@ -2365,7 +2365,7 @@ Api se configura con la información, servicios, tarifas y forma de atender de t
 Nuestra prioridad es ayudarte a mantener el número que tus clientes ya conocen. Trabajamos con la API oficial de WhatsApp Business de Meta y configuramos la atención para cuidar el canal: revisamos permisos, consentimiento, calidad y reglas de mensajería. Meta puede limitar cuentas por distintos motivos, así que no sería serio garantizar que nunca habrá restricciones; nos esforzamos por reducir riesgos y ayudarte a usarlo correctamente.
 
 ¿Se puede conectar Api con Google Calendar?
-La conexión con Google Calendar está en preparación. La agenda propia de Api organiza las citas, con permisos y reglas que se configuran y prueban antes de iniciar el servicio.
+Sí, se conecta con Google Calendar. La agenda propia de Api organiza las citas, con permisos y reglas que se configuran y prueban antes de iniciar el servicio.
 
 Ver todas las preguntas frecuentes
 
@@ -2591,7 +2591,7 @@ Segunda ronda: probamos juntos respuestas, precios, reglas y derivaciones antes 
 
 Qué pack encaja con tu negocio
 
-Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda propia con citas, cambios y recordatorios (conexión con Google Calendar en preparación), ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
+Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda propia con citas, cambios y recordatorios (y se conecta con Google Calendar), ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
 
 Autónomo: para quien atiende personalmente a sus clientes. Un usuario de atención y respuesta de soporte en un máximo de 24 horas.
 
@@ -2599,7 +2599,7 @@ Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, so
 
 Pyme: para equipos más grandes. Hasta cinco usuarios de atención, atención prioritaria y herramientas de equipo según el alcance.
 
-Los tres packs incluyen agenda propia con citas, cambios y recordatorios (conexión con Google Calendar en preparación), ficha de clientes (CRM) e importación de tus clientes.
+Los tres packs incluyen agenda propia con citas, cambios y recordatorios (y se conecta con Google Calendar), ficha de clientes (CRM) e importación de tus clientes.
 
 Ejemplo de conversación
 

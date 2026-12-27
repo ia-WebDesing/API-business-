@@ -674,11 +674,11 @@ prueba('F Pyme: 5 usuarios con acceso a la app en las tres páginas', async () =
   for (const f of ['index.html', 'colombia.html', 'como-funciona-api.html']) ok(lee(f).includes('10 a 15 personas; incluye 5 usuarios con acceso a la app.'), 'falta en ' + f);
 });
 const publicos = () => fs.readdirSync(RAIZ).filter(f => /\.(html|svg)$|^llms.*\.txt$/.test(f));
-prueba('F Google Calendar: una sola versión, en preparación', async () => {
-  const viejo = /recordatorios y Google Calendar|(conectarse con( tu)?|coordinarse con|citas con|agenda con|conexión se hace con) Google Calendar(?! está en preparación)|Calendar, correo y Telegram|Google Calendar, si se acuerda/i, mal = [];
+prueba('F Google Calendar: una sola versión, en presente', async () => {
+  const viejo = /recordatorios y Google Calendar|(conectarse con( tu)?|coordinarse con|citas con|agenda con|conexión se hace con) Google Calendar|Calendar, correo y Telegram|Google Calendar, si se acuerda/i, mal = [];
   for (const f of publicos()) { const r = malo(lee(f).replace(/¿Se puede conectar Api con Google Calendar\?/g, ''), viejo); if (r) mal.push(f + ': ' + r); }
   for (const f of ['index.html', 'colombia.html', 'cuanto-cuesta-chatbot-whatsapp-pyme.html', 'como-funciona-api.html', 'preguntas-frecuentes.html', 'llms.txt', 'llms-full.txt'])
-    if (!/Google Calendar[^.]{0,20}en preparación/.test(lee(f))) mal.push(f + ': no dice «en preparación»');
+    if (!/se conecta con Google Calendar/.test(lee(f))) mal.push(f + ': no dice «se conecta con Google Calendar»');
   ok(!mal.length, mal.join('\n'));
 });
 prueba('F campañas: Empresa y Pyme sí, Autónomo/Independiente no', async () => {
