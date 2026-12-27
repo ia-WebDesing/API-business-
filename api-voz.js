@@ -770,6 +770,8 @@
     return l.concat(['demo', 'wa']);
   }
 
+  /* En Colombia no vale nada en euros: ni el texto ni la voz de la IA, y tampoco viaja en el historial. */
+  var RE_EUROS = /€|\beuros?\b|\bEUR\b/i;
   /* Pregunta a la IA en directo. Devuelve la respuesta validada o null (el llamador usa entonces las respuestas locales). */
   function preguntarIA(q, mi) {
     return new Promise(function (ok) {
@@ -777,7 +779,7 @@
       abIA = ab;
       var pagina = /^\/[A-Za-z0-9\-_\/.]*$/.test(location.pathname) ? location.pathname : '/';
       fetch(IA_URL + '/v1/api-web', { method: 'POST', headers: { 'content-type': 'application/json' }, signal: ab ? ab.signal : undefined, credentials: 'omit', cache: 'no-store',
-        body: JSON.stringify({ pregunta: q.slice(0, 400), historial: hist.slice(-6), pagina: pagina, pais: paisActual() }) })
+        body: JSON.stringify({ pregunta: q.slice(0, 400), historial: hist.filter(function (h) { return paisActual() !== 'CO' || h.rol !== 'api' || !RE_EUROS.test(h.texto); }).slice(-6), pagina: pagina, pais: paisActual() }) })
         .then(function (r) { return r.json().then(function (j) { return { r: r, j: j }; }); })
         .then(function (x) {
           clearTimeout(t); var j = x.j;
@@ -810,7 +812,7 @@
       setEstado('pensando');
       preguntarIA(q, mi).then(function (j) {
         if (mi !== pet || !abierto) return;
-        if (!j) { setEstado('reposo'); respuestaLocal(q, hintId); return; }
+        if (!j || (paisActual() === 'CO' && RE_EUROS.test(j.texto))) { setEstado('reposo'); respuestaLocal(q, hintId); return; }
         var mostrado = false;
         function mostrar() { if (mostrado || mi !== pet) return; mostrado = true; hist.push({ rol: 'usuario', texto: q.slice(0, 400) }); respuestaIA(j, q); }
         if (speakOn && j.vozToken) { setTimeout(mostrar, ESPERA_TEXTO_VOZ); hablar(j.texto, null, j.vozToken, mostrar); }
