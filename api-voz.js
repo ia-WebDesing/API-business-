@@ -620,7 +620,7 @@
   /* iPhone/iPad: con el micrófono usado, iOS deja la sesión de audio en «reproducir y grabar» y la voz suena más baja.
      Mientras Api habla se pide sesión de solo reproducción y al abrir el micrófono se devuelve a automática (Safari 16.4+; en el resto no hace nada). */
   function sesionAudio(tipo) { try { if (navigator.audioSession && navigator.audioSession.type !== tipo) navigator.audioSession.type = tipo; } catch (e) {} }
-  function hablar(texto, id, token, listo) {
+  function hablar(texto, id, token, listo, trozos) {
     var mi = ++llamada, ya = false; rutaVoz = '';
     function arranca() { if (mi !== llamada) return; if (!ya) { ya = true; setEstado('hablando'); } if (listo) { var l = listo; listo = null; l(); } }
     function termina() {
@@ -638,7 +638,7 @@
     if (!speakOn || !texto) { termina(); return; }
     sesionAudio('playback');
     var pasos = [];
-    if (token && IA_ACTIVA) pasos.push(function () { return pasoIA(token, mi, arranca, termina); });
+    if (token && IA_ACTIVA) pasos.push(function () { return trozos ? pasoTrozos(trozos, mi, arranca, termina) : pasoIA(token, texto, mi, arranca, termina); });
     /* packs, crm y agenda: el mp3 grabado dice el texto anterior; hasta regrabarlo suena la voz de IA o la del navegador. */
     if (id && !/^(packs|crm|agenda)$/.test(id)) pasos.push(function () { return pasoMp3(id, mi, arranca, termina); });
     pasos.push(function () { return pasoNavegador(texto, mi, arranca, termina); });
@@ -682,18 +682,65 @@
       s.start(0); rutaVoz = 'ia'; arranca();
     });
   }
-  function pasoIA(token, mi, arranca, termina) {
+  /* El audio ya pedido se guarda en memoria 30 minutos, por país y texto exacto: repetir una respuesta no vuelve a generarla. Solo audio correcto. */
+  var vozMem = {}, vozClaves = [], VOZ_MEM_MS = 1800000, VOZ_MEM_MAX = 30;
+  function pedirVoz(token, texto) {
+    var k = paisActual() + '|' + texto, g = vozMem['$' + k];
+    if (g && Date.now() - g.t < VOZ_MEM_MS) return Promise.resolve(g.datos.slice(0));
     return new Promise(function (ok, ko) {
       var ab = typeof AbortController === 'function' ? new AbortController() : null, t = setTimeout(function () { if (ab) ab.abort(); }, VOZ_TIMEOUT);
       abVoz = ab;
       fetch(IA_URL + '/v1/api-web/voz', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: token }), signal: ab ? ab.signal : undefined, credentials: 'omit', cache: 'no-store' })
         .then(function (r) { if (!r.ok || !/^audio\//.test(r.headers.get('content-type') || '')) throw new Error('voz'); return r.arrayBuffer(); })
         .then(function (datos) {
-          clearTimeout(t); if (mi !== llamada) { ok(); return; }
-          return viaElemento(datos, mi, arranca, termina).then(function () { ok(); }, function () { return viaBuffer(datos, mi, arranca, termina).then(function () { ok(); }); });
+          clearTimeout(t);
+          if (!vozMem['$' + k]) vozClaves.push('$' + k);
+          vozMem['$' + k] = { datos: datos.slice(0), t: Date.now() };
+          if (vozClaves.length > VOZ_MEM_MAX) delete vozMem[vozClaves.shift()];
+          ok(datos);
         })
-        .catch(function () { clearTimeout(t); ko(); });
+        .catch(function (e) { clearTimeout(t); ko(e); });
     });
+  }
+  function viaAudio(datos, mi, arranca, fin) { return viaElemento(datos, mi, arranca, fin).catch(function () { return viaBuffer(datos, mi, arranca, fin); }); }
+  function pasoIA(token, texto, mi, arranca, termina) {
+    return pedirVoz(token, texto).then(function (datos) { if (mi === llamada) return viaAudio(datos, mi, arranca, termina); });
+  }
+  /* Trozo siguiente en el mismo <audio> del primero: Safari no deja empezar otro sin un toque, y ya lleva puesto el efecto. */
+  function otroTrozo(a, datos, mi, fin) {
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(new Blob([datos], { type: 'audio/mpeg' }));
+      function suelta() { if (blobUrl === url) { try { URL.revokeObjectURL(url); } catch (e) {} blobUrl = ''; } }
+      blobUrl = url; a.onended = function () { suelta(); fin(); };
+      a.src = url; a.defaultPlaybackRate = VEL; a.playbackRate = VEL; sinCambioDeTono(a);
+      a.play().then(function () { if (mi !== llamada) { try { a.pause(); } catch (e) {} suelta(); } res(); },
+        function (e) { suelta(); if (mi !== llamada) { res(); return; } if (audEl === a) audEl = null; rej(e); });
+    });
+  }
+  /* Voz de IA por trozos: suena el primero mientras se pide el siguiente, de uno en uno. Si falla el primero, como siempre; si falla otro,
+     la voz del navegador dice solo lo que falta. El turno acaba con el último. */
+  function pasoTrozos(trozos, mi, arranca, termina) {
+    var prox = null;
+    function pide(i) { return i < trozos.length ? pedirVoz(trozos[i].token, trozos[i].texto).catch(function () { return null; }) : null; }
+    function falta(i) { if (mi !== llamada) return; pasoNavegador(trozos.slice(i).map(function (x) { return x.texto; }).join(' '), mi, arranca, termina).catch(termina); }
+    function suena(i, datos) {
+      function sigue() {
+        if (mi !== llamada) return;
+        if (i + 1 >= trozos.length) { termina(); return; }
+        prox.then(function (d) { if (mi !== llamada) return; if (!d) { falta(i + 1); return; } suena(i + 1, d).catch(function () { falta(i + 1); }); });
+      }
+      var a = audEl, p;
+      if (!i) p = viaAudio(datos, mi, arranca, sigue);
+      else if (a) p = otroTrozo(a, datos, mi, sigue).catch(function () { return viaBuffer(datos, mi, arranca, sigue); });
+      else p = viaBuffer(datos, mi, arranca, sigue);
+      return p.then(function () { if (mi === llamada) prox = pide(i + 1); });
+    }
+    return pide(0).then(function (d) { if (mi !== llamada) return; if (!d) throw new Error('voz'); return suena(0, d); });
+  }
+  /* El Worker nuevo manda la voz partida (2 o 3 trozos); el publicado hasta ahora, solo vozToken. */
+  function trozosDe(j) {
+    var v = j.vozTrozos;
+    return Array.isArray(v) && v.length > 1 && v.length <= 3 && v.every(function (x) { return x && typeof x.texto === 'string' && x.texto && typeof x.token === 'string' && x.token; }) ? v : null;
   }
   /* mp3 local. Fuera de iOS se pasa por un AnalyserNode para que el robot siga el volumen real; si algo falla, el audio suena igual y el robot usa sílabas simuladas. */
   function medirElemento(a) {
@@ -815,7 +862,7 @@
         if (!j || (paisActual() === 'CO' && RE_EUROS.test(j.texto))) { setEstado('reposo'); respuestaLocal(q, hintId); return; }
         var mostrado = false;
         function mostrar() { if (mostrado || mi !== pet) return; mostrado = true; hist.push({ rol: 'usuario', texto: q.slice(0, 400) }); respuestaIA(j, q); }
-        if (speakOn && j.vozToken) { setTimeout(mostrar, ESPERA_TEXTO_VOZ); hablar(j.texto, null, j.vozToken, mostrar); }
+        if (speakOn && j.vozToken) { setTimeout(mostrar, ESPERA_TEXTO_VOZ); hablar(j.texto, null, j.vozToken, mostrar, trozosDe(j)); }
         else { mostrar(); hablar(j.texto, null, null, null); }
       });
       return;
