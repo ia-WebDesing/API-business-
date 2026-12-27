@@ -53,7 +53,20 @@
   var SIN_CIFRA = [['¿Por qué no 30–50 €/mes?', '¿Por qué no un precio mucho más bajo?'],
     ['es de 15 € (precio de ejemplo)', 'tiene un precio fijo (ejemplo)'],
     ['cuesta desde 69 € (precio de ejemplo)', 'tiene un precio que depende del vehículo (ejemplo)']];
+  /* Solo en las páginas de sector: en las legales «RGPD» nombra la norma europea y no se cambia */
+  var sector = /\/asistente-ia-para-[a-z-]+(\.html)?$/.test(ruta);
+  var DE_SECTOR = [[/al RGPD(?: de la Unión Europea)?/g, 'a la Ley 1581 de 2012'], [/en el RGPD/g, 'en la Ley 1581 de 2012'],
+    [/RGPD y asistentes de IA/g, 'Protección de datos y asistentes de IA'],
+    [/la revisión antes de la ITV/g, 'la revisión técnico-mecánica'], [/\bITV\b/g, 'revisión técnico-mecánica'],
+    [/\b([Pp])iso(s?)\b/g, function (_, p, s) { return (p === 'P' ? 'A' : 'a') + 'partamento' + s; }]];
+  /* De vosotros a ustedes */
+  var PLURAL = { 'miráis': 'miran', 'tenéis': 'tienen', 'Tenéis': 'Tienen', 'uséis': 'usen', 'Atendéis': 'Atienden', 'recomendáis': 'recomiendan', 'vuestro': 'su' };
+  var RE_PLURAL = /(^|[^A-Za-záéíóúñ])(miráis|tenéis|Tenéis|uséis|Atendéis|recomendáis|vuestro)(?![A-Za-záéíóúñ])/g;
   function aColombia(t) {
+    if (sector) {
+      DE_SECTOR.forEach(function (x) { t = t.replace(x[0], x[1]); });
+      t = t.replace(RE_PLURAL, function (_, a, p) { return a + PLURAL[p]; });
+    }
     SIN_CIFRA.forEach(function (x) { t = t.replace(x[0], x[1]); });
     /* En Colombia se llaman escuelas de conducción; las direcciones (URL) no se tocan */
     t = t.replace(/(^|[^-\/\wÁÉÍÓÚáéíóúñ%=.])([Aa])utoescuela(s?)(?![-\wáéíóúñ]|\.html)/g, function (_, a, l, s) { return a + (l === 'A' ? 'E' : 'e') + 'scuela' + s + ' de conducción'; });
