@@ -83,7 +83,7 @@ Revisamos la compatibilidad, los accesos y los permisos antes de incluir cada he
 
 **¿Cómo se protege la información?**
 
-WhatsApp explica que los mensajes personales y los enviados mediante WhatsApp Business están cifrados de extremo a extremo durante el envío. Antes de conectar herramientas acordamos qué información puede usar el asistente, con qué accesos y para qué. El tratamiento posterior depende también de las herramientas y su configuración.
+WhatsApp explica que los mensajes personales y los enviados mediante WhatsApp Business viajan cifrados. Antes de conectar herramientas acordamos qué información puede usar el asistente, con qué accesos y para qué. El tratamiento posterior depende también de las herramientas y su configuración.
 
 **¿El cliente sabe que está hablando con una IA?**
 
@@ -139,15 +139,15 @@ Sí. Es nuestro objetivo. En la oficina usamos procesos automatizados de anális
 
 **¿Se puede conectar Api con Google Calendar?**
 
-La agenda puede conectarse con Google Calendar tras autorizarla y probarla; la disponibilidad y las reglas de uso se confirman antes de iniciar el servicio. Agenda y recordatorios están incluidos en los tres packs.
+La agenda puede conectarse con Google Calendar tras autorizarla y probarla; la disponibilidad y las reglas de uso se confirman antes de iniciar el servicio. La agenda con citas, cambios, recordatorios y Google Calendar, la ficha de clientes (CRM) y la importación de clientes están incluidas en los tres packs.
 
 **¿El asistente de IA sirve para clínicas, centros de estética y talleres mecánicos?**
 
 Sí, se adapta a centros de estética, talleres, clínicas y otros negocios. Puede atender consultas y organizar solicitudes con las reglas acordadas. En clínicas, las dudas sobre diagnóstico, tratamiento o salud se derivan a una persona profesional.
 
-**¿Qué diferencia a Api de ManyChat o Landbot?**
+**¿Qué diferencia a Api de otras herramientas de chatbot?**
 
-Api se configura para acompañar tareas habituales de autónomos y pymes —atención por mensajería, citas, presupuestos y derivación a una persona— con apoyo cercano. ManyChat y Landbot ofrecen herramientas distintas de automatización. La mejor opción depende de los canales, integraciones y procesos de tu negocio.
+Api se configura para acompañar tareas habituales de autónomos y pymes —atención por mensajería, citas, presupuestos y derivación a una persona— con apoyo cercano. Otras herramientas de automatización ofrecen cosas distintas. La mejor opción depende de los canales, integraciones y procesos de tu negocio.
 
 **¿Cómo se aplica el RGPD y la Ley de Inteligencia Artificial europea a Api?**
 
@@ -420,7 +420,7 @@ Los más frecuentes son dar por buena una cita sin comprobar el calendario, no a
 
 ## Cuánto cuesta hacerlo con Api
 
-Agenda y recordatorios están incluidos en los tres planes, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras)), solo llamadas 105 €/mes (250 €; 1.510 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (790 €; 2.698 €), solo llamadas 215 €/mes (550 €; 3.130 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (1.290 €; 4.878 €), solo llamadas 345 €/mes (800 €; 4.940 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Las opciones con llamadas incluyen 500 minutos al mes en Autónomo, 1.000 en Empresa y 1.600 en Pyme. IVA incluido y sin permanencia. Api se entrega llave en mano, ya funcionando: no instalas ni programas nada. Si usas otro programa de reservas, revisamos si se puede conectar antes de prometerlo.
+La agenda con citas, cambios, recordatorios y Google Calendar, la ficha de clientes (CRM) y la importación de clientes están incluidas en los tres planes, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras)), solo llamadas 105 €/mes (250 €; 1.510 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (790 €; 2.698 €), solo llamadas 215 €/mes (550 €; 3.130 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (1.290 €; 4.878 €), solo llamadas 345 €/mes (800 €; 4.940 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Las opciones con llamadas incluyen 500 minutos al mes en Autónomo, 1.000 en Empresa y 1.600 en Pyme. IVA incluido y sin permanencia. Te lo entregamos funcionando. Tú no instalas nada. Si usas otro programa de reservas, revisamos si se puede conectar antes de prometerlo.
 
 ## Ejemplo de conversación
 
@@ -502,7 +502,7 @@ Un precio así suele corresponder a una herramienta que montas tú: diseñas los
 Si tienes una clínica, un taller, un restaurante o un centro de estética, seguramente te has planteado automatizar tus mensajes para dejar de perder clientes cuando estás trabajando. Al buscar precios es fácil encontrarse con tarifas incompletas en las que el IVA, la conexión oficial o el coste por mensaje de Meta aparecen como sorpresas a final de mes. Estas son las tres opciones habituales:
 
 - **Herramientas «hazlo tú mismo» (30 € – 120 €/mes):** pagas el acceso al software, pero tú diseñas los flujos, conectas la API oficial de WhatsApp Business, redactas las respuestas y pruebas que todo funcione. Ventaja: coste inicial bajo. Inconveniente: requiere conocimientos técnicos y muchas horas de mantenimiento; el precio anunciado casi nunca incluye el IVA ni el saldo de mensajes que cobra Meta.
-- **Asistente de IA gestionado llave en mano (mensajería, 85 € – 299 €/mes):** un equipo especializado entrena la inteligencia artificial con tus tarifas, horarios y servicios, la conecta con tu calendario y la deja operativa. La implantación inicial va de 499 € a 1.290 € en solo mensajería y de 624 € a 1.690 € con llamadas (pago único por configuración, pruebas y puesta en marcha) y la suscripción mensual de solo mensajería parte de 85 €/mes (con llamadas, desde 190 €/mes), con IVA incluido y hasta 1.000 mensajes estándar de WhatsApp incluidos al mes, como en los planes de APIbusiness. Ventaja: sabes cuánto pagas cada mes, conservas tu número habitual y cuentas con soporte técnico y cumplimiento del RGPD europeo.
+- **Asistente de IA gestionado llave en mano (mensajería, 85 € – 299 €/mes):** un equipo especializado entrena la inteligencia artificial con tus tarifas, horarios y servicios, la conecta con tu calendario y la deja operativa. La implantación inicial va de 499 € a 1.290 € en solo mensajería y de 624 € a 1.690 € con llamadas (pago único por configuración, pruebas y puesta en marcha) y la suscripción mensual de solo mensajería parte de 85 €/mes (con llamadas, desde 190 €/mes), con IVA incluido y hasta 1.000 mensajes estándar de WhatsApp incluidos al mes, como en los planes de APIbusiness. Ventaja: sabes cuánto pagas cada mes, puedes usar tu número si cumple los requisitos de WhatsApp (lo comprobamos antes) y cuentas con soporte técnico y cumplimiento del RGPD europeo.
 - **Desarrollos a medida y consultoras (desde 3.000 €):** pensados para grandes empresas que necesitan conectar el chatbot con sistemas internos complejos (ERP propios, logística internacional o miles de agentes simultáneos). Para una pyme o un autónomo suele ser una inversión innecesaria.
 
 ## Qué incluyen los tres packs
@@ -525,9 +525,11 @@ La base es común y las diferencias están en el volumen, los usuarios y el sopo
 
 Autónomo está pensado para quien atiende personalmente a sus clientes: hasta 1.000 mensajes estándar de WhatsApp al mes, un usuario de atención y soporte con respuesta en un máximo de 24 horas.
 
-Empresa es para equipos pequeños: hasta 1.500 mensajes, hasta tres usuarios, respuesta de soporte en un máximo de 12 horas y CRM ligero según la configuración acordada.
+Empresa es para equipos pequeños: hasta 1.500 mensajes, hasta tres usuarios, respuesta de soporte en un máximo de 12 horas.
 
 Pyme está pensado para equipos más grandes: hasta 2.000 mensajes, hasta cinco usuarios de atención, atención prioritaria y herramientas de equipo según el alcance.
+
+Los tres packs incluyen agenda con citas, cambios, recordatorios y Google Calendar, ficha de clientes (CRM) e importación de tus clientes.
 
 ## Cómo se cuentan los mensajes
 
@@ -604,7 +606,7 @@ Entre 30 € y 120 €/mes si lo configuras tú con una herramienta básica; ent
 
 Que use la API oficial de Meta, que la cuota incluya los mensajes y el IVA, que sepa pasar la conversación a una persona y que puedas añadir atención telefónica en el mismo sistema.
 
-Planes con IVA incluido y sin permanencia, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes), solo llamadas 105 €/mes (250 €; 1.510 €, 500 minutos, minuto extra 0,26 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (implantación 790 €; primer año 2.698 € (sin extras), hasta 1.500 mensajes), solo llamadas 215 €/mes (550 €; 3.130 €, 1.000 minutos, minuto extra 0,25 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (implantación 1.290 €; primer año 4.878 € (sin extras), hasta 2.000 mensajes), solo llamadas 345 €/mes (800 €; 4.940 €, 1.600 minutos, minuto extra 0,23 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Api se entrega llave en mano, ya funcionando: no instalas ni programas nada. El precio final y las integraciones se acuerdan según el alcance.
+Planes con IVA incluido y sin permanencia, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes), solo llamadas 105 €/mes (250 €; 1.510 €, 500 minutos, minuto extra 0,26 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (implantación 790 €; primer año 2.698 € (sin extras), hasta 1.500 mensajes), solo llamadas 215 €/mes (550 €; 3.130 €, 1.000 minutos, minuto extra 0,25 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (implantación 1.290 €; primer año 4.878 € (sin extras), hasta 2.000 mensajes), solo llamadas 345 €/mes (800 €; 4.940 €, 1.600 minutos, minuto extra 0,23 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Te lo entregamos funcionando. Tú no instalas nada. El precio final y las integraciones se acuerdan según el alcance.
 
 ## Más preguntas, bien explicadas
 
@@ -677,7 +679,7 @@ Prueba la demo gratuita de la portada con el nombre de tu negocio y hazle pregun
 
 ## Cuánto cuesta
 
-Cada plan de Api tiene tres opciones, siempre con el total, IVA incluido y sin permanencia. Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras)), solo llamadas 105 €/mes (250 €; 1.510 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (790 €; 2.698 €), solo llamadas 215 €/mes (550 €; 3.130 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (1.290 €; 4.878 €), solo llamadas 345 €/mes (800 €; 4.940 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Las opciones con llamadas incluyen 500 minutos al mes en Autónomo, 1.000 en Empresa y 1.600 en Pyme. Api se entrega llave en mano, ya funcionando: no instalas ni programas nada.
+Cada plan de Api tiene tres opciones, siempre con el total, IVA incluido y sin permanencia. Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras)), solo llamadas 105 €/mes (250 €; 1.510 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (790 €; 2.698 €), solo llamadas 215 €/mes (550 €; 3.130 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (1.290 €; 4.878 €), solo llamadas 345 €/mes (800 €; 4.940 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Las opciones con llamadas incluyen 500 minutos al mes en Autónomo, 1.000 en Empresa y 1.600 en Pyme. Te lo entregamos funcionando. Tú no instalas nada.
 
 ## Preguntas frecuentes
 
@@ -760,7 +762,7 @@ La salud, entre otras categorías, tiene una protección reforzada. En clínicas
 
 En un servicio así intervienen proveedores de alojamiento, mensajería, correo, inteligencia artificial y hojas de cálculo. Algunos pueden estar fuera de la Unión Europea, y la transferencia debe apoyarse en una decisión de adecuación o en cláusulas contractuales tipo. Nuestro servidor está en Canadá, país con decisión de adecuación de la Comisión Europea.
 
-WhatsApp explica que los mensajes están cifrados de extremo a extremo durante el envío; el tratamiento posterior depende de las herramientas conectadas y de su configuración.
+WhatsApp explica que los mensajes viajan cifrados; el tratamiento posterior depende de las herramientas conectadas y de su configuración.
 
 ## La demo de nuestra web es otra cosa
 
@@ -1009,11 +1011,11 @@ No necesitas saber de tecnología. Nos cuentas cómo trabajas y montamos el asis
 
 ## Qué pack encaja con tu negocio
 
-Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, citas y recordatorios, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
+Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda con citas, cambios, recordatorios y Google Calendar, ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
 
 - Autónomo: para quien atiende personalmente a sus clientes. Un usuario de atención y respuesta de soporte en un máximo de 24 horas.
 
-- Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas y CRM ligero según la configuración acordada.
+- Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas.
 
 - Pyme: para equipos más grandes. Hasta cinco usuarios de atención, atención prioritaria y herramientas de equipo según el alcance.
 
@@ -1067,7 +1069,7 @@ Se cuentan los mensajes de atención entregados, no las conversaciones. Si super
 
 Sí, con la demo gratuita de la portada, que usa información pública del centro. No escribas en ella datos de pacientes.
 
-Planes con IVA incluido y sin permanencia, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes), solo llamadas 105 €/mes (250 €; 1.510 €, 500 minutos, minuto extra 0,26 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (implantación 790 €; primer año 2.698 € (sin extras), hasta 1.500 mensajes), solo llamadas 215 €/mes (550 €; 3.130 €, 1.000 minutos, minuto extra 0,25 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (implantación 1.290 €; primer año 4.878 € (sin extras), hasta 2.000 mensajes), solo llamadas 345 €/mes (800 €; 4.940 €, 1.600 minutos, minuto extra 0,23 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Api se entrega llave en mano, ya funcionando: no instalas ni programas nada. El precio final y las integraciones se acuerdan según el alcance.
+Planes con IVA incluido y sin permanencia, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes), solo llamadas 105 €/mes (250 €; 1.510 €, 500 minutos, minuto extra 0,26 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (implantación 790 €; primer año 2.698 € (sin extras), hasta 1.500 mensajes), solo llamadas 215 €/mes (550 €; 3.130 €, 1.000 minutos, minuto extra 0,25 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (implantación 1.290 €; primer año 4.878 € (sin extras), hasta 2.000 mensajes), solo llamadas 345 €/mes (800 €; 4.940 €, 1.600 minutos, minuto extra 0,23 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Te lo entregamos funcionando. Tú no instalas nada. El precio final y las integraciones se acuerdan según el alcance.
 
 ## Más preguntas, bien explicadas
 
@@ -1105,7 +1107,7 @@ Tampoco inventa precios ni disponibilidad. Cuando falta un dato, lo dice y te av
 
 ## Cancelaciones y huecos libres
 
-Una cancelación de última hora suele quedarse sin cubrir porque nadie tiene tiempo de escribir a la lista de espera. Con el calendario conectado, Api puede avisar a las personas interesadas que hayan dado su consentimiento y coger la primera respuesta que encaje con tus reglas. Api avisa al momento a los clientes de tu lista de espera que lo hayan aceptado, para que el hueco se pueda volver a ocupar.
+Una cancelación de última hora suele quedarse sin cubrir porque nadie tiene tiempo de escribir a la lista de espera. Con el calendario conectado, Api puede avisar a las personas interesadas que hayan dado su consentimiento y coger la primera respuesta que encaje con tus reglas. Api avisa al momento a los clientes de tu lista de espera que lo hayan aceptado, para que el hueco se pueda volver a ocupar. Solo avisa si puede escribirle; si no puede, avisa a tu equipo.
 
 ## Bonos y packs de tratamientos
 
@@ -1131,10 +1133,10 @@ No necesitas saber de tecnología. Nos cuentas cómo trabajas y montamos el asis
 
 ## Qué pack encaja con tu negocio
 
-Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, citas y recordatorios, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
+Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda con citas, cambios, recordatorios y Google Calendar, ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
 
 - Autónomo: para quien atiende personalmente a sus clientes. Un usuario de atención y respuesta de soporte en un máximo de 24 horas.
-- Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas y CRM ligero según la configuración acordada.
+- Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas.
 - Pyme: para equipos más grandes. Hasta cinco usuarios de atención, atención prioritaria y herramientas de equipo según el alcance.
 
 ## Ejemplo de conversación
@@ -1165,7 +1167,7 @@ Sí, responde por WhatsApp a cualquier hora con la información y el tono de tu 
 
 Sí. Api lo dice en su primer mensaje y el cliente puede pedir hablar con una persona en cualquier momento.
 
-Planes con IVA incluido y sin permanencia, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes), solo llamadas 105 €/mes (250 €; 1.510 €, 500 minutos, minuto extra 0,26 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (implantación 790 €; primer año 2.698 € (sin extras), hasta 1.500 mensajes), solo llamadas 215 €/mes (550 €; 3.130 €, 1.000 minutos, minuto extra 0,25 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (implantación 1.290 €; primer año 4.878 € (sin extras), hasta 2.000 mensajes), solo llamadas 345 €/mes (800 €; 4.940 €, 1.600 minutos, minuto extra 0,23 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Api se entrega llave en mano, ya funcionando: no instalas ni programas nada. El precio final y las integraciones se acuerdan según el alcance.
+Planes con IVA incluido y sin permanencia, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes), solo llamadas 105 €/mes (250 €; 1.510 €, 500 minutos, minuto extra 0,26 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (implantación 790 €; primer año 2.698 € (sin extras), hasta 1.500 mensajes), solo llamadas 215 €/mes (550 €; 3.130 €, 1.000 minutos, minuto extra 0,25 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (implantación 1.290 €; primer año 4.878 € (sin extras), hasta 2.000 mensajes), solo llamadas 345 €/mes (800 €; 4.940 €, 1.600 minutos, minuto extra 0,23 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Te lo entregamos funcionando. Tú no instalas nada. El precio final y las integraciones se acuerdan según el alcance.
 
 ## Más información y sectores relacionados
 
@@ -1230,10 +1232,10 @@ No necesitas saber de tecnología. Nos cuentas cómo trabajas y montamos el asis
 
 ## Qué pack encaja con tu negocio
 
-Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, citas y recordatorios, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
+Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda con citas, cambios, recordatorios y Google Calendar, ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
 
 - Autónomo: para quien atiende personalmente a sus clientes. Un usuario de atención y respuesta de soporte en un máximo de 24 horas.
-- Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas y CRM ligero según la configuración acordada.
+- Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas.
 - Pyme: para equipos más grandes. Hasta cinco usuarios de atención, atención prioritaria y herramientas de equipo según el alcance.
 
 ## Ejemplo de conversación
@@ -1264,7 +1266,7 @@ Api no es un servicio de urgencias. La configuración fija qué contestar ante u
 
 Sí. Api lo indica en su primer mensaje y el cliente puede pedir hablar con una persona en cualquier momento.
 
-Planes con IVA incluido y sin permanencia, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes), solo llamadas 105 €/mes (250 €; 1.510 €, 500 minutos, minuto extra 0,26 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (implantación 790 €; primer año 2.698 € (sin extras), hasta 1.500 mensajes), solo llamadas 215 €/mes (550 €; 3.130 €, 1.000 minutos, minuto extra 0,25 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (implantación 1.290 €; primer año 4.878 € (sin extras), hasta 2.000 mensajes), solo llamadas 345 €/mes (800 €; 4.940 €, 1.600 minutos, minuto extra 0,23 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Api se entrega llave en mano, ya funcionando: no instalas ni programas nada. El precio final y las integraciones se acuerdan según el alcance.
+Planes con IVA incluido y sin permanencia, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes), solo llamadas 105 €/mes (250 €; 1.510 €, 500 minutos, minuto extra 0,26 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (implantación 790 €; primer año 2.698 € (sin extras), hasta 1.500 mensajes), solo llamadas 215 €/mes (550 €; 3.130 €, 1.000 minutos, minuto extra 0,25 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (implantación 1.290 €; primer año 4.878 € (sin extras), hasta 2.000 mensajes), solo llamadas 345 €/mes (800 €; 4.940 €, 1.600 minutos, minuto extra 0,23 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Te lo entregamos funcionando. Tú no instalas nada. El precio final y las integraciones se acuerdan según el alcance.
 
 ## Más información y sectores relacionados
 
@@ -1324,10 +1326,10 @@ No necesitas saber de tecnología. Nos cuentas cómo trabajas y montamos el asis
 
 ## Qué pack encaja con tu negocio
 
-Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, citas y recordatorios, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
+Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda con citas, cambios, recordatorios y Google Calendar, ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
 
 - Autónomo: para quien atiende personalmente a sus clientes. Un usuario de atención y respuesta de soporte en un máximo de 24 horas.
-- Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas y CRM ligero según la configuración acordada.
+- Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas.
 - Pyme: para equipos más grandes. Hasta cinco usuarios de atención, atención prioritaria y herramientas de equipo según el alcance.
 
 ## Ejemplo de conversación
@@ -1358,7 +1360,7 @@ Recibe solicitudes de reserva con fecha, hora y número de personas y las deja o
 
 Api atiende las consultas repetidas y toma los pedidos con un resumen claro. Los casos especiales, las quejas y lo que necesita criterio se derivan a una persona.
 
-Planes con IVA incluido y sin permanencia, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes), solo llamadas 105 €/mes (250 €; 1.510 €, 500 minutos, minuto extra 0,26 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (implantación 790 €; primer año 2.698 € (sin extras), hasta 1.500 mensajes), solo llamadas 215 €/mes (550 €; 3.130 €, 1.000 minutos, minuto extra 0,25 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (implantación 1.290 €; primer año 4.878 € (sin extras), hasta 2.000 mensajes), solo llamadas 345 €/mes (800 €; 4.940 €, 1.600 minutos, minuto extra 0,23 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Api se entrega llave en mano, ya funcionando: no instalas ni programas nada. El precio final y las integraciones se acuerdan según el alcance.
+Planes con IVA incluido y sin permanencia, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes), solo llamadas 105 €/mes (250 €; 1.510 €, 500 minutos, minuto extra 0,26 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (implantación 790 €; primer año 2.698 € (sin extras), hasta 1.500 mensajes), solo llamadas 215 €/mes (550 €; 3.130 €, 1.000 minutos, minuto extra 0,25 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (implantación 1.290 €; primer año 4.878 € (sin extras), hasta 2.000 mensajes), solo llamadas 345 €/mes (800 €; 4.940 €, 1.600 minutos, minuto extra 0,23 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Te lo entregamos funcionando. Tú no instalas nada. El precio final y las integraciones se acuerdan según el alcance.
 
 ## Más información y sectores relacionados
 
@@ -1425,11 +1427,11 @@ No necesitas saber de tecnología. Nos cuentas cómo trabajas y montamos el asis
 
 ## Qué pack encaja con tu negocio
 
-Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, citas y recordatorios, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
+Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda con citas, cambios, recordatorios y Google Calendar, ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
 
 - Autónomo: para quien atiende personalmente a sus clientes. Un usuario de atención y respuesta de soporte en un máximo de 24 horas.
 
-- Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas y CRM ligero según la configuración acordada.
+- Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas.
 
 - Pyme: para equipos más grandes. Hasta cinco usuarios de atención, atención prioritaria y herramientas de equipo según el alcance.
 
@@ -1483,7 +1485,7 @@ Se cuentan los mensajes de atención entregados, no las conversaciones. Si super
 
 Sí. La demo gratuita de la portada muestra cómo respondería con la información pública de tu negocio. Es orientativa.
 
-Planes con IVA incluido y sin permanencia, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes), solo llamadas 105 €/mes (250 €; 1.510 €, 500 minutos, minuto extra 0,26 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (implantación 790 €; primer año 2.698 € (sin extras), hasta 1.500 mensajes), solo llamadas 215 €/mes (550 €; 3.130 €, 1.000 minutos, minuto extra 0,25 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (implantación 1.290 €; primer año 4.878 € (sin extras), hasta 2.000 mensajes), solo llamadas 345 €/mes (800 €; 4.940 €, 1.600 minutos, minuto extra 0,23 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Api se entrega llave en mano, ya funcionando: no instalas ni programas nada. El precio final y las integraciones se acuerdan según el alcance.
+Planes con IVA incluido y sin permanencia, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes), solo llamadas 105 €/mes (250 €; 1.510 €, 500 minutos, minuto extra 0,26 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (implantación 790 €; primer año 2.698 € (sin extras), hasta 1.500 mensajes), solo llamadas 215 €/mes (550 €; 3.130 €, 1.000 minutos, minuto extra 0,25 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (implantación 1.290 €; primer año 4.878 € (sin extras), hasta 2.000 mensajes), solo llamadas 345 €/mes (800 €; 4.940 €, 1.600 minutos, minuto extra 0,23 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Te lo entregamos funcionando. Tú no instalas nada. El precio final y las integraciones se acuerdan según el alcance.
 
 ## Más preguntas, bien explicadas
 
@@ -1564,11 +1566,11 @@ No necesitas saber de tecnología. Nos cuentas cómo trabajas y montamos el asis
 
 ## Qué pack encaja con tu negocio
 
-Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, citas y recordatorios, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
+Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda con citas, cambios, recordatorios y Google Calendar, ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
 
 - Autónomo: para quien atiende personalmente a sus clientes. Un usuario de atención y respuesta de soporte en un máximo de 24 horas.
 
-- Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas y CRM ligero según la configuración acordada.
+- Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas.
 
 - Pyme: para equipos más grandes. Hasta cinco usuarios de atención, atención prioritaria y herramientas de equipo según el alcance.
 
@@ -1622,7 +1624,7 @@ Se cuentan los mensajes de atención entregados, no las conversaciones. Si super
 
 Sí. La demo gratuita de la portada enseña cómo respondería con la información pública de tu taller.
 
-Planes con IVA incluido y sin permanencia, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes), solo llamadas 105 €/mes (250 €; 1.510 €, 500 minutos, minuto extra 0,26 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (implantación 790 €; primer año 2.698 € (sin extras), hasta 1.500 mensajes), solo llamadas 215 €/mes (550 €; 3.130 €, 1.000 minutos, minuto extra 0,25 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (implantación 1.290 €; primer año 4.878 € (sin extras), hasta 2.000 mensajes), solo llamadas 345 €/mes (800 €; 4.940 €, 1.600 minutos, minuto extra 0,23 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Api se entrega llave en mano, ya funcionando: no instalas ni programas nada. El precio final y las integraciones se acuerdan según el alcance.
+Planes con IVA incluido y sin permanencia, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes), solo llamadas 105 €/mes (250 €; 1.510 €, 500 minutos, minuto extra 0,26 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (implantación 790 €; primer año 2.698 € (sin extras), hasta 1.500 mensajes), solo llamadas 215 €/mes (550 €; 3.130 €, 1.000 minutos, minuto extra 0,25 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (implantación 1.290 €; primer año 4.878 € (sin extras), hasta 2.000 mensajes), solo llamadas 345 €/mes (800 €; 4.940 €, 1.600 minutos, minuto extra 0,23 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Te lo entregamos funcionando. Tú no instalas nada. El precio final y las integraciones se acuerdan según el alcance.
 
 ## Más preguntas, bien explicadas
 
@@ -1687,11 +1689,11 @@ No necesitas saber de tecnología. Nos cuentas cómo trabajas y montamos el asis
 
 ## Qué pack encaja con tu negocio
 
-Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, citas y recordatorios, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
+Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda con citas, cambios, recordatorios y Google Calendar, ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
 
 - Autónomo: para quien atiende personalmente a sus clientes. Un usuario de atención y respuesta de soporte en un máximo de 24 horas.
 
-- Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas y CRM ligero según la configuración acordada.
+- Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas.
 
 - Pyme: para equipos más grandes. Hasta cinco usuarios de atención, atención prioritaria y herramientas de equipo según el alcance.
 
@@ -1745,7 +1747,7 @@ Se cuentan los mensajes de atención entregados, no las conversaciones. Si super
 
 Sí, con la demo gratuita de la portada, que usa información pública del negocio. No escribas en ella datos de clientes.
 
-Planes con IVA incluido y sin permanencia, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes), solo llamadas 105 €/mes (250 €; 1.510 €, 500 minutos, minuto extra 0,26 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (implantación 790 €; primer año 2.698 € (sin extras), hasta 1.500 mensajes), solo llamadas 215 €/mes (550 €; 3.130 €, 1.000 minutos, minuto extra 0,25 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (implantación 1.290 €; primer año 4.878 € (sin extras), hasta 2.000 mensajes), solo llamadas 345 €/mes (800 €; 4.940 €, 1.600 minutos, minuto extra 0,23 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Api se entrega llave en mano, ya funcionando: no instalas ni programas nada. El precio final y las integraciones se acuerdan según el alcance.
+Planes con IVA incluido y sin permanencia, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes), solo llamadas 105 €/mes (250 €; 1.510 €, 500 minutos, minuto extra 0,26 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (implantación 790 €; primer año 2.698 € (sin extras), hasta 1.500 mensajes), solo llamadas 215 €/mes (550 €; 3.130 €, 1.000 minutos, minuto extra 0,25 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (implantación 1.290 €; primer año 4.878 € (sin extras), hasta 2.000 mensajes), solo llamadas 345 €/mes (800 €; 4.940 €, 1.600 minutos, minuto extra 0,23 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Te lo entregamos funcionando. Tú no instalas nada. El precio final y las integraciones se acuerdan según el alcance.
 
 ## Más preguntas, bien explicadas
 
@@ -1804,11 +1806,11 @@ No necesitas saber de tecnología. Nos cuentas cómo trabajas y montamos el asis
 
 ## Qué pack encaja con tu negocio
 
-Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, citas y recordatorios, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
+Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda con citas, cambios, recordatorios y Google Calendar, ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
 
 - Autónomo: para quien atiende personalmente a sus clientes. Un usuario de atención y respuesta de soporte en un máximo de 24 horas.
 
-- Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas y CRM ligero según la configuración acordada.
+- Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas.
 
 - Pyme: para equipos más grandes. Hasta cinco usuarios de atención, atención prioritaria y herramientas de equipo según el alcance.
 
@@ -1858,7 +1860,7 @@ Se cuentan los mensajes de atención entregados, no las conversaciones. Si super
 
 Sí, con la demo gratuita de la portada, que usa información pública del negocio. No escribas en ella datos de clientes.
 
-Planes con IVA incluido y sin permanencia, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes), solo llamadas 105 €/mes (250 €; 1.510 €, 500 minutos, minuto extra 0,26 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (implantación 790 €; primer año 2.698 € (sin extras), hasta 1.500 mensajes), solo llamadas 215 €/mes (550 €; 3.130 €, 1.000 minutos, minuto extra 0,25 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (implantación 1.290 €; primer año 4.878 € (sin extras), hasta 2.000 mensajes), solo llamadas 345 €/mes (800 €; 4.940 €, 1.600 minutos, minuto extra 0,23 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Api se entrega llave en mano, ya funcionando: no instalas ni programas nada. El precio final y las integraciones se acuerdan según el alcance.
+Planes con IVA incluido y sin permanencia, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes), solo llamadas 105 €/mes (250 €; 1.510 €, 500 minutos, minuto extra 0,26 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (implantación 790 €; primer año 2.698 € (sin extras), hasta 1.500 mensajes), solo llamadas 215 €/mes (550 €; 3.130 €, 1.000 minutos, minuto extra 0,25 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (implantación 1.290 €; primer año 4.878 € (sin extras), hasta 2.000 mensajes), solo llamadas 345 €/mes (800 €; 4.940 €, 1.600 minutos, minuto extra 0,23 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Te lo entregamos funcionando. Tú no instalas nada. El precio final y las integraciones se acuerdan según el alcance.
 
 ## Más preguntas, bien explicadas
 
@@ -1919,11 +1921,11 @@ No necesitas saber de tecnología. Nos cuentas cómo trabajas y montamos el asis
 
 ## Qué pack encaja con tu negocio
 
-Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, citas y recordatorios, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
+Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda con citas, cambios, recordatorios y Google Calendar, ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
 
 - Autónomo: para quien atiende personalmente a sus clientes. Un usuario de atención y respuesta de soporte en un máximo de 24 horas.
 
-- Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas y CRM ligero según la configuración acordada.
+- Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas.
 
 - Pyme: para equipos más grandes. Hasta cinco usuarios de atención, atención prioritaria y herramientas de equipo según el alcance.
 
@@ -1973,7 +1975,7 @@ Se cuentan los mensajes de atención entregados, no las conversaciones. Si super
 
 Sí, con la demo gratuita de la portada, que usa información pública del negocio. No escribas en ella datos de clientes.
 
-Planes con IVA incluido y sin permanencia, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes), solo llamadas 105 €/mes (250 €; 1.510 €, 500 minutos, minuto extra 0,26 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (implantación 790 €; primer año 2.698 € (sin extras), hasta 1.500 mensajes), solo llamadas 215 €/mes (550 €; 3.130 €, 1.000 minutos, minuto extra 0,25 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (implantación 1.290 €; primer año 4.878 € (sin extras), hasta 2.000 mensajes), solo llamadas 345 €/mes (800 €; 4.940 €, 1.600 minutos, minuto extra 0,23 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Api se entrega llave en mano, ya funcionando: no instalas ni programas nada. El precio final y las integraciones se acuerdan según el alcance.
+Planes con IVA incluido y sin permanencia, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes), solo llamadas 105 €/mes (250 €; 1.510 €, 500 minutos, minuto extra 0,26 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (implantación 790 €; primer año 2.698 € (sin extras), hasta 1.500 mensajes), solo llamadas 215 €/mes (550 €; 3.130 €, 1.000 minutos, minuto extra 0,25 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (implantación 1.290 €; primer año 4.878 € (sin extras), hasta 2.000 mensajes), solo llamadas 345 €/mes (800 €; 4.940 €, 1.600 minutos, minuto extra 0,23 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Te lo entregamos funcionando. Tú no instalas nada. El precio final y las integraciones se acuerdan según el alcance.
 
 ## Más preguntas, bien explicadas
 
@@ -1986,7 +1988,7 @@ Más sobre Api
 
 # Todo lo que Api puede hacer por tu negocio
 Api es el asistente de IA y agente de voz de APIbusiness para autónomos y pymes: atiende WhatsApp, redes, correo y llamadas, gestiona citas, presupuestos y pedidos, y pasa a una persona lo que necesita criterio.
-Estas son las funciones de Api que no caben en la portada: la app de tu empresa, la atención telefónica, el catálogo de WhatsApp, la agenda y la forma de empezar. Si prefieres verlas con tu negocio, prueba la demo gratis: no necesitas registrarte.
+Estas son las funciones de Api que no caben en la portada: la app de tu empresa, la atención telefónica, el catálogo de WhatsApp, la agenda y la forma de empezar. Si prefieres verlas con tu negocio, prueba la demo gratis: sin contraseña ni pago.
 Prueba la demo gratis con tu negocio
 
 Responde a tus clientes 24/7 por WhatsApp, Instagram, Facebook, Telegram y correo, y contesta el teléfono con voz cuando tú no puedes. Reserva citas, da presupuestos y gestiona tu negocio con la API oficial de Meta y con un tratamiento de datos conforme al RGPD.
@@ -2291,7 +2293,7 @@ Con tus servicios, tarifas y condiciones como referencia, la IA recoge los datos
 Microempresas y pymes
 
 ### Más apoyo en las tareas de cada día.
-Los packs reúnen funciones adicionales —como agenda, CRM ligero y coordinación del equipo— para ayudarte a organizar el trabajo, según las necesidades de tu empresa.
+Los tres packs incluyen agenda con citas, cambios, recordatorios y Google Calendar, ficha de clientes (CRM) e importación de tus clientes.
 
 
 
@@ -2434,44 +2436,37 @@ Prueba la demo gratis con tu negocio
 
 ## Resultados con WhatsApp: clínicas, estética, talleres y restauración
 
+Son casos publicados de otras empresas, no clientes de APIbusiness. Tus resultados pueden ser distintos.
+
 Ver más ejemplos publicados
 
-12 → 95 citas al mes por WhatsApp en un taller mecánico, y las llamadas al día bajaron de 40 a 15.
-Taller · tres meses · caso publicado por Inbox IA.
-
-0 → 38 reservas de taller por WhatsApp a la semana en una tienda de bicicletas; las llamadas bajaron de 45 a 12 al día.
-Bicicletería con taller · tres meses · caso publicado por Inbox IA.
-
-×2 instalaciones al día en un taller de cinco personas, con respuesta en menos de 10 segundos.
-Taller pequeño · seis meses · caso publicado por Zelix Labs.
++110 % de instalaciones al día en un taller pequeño: de 4-6 a 9-12.
+Taller pequeño · octubre de 2024 a marzo de 2025.
 
 ×40 de retorno de lo invertido en mensajes con recordatorios de revisión por WhatsApp en un concesionario.
 Posventa · un año · caso publicado por WhatsApp.
 
-×6 reservas de citas en un año en una marca dental al pasar a WhatsApp, con un 38 % menos de coste por contacto.
+×6 las reservas de citas de una marca dental al pasar a WhatsApp, frente al año anterior (mayo de 2023 a abril de 2024), con anuncios que abren WhatsApp y un 38 % menos de coste por contacto.
 Odontología · un año · caso publicado por WhatsApp.
 
-+34 % de citas en un centro odontológico: de 300 a 400 al mes con recordatorios y mensajes automáticos.
-Odontología · un trimestre · caso publicado por Spoki.
-
-31 % → 54 % de contactos convertidos en cita en una clínica estética; las ausencias bajaron del 23 % al 11 %.
-Estética · respuesta de 6 horas a 5 minutos · caso publicado por QuickReply.ai.
++34 % de citas en un centro odontológico: de 300 a 400 al mes con recordatorios, mensajes automáticos y publicidad.
+Odontología · octubre a diciembre de 2023.
 
 +25 % de reservas y +18 % de asistencia a las citas en un centro de estética médica.
-Estética médica · asistente 24 horas · caso publicado por OmniChat.
+Estética médica · asistente 24 horas · periodo no publicado.
 
-+21 % de reservas de tratamientos y +17 % de ventas totales con un asistente en WhatsApp.
-Belleza y cosmética · tres meses · caso publicado por WhatsApp.
++21 % de reservas de tratamientos por WhatsApp frente a teléfono y tienda, y +17 % de ventas totales (sin base de comparación publicada).
+Belleza y cosmética · 15/07 a 15/10/2025 · caso publicado por WhatsApp.
 
 +72 % de ventas en un año con campañas y fidelización por WhatsApp en una cadena de pizzerías; 6,3 veces lo invertido en mensajes.
 Restauración · 2023 frente a 2022 · caso publicado por WhatsApp.
-+30 % de reservas de servicios de cejas y labio atribuibles a WhatsApp.
++30 % más reservas de cejas y labio atribuibles a WhatsApp, frente a las mismas fechas del año anterior.
 Belleza · dos meses · caso publicado por WhatsApp.
 
-×6 citas al mes con anuncios que abren WhatsApp y un agente de IA que contesta al instante, también de noche.
-Equipo comercial · tres meses · caso publicado por WhatsApp.
+×6 citas al mes (de 2 a 12) con anuncios que abren WhatsApp y un agente de IA que contesta al instante, también de noche.
+Equipo comercial · periodo no publicado · caso publicado por WhatsApp.
 
-+8 % de reservas y +36 % de registro automático de pacientes en una red de hospitales.
++8 % de reservas de citas y +36 % de pacientes que se registran solos en una red de hospitales. La fuente no indica con qué periodo se compara.
 Salud · dos meses · caso publicado por WhatsApp.
 
 
@@ -2481,22 +2476,24 @@ Resultados concretos de otros negocios. Varían según el sector, el periodo y l
 
 Llamadas que ya no se pierden · casos publicados
 
-### Una llamada sin contestar suele ser un cliente que llama a otro.
+### ¿Y si quien llama y no recibe respuesta prueba con otro negocio?
+
+Son casos publicados de otras empresas, no clientes de APIbusiness. Tus resultados pueden ser distintos.
 
 
 
-CLÍNICA DENTAL · ESPAÑA 38 % → 0 % de llamadas perdidas en 90 días con un agente de voz, y un 42 % más de citas al mes.
-Tres sedes y un solo número · caso publicado por Optimuscall.
+CLÍNICA DENTAL · PORTUGAL 165 citas con un agente de voz.
+Del 1/02 al 30/11/2026.
 
-TALLERES · ESPAÑA 1.200 citas al mes gestionadas por voz en cinco talleres, sin que ningún mecánico deje el motor para coger el teléfono.
-Cadena de cinco talleres · caso publicado por Optimuscall.
+MAQUINARIA · ESTADOS UNIDOS 1.563 llamadas atendidas por una recepcionista de IA en 30 días.
+Noviembre de 2026. Fuente: Telnyx https://telnyx.com/customer-stories/chupp-industrial
 
-QUIROPRÁCTICA · VOZ 44 % de las citas reservadas por el agente de voz llegaron fuera de horario: noches y fines de semana.
-364 llamadas contestadas en 12 meses · caso publicado por Small Biz Strategy.
+QUIROPRÁCTICA · VOZ 44 % de las 48 citas que reservó el agente de voz en una clínica llegaron fuera de horario.
+364 llamadas contestadas · agosto de 2025 a julio de 2026.
 
 
 
-Resultados que publicó cada empresa citada sobre su cliente; no son resultados de Api. En un análisis de 16,7 millones de llamadas perdidas (2026), el 69 % nunca se devolvió en 48 horas.
+Cifras publicadas por terceros; no son resultados de Api. Además, en un análisis de 16,7 millones de llamadas perdidas durante tres meses, siete de cada diez no se habían devuelto a las 48 horas.
 
 
 Calcula lo que supondría en tu negocio · Prueba la demo gratis con tu negocio
@@ -2594,13 +2591,15 @@ Segunda ronda: probamos juntos respuestas, precios, reglas y derivaciones antes 
 
 Qué pack encaja con tu negocio
 
-Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, citas y recordatorios, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
+Los tres packs tienen la misma base: una guía propia con la información de tu negocio, atención en los canales acordados, preparación y envío de presupuestos con tus tarifas, agenda con citas, cambios, recordatorios y Google Calendar, ficha de clientes (CRM), importación de tus clientes, resúmenes y soporte. La implantación se paga una vez y la cuota mensual mantiene el servicio activo, sin cuota de mantenimiento aparte.
 
 Autónomo: para quien atiende personalmente a sus clientes. Un usuario de atención y respuesta de soporte en un máximo de 24 horas.
 
-Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas y CRM ligero según la configuración acordada.
+Empresa: para equipos pequeños que comparten consultas. Hasta tres usuarios, soporte en un máximo de 12 horas.
 
 Pyme: para equipos más grandes. Hasta cinco usuarios de atención, atención prioritaria y herramientas de equipo según el alcance.
+
+Los tres packs incluyen agenda con citas, cambios, recordatorios y Google Calendar, ficha de clientes (CRM) e importación de tus clientes.
 
 Ejemplo de conversación
 
@@ -2660,7 +2659,7 @@ Se cuentan los mensajes de atención entregados, no las conversaciones. Si super
 
 Sí, con la demo gratuita de la portada, que usa información pública del negocio. No escribas en ella datos de clientes.
 
-Planes con IVA incluido y sin permanencia, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes), solo llamadas 105 €/mes (250 €; 1.510 €, 500 minutos, minuto extra 0,26 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (implantación 790 €; primer año 2.698 € (sin extras), hasta 1.500 mensajes), solo llamadas 215 €/mes (550 €; 3.130 €, 1.000 minutos, minuto extra 0,25 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (implantación 1.290 €; primer año 4.878 € (sin extras), hasta 2.000 mensajes), solo llamadas 345 €/mes (800 €; 4.940 €, 1.600 minutos, minuto extra 0,23 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Api se entrega llave en mano, ya funcionando: no instalas ni programas nada. El precio final y las integraciones se acuerdan según el alcance.
+Planes con IVA incluido y sin permanencia, siempre con el total: Autónomo: solo mensajería 85 €/mes (implantación 499 €; primer año 1.519 € (sin extras), hasta 1.000 mensajes), solo llamadas 105 €/mes (250 €; 1.510 €, 500 minutos, minuto extra 0,26 €), mensajería + llamadas 190 €/mes (624 €; 2.904 €); Empresa: solo mensajería 159 €/mes (implantación 790 €; primer año 2.698 € (sin extras), hasta 1.500 mensajes), solo llamadas 215 €/mes (550 €; 3.130 €, 1.000 minutos, minuto extra 0,25 €), mensajería + llamadas 374 €/mes (1.065 €; 5.553 €); Pyme: solo mensajería 299 €/mes (implantación 1.290 €; primer año 4.878 € (sin extras), hasta 2.000 mensajes), solo llamadas 345 €/mes (800 €; 4.940 €, 1.600 minutos, minuto extra 0,23 €), mensajería + llamadas 644 €/mes (1.690 €; 9.418 €). Te lo entregamos funcionando. Tú no instalas nada. El precio final y las integraciones se acuerdan según el alcance.
 
 Habla con nosotros
 
