@@ -157,6 +157,16 @@ prueba('Colombia: una respuesta en euros no se ve, no suena y no viaja en el his
   await n.c.close();
 });
 
+prueba('saludo al abrir: se para antes de 3 s de fichero, deja el texto entero y después escucha', async () => {
+  const n = await abre();
+  await n.hasta('micro');
+  const r = await n.reg(), corte = de(r, 'pausa').find(x => x.en > 1);
+  ok(corte && corte.en >= 2.84 && corte.en < 3.32, 'corte fuera de la pausa del mp3: ' + JSON.stringify(r));
+  ok(de(r, 'micro')[0].t - de(r, 'suena')[0].t < 3800, 'tarda en escuchar');
+  ok(/Pregúntame lo que quieras/.test(await n.p.evaluate(() => window.__apivoz.texto())), 'texto del saludo');
+  await n.c.close();
+});
+
 (async () => {
   navegador = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   let mal = 0, hechas = 0;

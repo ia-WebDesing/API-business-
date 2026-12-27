@@ -620,7 +620,8 @@
   /* iPhone/iPad: con el micrófono usado, iOS deja la sesión de audio en «reproducir y grabar» y la voz suena más baja.
      Mientras Api habla se pide sesión de solo reproducción y al abrir el micrófono se devuelve a automática (Safari 16.4+; en el resto no hace nada). */
   function sesionAudio(tipo) { try { if (navigator.audioSession && navigator.audioSession.type !== tipo) navigator.audioSession.type = tipo; } catch (e) {} }
-  function hablar(texto, id, token, listo, trozos) {
+  /* corte: segundo del mp3 local donde se para (solo el saludo al abrir). */
+  function hablar(texto, id, token, listo, trozos, corte) {
     var mi = ++llamada, ya = false; rutaVoz = '';
     function arranca() { if (mi !== llamada) return; if (!ya) { ya = true; setEstado('hablando'); } if (listo) { var l = listo; listo = null; l(); } }
     function termina() {
@@ -640,7 +641,7 @@
     var pasos = [];
     if (token && IA_ACTIVA) pasos.push(function () { return trozos ? pasoTrozos(trozos, mi, arranca, termina) : pasoIA(token, texto, mi, arranca, termina); });
     /* packs, crm y agenda: el mp3 grabado dice el texto anterior; hasta regrabarlo suena la voz de IA o la del navegador. */
-    if (id && !/^(packs|crm|agenda)$/.test(id)) pasos.push(function () { return pasoMp3(id, mi, arranca, termina); });
+    if (id && !/^(packs|crm|agenda)$/.test(id)) pasos.push(function () { return pasoMp3(id, mi, arranca, termina, corte); });
     pasos.push(function () { return pasoNavegador(texto, mi, arranca, termina); });
     intenta(pasos, 0);
   }
@@ -753,11 +754,12 @@
       s.connect(g); g.connect(lim); lim.connect(an); an.connect(c.destination); analyser = an; ampBuf = new Uint8Array(an.fftSize);
     } catch (e) { analyser = null; ampBuf = null; }
   }
-  function pasoMp3(id, mi, arranca, termina) {
+  function pasoMp3(id, mi, arranca, termina, corte) {
     return new Promise(function (ok, ko) {
       var a = new Audio(base + 'voz/api-' + id + '.mp3'), listo = false; audEl = a;
       a.addEventListener('error', function () { if (!listo) ko(); });
       a.onended = function () { termina(); };
+      if (corte) a.ontimeupdate = function () { if (mi === llamada && a.currentTime >= corte) { a.ontimeupdate = a.onended = null; a.pause(); termina(); } };
       a.defaultPlaybackRate = VEL; a.playbackRate = VEL; sinCambioDeTono(a);
       /* Igual que la voz de IA: se espera (hasta 0,8 s) a que el contexto de audio despierte, para que la frase pase por la ganancia y suene al mismo volumen. */
       var cx = ES_IOS ? null : ctxAudio();
@@ -1002,7 +1004,8 @@
     setEstado('reposo'); estatus('Api se presenta…');
     if (!SR) estatus('Escríbeme tu pregunta');
     gesto('saludo'); r3('saluda');
-    hablar(BY.hola.t, 'hola', null, null);
+    /* Saludo corto: el mp3 se para en la pausa que sigue a «tu asistente personal» (2,86 s de fichero; unos 2,4 s al oído). El texto entero queda en pantalla. */
+    hablar(BY.hola.t, 'hola', null, null, null, 2.86);
     try { bCerrar.focus({ preventScroll: true }); } catch (e) {}
   }
   function cerrarModo() {
