@@ -299,6 +299,7 @@
     '#api-modo::after,.apimo-lluvia,.apimo-pie,#api-modo .apimo-bar button+button{display:none!important}',
     /* La respuesta escrita va entre el aviso y los botones; si es larga, se desliza dentro */
     '#api-modo .apimo-sub{order:1;width:min(300px,calc(100vw - 20px));max-width:none;max-height:34vh;max-height:max(96px,min(34dvh,calc(100dvh - 480px)));margin:0 0 0 calc(8px - var(--apimo-izq,0px));text-align:left;font-size:.95rem;background:rgba(5,10,16,.95);color:#f8f8f6;flex:none}',
+    '@media(min-width:701px){#api-modo .apimo-sub.apimo-saludo{width:min(480px,calc(100vw - 20px))}}', /* el saludo, en 2 líneas como máximo */
     '.apimo-centro{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:8px;padding:0;max-width:none;width:max-content;max-width:calc(100vw - 14px)}',
     '.apimo-escena{order:0;height:155px;width:124px;min-height:0;aspect-ratio:auto;flex:none}',
     '@media(min-width:900px){.apimo-escena{height:190px;width:152px}}',
@@ -618,12 +619,14 @@
   /* iPhone/iPad: con el micrófono usado, iOS deja la sesión de audio en «reproducir y grabar» y la voz suena más baja.
      Mientras Api habla se pide sesión de solo reproducción y al abrir el micrófono se devuelve a automática (Safari 16.4+; en el resto no hace nada). */
   function sesionAudio(tipo) { try { if (navigator.audioSession && navigator.audioSession.type !== tipo) navigator.audioSession.type = tipo; } catch (e) {} }
-  function hablar(texto, id, token, listo) {
+  /* corte: segundo del mp3 local donde se para (solo el saludo al abrir). */
+  function hablar(texto, id, token, listo, trozos, corte) {
     var mi = ++llamada, ya = false; rutaVoz = '';
+    if (sinAudio) { sinAudio = false; pintaSub(); }
     function arranca() { if (mi !== llamada) return; if (!ya) { ya = true; setEstado('hablando'); } if (listo) { var l = listo; listo = null; l(); } }
     function termina() {
       if (mi !== llamada) return;
-      if (!ya) { rutaVoz = 'texto'; if (abierto && ultimoTexto && !verTexto) { verTexto = true; bTexto.setAttribute('aria-pressed', 'true'); bTexto.textContent = 'Ocultar texto'; pintaSub(); } }
+      if (!ya) { rutaVoz = 'texto'; if (abierto) { sinAudio = true; pintaSub(); } }
       if (listo) { var l = listo; listo = null; l(); }
       analyser = null; ampBuf = null; finVozT = Date.now();
       setEstado('reposo'); siguienteTurno(!ya);
@@ -636,10 +639,10 @@
     if (!speakOn || !texto) { termina(); return; }
     sesionAudio('playback');
     var pasos = [];
-    if (token && IA_ACTIVA) pasos.push(function () { return pasoIA(token, mi, arranca, termina); });
+    if (token && IA_ACTIVA) pasos.push(function () { return trozos ? pasoTrozos(trozos, mi, arranca, termina) : pasoIA(token, texto, mi, arranca, termina); });
     /* Los mp3 grabados dicen euros y «Independiente»: no valen para una respuesta en pesos o de independientes */
     /* packs, crm y agenda: el mp3 grabado dice el texto anterior. */
-    if (id && !/^(packs|crm|agenda)$/.test(id) && !/pesos|COP|ndependiente/i.test(texto)) pasos.push(function () { return pasoMp3(id, mi, arranca, termina); });
+    if (id && !/^(packs|crm|agenda)$/.test(id) && !/pesos|COP|ndependiente/i.test(texto)) pasos.push(function () { return pasoMp3(id, mi, arranca, termina, corte); });
     pasos.push(function () { return pasoNavegador(texto, mi, arranca, termina); });
     intenta(pasos, 0);
   }
@@ -681,18 +684,65 @@
       s.start(0); rutaVoz = 'ia'; arranca();
     });
   }
-  function pasoIA(token, mi, arranca, termina) {
+  /* El audio ya pedido se guarda en memoria 30 minutos, por país y texto exacto: repetir una respuesta no vuelve a generarla. Solo audio correcto. */
+  var vozMem = {}, vozClaves = [], VOZ_MEM_MS = 1800000, VOZ_MEM_MAX = 30;
+  function pedirVoz(token, texto) {
+    var k = paisActual() + '|' + texto, g = vozMem['$' + k];
+    if (g && Date.now() - g.t < VOZ_MEM_MS) return Promise.resolve(g.datos.slice(0));
     return new Promise(function (ok, ko) {
       var ab = typeof AbortController === 'function' ? new AbortController() : null, t = setTimeout(function () { if (ab) ab.abort(); }, VOZ_TIMEOUT);
       abVoz = ab;
       fetch(IA_URL + '/v1/api-web/voz', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: token }), signal: ab ? ab.signal : undefined, credentials: 'omit', cache: 'no-store' })
         .then(function (r) { if (!r.ok || !/^audio\//.test(r.headers.get('content-type') || '')) throw new Error('voz'); return r.arrayBuffer(); })
         .then(function (datos) {
-          clearTimeout(t); if (mi !== llamada) { ok(); return; }
-          return viaElemento(datos, mi, arranca, termina).then(function () { ok(); }, function () { return viaBuffer(datos, mi, arranca, termina).then(function () { ok(); }); });
+          clearTimeout(t);
+          if (!vozMem['$' + k]) vozClaves.push('$' + k);
+          vozMem['$' + k] = { datos: datos.slice(0), t: Date.now() };
+          if (vozClaves.length > VOZ_MEM_MAX) delete vozMem[vozClaves.shift()];
+          ok(datos);
         })
-        .catch(function () { clearTimeout(t); ko(); });
+        .catch(function (e) { clearTimeout(t); ko(e); });
     });
+  }
+  function viaAudio(datos, mi, arranca, fin) { return viaElemento(datos, mi, arranca, fin).catch(function () { return viaBuffer(datos, mi, arranca, fin); }); }
+  function pasoIA(token, texto, mi, arranca, termina) {
+    return pedirVoz(token, texto).then(function (datos) { if (mi === llamada) return viaAudio(datos, mi, arranca, termina); });
+  }
+  /* Trozo siguiente en el mismo <audio> del primero: Safari no deja empezar otro sin un toque, y ya lleva puesto el efecto. */
+  function otroTrozo(a, datos, mi, fin) {
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(new Blob([datos], { type: 'audio/mpeg' }));
+      function suelta() { if (blobUrl === url) { try { URL.revokeObjectURL(url); } catch (e) {} blobUrl = ''; } }
+      blobUrl = url; a.onended = function () { suelta(); fin(); };
+      a.src = url; a.defaultPlaybackRate = VEL; a.playbackRate = VEL; sinCambioDeTono(a);
+      a.play().then(function () { if (mi !== llamada) { try { a.pause(); } catch (e) {} suelta(); } res(); },
+        function (e) { suelta(); if (mi !== llamada) { res(); return; } if (audEl === a) audEl = null; rej(e); });
+    });
+  }
+  /* Voz de IA por trozos: suena el primero mientras se pide el siguiente, de uno en uno. Si falla el primero, como siempre; si falla otro,
+     la voz del navegador dice solo lo que falta. El turno acaba con el último. */
+  function pasoTrozos(trozos, mi, arranca, termina) {
+    var prox = null;
+    function pide(i) { return i < trozos.length ? pedirVoz(trozos[i].token, trozos[i].texto).catch(function () { return null; }) : null; }
+    function falta(i) { if (mi !== llamada) return; sinAudio = true; pintaSub(); pasoNavegador(trozos.slice(i).map(function (x) { return x.texto; }).join(' '), mi, arranca, termina).catch(termina); }
+    function suena(i, datos) {
+      function sigue() {
+        if (mi !== llamada) return;
+        if (i + 1 >= trozos.length) { termina(); return; }
+        prox.then(function (d) { if (mi !== llamada) return; if (!d) { falta(i + 1); return; } suena(i + 1, d).catch(function () { falta(i + 1); }); });
+      }
+      var a = audEl, p;
+      if (!i) p = viaAudio(datos, mi, arranca, sigue);
+      else if (a) p = otroTrozo(a, datos, mi, sigue).catch(function () { return viaBuffer(datos, mi, arranca, sigue); });
+      else p = viaBuffer(datos, mi, arranca, sigue);
+      return p.then(function () { if (mi === llamada) prox = pide(i + 1); });
+    }
+    return pide(0).then(function (d) { if (mi !== llamada) return; if (!d) throw new Error('voz'); return suena(0, d); });
+  }
+  /* El Worker nuevo manda la voz partida (2 o 3 trozos); el publicado hasta ahora, solo vozToken. */
+  function trozosDe(j) {
+    var v = j.vozTrozos;
+    return Array.isArray(v) && v.length > 1 && v.length <= 3 && v.every(function (x) { return x && typeof x.texto === 'string' && x.texto && typeof x.token === 'string' && x.token; }) ? v : null;
   }
   /* mp3 local. Fuera de iOS se pasa por un AnalyserNode para que el robot siga el volumen real; si algo falla, el audio suena igual y el robot usa sílabas simuladas. */
   function medirElemento(a) {
@@ -705,11 +755,12 @@
       s.connect(g); g.connect(lim); lim.connect(an); an.connect(c.destination); analyser = an; ampBuf = new Uint8Array(an.fftSize);
     } catch (e) { analyser = null; ampBuf = null; }
   }
-  function pasoMp3(id, mi, arranca, termina) {
+  function pasoMp3(id, mi, arranca, termina, corte) {
     return new Promise(function (ok, ko) {
       var a = new Audio(base + 'voz/api-' + id + '.mp3'), listo = false; audEl = a;
       a.addEventListener('error', function () { if (!listo) ko(); });
       a.onended = function () { termina(); };
+      if (corte) a.ontimeupdate = function () { if (mi === llamada && a.currentTime >= corte) { a.ontimeupdate = a.onended = null; a.pause(); termina(); } };
       a.defaultPlaybackRate = VEL; a.playbackRate = VEL; sinCambioDeTono(a);
       /* Igual que la voz de IA: se espera (hasta 0,8 s) a que el contexto de audio despierte, para que la frase pase por la ganancia y suene al mismo volumen. */
       var cx = ES_IOS ? null : ctxAudio();
@@ -740,9 +791,18 @@
   }
 
   /* ---------- Respuesta en pantalla: sin chat; solo botones de acción y, a petición, subtítulos ---------- */
-  var asked = {}, lastId = null, ultimoTexto = '', verTexto = true, botonesAct = [];
+  /* Lo que dice Api, por escrito. En móvil (mismo corte de 700 px que la burbuja) no se escribe; en ordenador, solo el saludo.
+     ¿Escribir también las respuestas en ordenador? Basta con poner esto en true. Se ve siempre si el audio falla, si se preguntó escribiendo o con «Ver texto». */
+  var ORDENADOR_ESCRIBE_RESPUESTAS = false;
+  var mqMovil = window.matchMedia ? matchMedia('(max-width: 700px)') : null;
+  var asked = {}, lastId = null, ultimoTexto = '', verTexto = false, sinAudio = false, escrito = false, botonesAct = [];
   var RE_HREF = /^(https:\/\/www\.apibusiness\.app\/[A-Za-z0-9\-_\/.#?=]*|https:\/\/wa\.me\/34685758321(\?text=[A-Za-z0-9%+]*)?|\/[A-Za-z0-9\-_\/.#?=]*)$/;
-  function pintaSub() { sub.textContent = ultimoTexto; sub.hidden = !(verTexto && ultimoTexto); }
+  function pintaSub() {
+    var deSerie = !(mqMovil && mqMovil.matches) && (ORDENADOR_ESCRIBE_RESPUESTAS || ultimoTexto === BY.hola.t);
+    sub.classList.toggle('apimo-saludo', ultimoTexto === BY.hola.t);
+    sub.textContent = ultimoTexto; sub.hidden = !(ultimoTexto && (verTexto || sinAudio || escrito || deSerie));
+  }
+  if (mqMovil && mqMovil.addEventListener) mqMovil.addEventListener('change', pintaSub);
   /* links: ids de L ('demo', 'wa'…) o {etiqueta, href} del Worker. Máximo 2 botones grandes, la demo primero. */
   function botones(links) {
     acc.textContent = ''; botonesAct = [];
@@ -769,6 +829,8 @@
     return l.concat(['demo', 'wa']);
   }
 
+  /* En Colombia no vale nada en euros: ni el texto ni la voz de la IA, y tampoco viaja en el historial. */
+  var RE_EUROS = /€|\beuros?\b|\bEUR\b/i;
   /* Pregunta a la IA en directo. Devuelve la respuesta validada o null (el llamador usa entonces las respuestas locales). */
   function preguntarIA(q, mi) {
     return new Promise(function (ok) {
@@ -776,7 +838,7 @@
       abIA = ab;
       var pagina = /^\/[A-Za-z0-9\-_\/.]*$/.test(location.pathname) ? location.pathname : '/';
       fetch(IA_URL + '/v1/api-web', { method: 'POST', headers: { 'content-type': 'application/json' }, signal: ab ? ab.signal : undefined, credentials: 'omit', cache: 'no-store',
-        body: JSON.stringify({ pregunta: q.slice(0, 400), historial: hist.slice(-6), pagina: pagina, pais: paisActual() }) })
+        body: JSON.stringify({ pregunta: q.slice(0, 400), historial: hist.filter(function (h) { return paisActual() !== 'CO' || h.rol !== 'api' || !RE_EUROS.test(h.texto); }).slice(-6), pagina: pagina, pais: paisActual() }) })
         .then(function (r) { return r.json().then(function (j) { return { r: r, j: j }; }); })
         .then(function (x) {
           clearTimeout(t); var j = x.j;
@@ -801,18 +863,19 @@
     hist.push({ rol: 'api', texto: String(j.texto).slice(0, 600) }); if (hist.length > 12) hist = hist.slice(-12);
     var g = POSITIVO.test(norm(q || '')) ? 'celebra' : (GESTOS.indexOf(j.gesto) >= 0 ? j.gesto : 'explica'); gesto(g); if (g === 'senala-demo') pulsarDemo();
   }
-  function ask(q, hintId) {
+  function ask(q, hintId, porEscrito) {
     q = (q || '').trim(); if (!q) return;
+    escrito = !!porEscrito;
     desbloquear(); parar(true); var mi = ++pet; if (abIA) { try { abIA.abort(); } catch (e) {} abIA = null; }
     acc.textContent = ''; botonesAct = []; vacios = 0;
     if (IA_ACTIVA && !iaMuerta) {
       setEstado('pensando');
       preguntarIA(q, mi).then(function (j) {
         if (mi !== pet || !abierto) return;
-        if (!j) { setEstado('reposo'); respuestaLocal(q, hintId); return; }
+        if (!j || (paisActual() === 'CO' && RE_EUROS.test(j.texto))) { setEstado('reposo'); respuestaLocal(q, hintId); return; }
         var mostrado = false;
         function mostrar() { if (mostrado || mi !== pet) return; mostrado = true; hist.push({ rol: 'usuario', texto: q.slice(0, 400) }); respuestaIA(j, q); }
-        if (speakOn && j.vozToken) { setTimeout(mostrar, ESPERA_TEXTO_VOZ); hablar(j.texto, null, j.vozToken, mostrar); }
+        if (speakOn && j.vozToken) { setTimeout(mostrar, ESPERA_TEXTO_VOZ); hablar(j.texto, null, j.vozToken, mostrar, trozosDe(j)); }
         else { mostrar(); hablar(j.texto, null, null, null); }
       });
       return;
@@ -947,12 +1010,13 @@
     antesFoco = document.activeElement; layer.hidden = false; btn.setAttribute('aria-expanded', 'true'); btn.hidden = true;
     escena.insertBefore(robotEl, toca);
     cargar3d(); actualizaPausa(); recogido = false; layer.classList.remove('apimo-mini'); scroll0 = window.pageYOffset;
-    esc.hidden = !!SR; acc.textContent = ''; botonesAct = []; verTexto = true; bTexto.setAttribute('aria-pressed', 'true'); bTexto.textContent = 'Ocultar texto';
-    ultimoTexto = BY.hola.t; pintaSub();
+    esc.hidden = !!SR; acc.textContent = ''; botonesAct = [];
+    sinAudio = false; escrito = false; ultimoTexto = BY.hola.t; pintaSub();
     setEstado('reposo'); estatus('Api se presenta…');
     if (!SR) estatus('Escríbeme tu pregunta');
     gesto('saludo'); r3('saluda');
-    hablar(BY.hola.t, 'hola', null, null);
+    /* Saludo corto: el mp3 se para en la pausa que sigue a «tu asistente personal» (2,86 s de fichero; unos 2,4 s al oído). El texto entero queda en pantalla. */
+    hablar(BY.hola.t, 'hola', null, null, null, 2.86);
     try { bCerrar.focus({ preventScroll: true }); } catch (e) {}
   }
   function cerrarModo() {
@@ -1003,7 +1067,7 @@
     else { pausarEscucha('Micrófono en pausa. Toca a Api para hablar'); if (estado === 'escuchando') setEstado('reposo'); estatus('Micrófono en pausa. Toca a Api para hablar'); }
   });
   bTexto.addEventListener('click', function () { verTexto = !verTexto; bTexto.setAttribute('aria-pressed', verTexto ? 'true' : 'false'); bTexto.textContent = verTexto ? 'Ocultar texto' : 'Ver texto'; pintaSub(); });
-  esc.addEventListener('submit', function (e) { e.preventDefault(); var v = inp.value; inp.value = ''; if (v.trim()) ask(v); });
+  esc.addEventListener('submit', function (e) { e.preventDefault(); var v = inp.value; inp.value = ''; if (v.trim()) ask(v, null, true); });
   acc.addEventListener('click', function (e) {
     var a = e.target && e.target.closest && e.target.closest('a'); if (!a) return;
     var h = a.getAttribute('href') || '';

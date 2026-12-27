@@ -128,6 +128,15 @@ for f in ficheros:
             if not os.path.exists(dest) and not os.path.exists(dest + ".html"):
                 rojo(f"{f}: enlace interno roto {u}")
 
+# 5) Voz de Api en el navegador (trozos, cortes, memoria de audio, Colombia)
+import shutil, subprocess
+if shutil.which("node"):
+    r = subprocess.run(["node", os.path.join(ROOT, "scripts", "prueba-voz.js")], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    print(r.stdout, end="")
+    if r.returncode: rojo("scripts/prueba-voz.js: fallan las pruebas de la voz")
+else:
+    print("AVISO: prueba-voz no ejecutada, falta node")
+
 if fallos:
     for x in fallos[:80]: print("ROJO:", x)
     if len(fallos) > 80: print(f"… y {len(fallos)-80} más")
