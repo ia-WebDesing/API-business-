@@ -71,7 +71,7 @@ for f in ficheros:
             rojo(f"{f}: forma «+ precio» de sumar la voz ({rx})")
 
 # 3) Portada y Colombia: tres opciones, cifras, frases obligatorias
-LLAVE = "Api se entrega llave en mano, ya funcionando. No instalas ni programas nada."
+LLAVE = "Te lo entregamos funcionando. Tú no instalas nada."
 for f, T, co in (("index.html", ES, False), ("colombia.html", CO, True)):
     if not os.path.exists(os.path.join(ROOT, f)):
         rojo(f"falta {f}"); continue
