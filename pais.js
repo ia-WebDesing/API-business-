@@ -55,6 +55,8 @@
     ['cuesta desde 69 € (precio de ejemplo)', 'tiene un precio que depende del vehículo (ejemplo)']];
   function aColombia(t) {
     SIN_CIFRA.forEach(function (x) { t = t.replace(x[0], x[1]); });
+    /* En Colombia se llaman escuelas de conducción; las direcciones (URL) no se tocan */
+    t = t.replace(/(^|[^-\/\wÁÉÍÓÚáéíóúñ%=.])([Aa])utoescuela(s?)(?![-\wáéíóúñ]|\.html)/g, function (_, a, l, s) { return a + (l === 'A' ? 'E' : 'e') + 'scuela' + s + ' de conducción'; });
     return t.replace(RE_EUR, function (todo, antes, lista) {
       var falta = false;
       var r = lista.replace(RE_NUM, function (n) { if (!COP.hasOwnProperty(n)) { falta = true; return n; } return pesos(COP[n]); });
