@@ -441,6 +441,12 @@ for (const ancho of [360, 390, 1024, 1440]) prueba('E primera pantalla: ni robot
 
 /* La cuenta de cierre, vía por vía, con reloj simulado. Las dos portadas: una usa api-voz.js y la otra api-voz-co.js */
 const abierta = async (p, seg) => { await p.clock.fastForward(seg * 1000); await p.waitForTimeout(300); return p.locator('#api-modo').isVisible(); };
+/* Para «se cierra»: se espera a que la cuenta esté armada (en reposo) y a que la ventana se oculte, no a un tiempo fijo, que con el equipo cargado no llegaba */
+const cierra = async (p, seg) => {
+  await p.waitForFunction(() => window.__apivoz.estado() === 'reposo', null, { polling: 100, timeout: 15000 }).catch(() => {});
+  await p.clock.fastForward(seg * 1000);
+  return p.locator('#api-modo').waitFor({ state: 'hidden', timeout: 5000 }).then(() => true, () => false);
+};
 const enEstatus = (p, texto) => p.waitForFunction(t => document.querySelector('.apimo-est').textContent.includes(t), texto, { polling: 200, timeout: 20000 });
 const enEstado = (p, e) => p.waitForFunction(x => window.__apivoz.estado() === x, e, { polling: 200, timeout: 60000 });
 /* El botón está hoy oculto por CSS (desde el modo sin ventana): se simula el toque */
@@ -466,26 +472,26 @@ for (const [zona, ruta] of [['Europe/Madrid', '/'], ['America/Bogota', '/colombi
     const n = await modoAbierto(zona, ruta, mic);
     if (mic === 'mudo') await n.p.clock.fastForward(8500);
     await enEstatus(n.p, aviso);
-    ok(await abierta(n.p, 5), 'se cerró antes de tiempo'); ok(!await abierta(n.p, 10), 'no se cierra: ' + await n.p.evaluate(() => window.__apivoz.estado() + ' | ' + window.__apivoz.estatus()));
+    ok(await abierta(n.p, 5), 'se cerró antes de tiempo'); ok(await cierra(n.p, 10), 'no se cierra: ' + await n.p.evaluate(() => window.__apivoz.estado() + ' | ' + window.__apivoz.estatus()));
   });
   prueba('D sin reconocimiento de voz, la respuesta se cierra a los 60 s ' + ruta, async () => {
     const n = await modoAbierto(zona, ruta, '');
     await n.p.evaluate(() => window.__apivoz.preguntar('qué hace api')); await callada(n.p);
-    ok(await abierta(n.p, 45), 'se cerró antes de tiempo'); ok(!await abierta(n.p, 20), 'no se cierra');
+    ok(await abierta(n.p, 45), 'se cerró antes de tiempo'); ok(await cierra(n.p, 20), 'no se cierra');
   });
   prueba('D escuchando no cierra y Silenciar el micrófono cuenta desde ese toque ' + ruta, async () => {
     const n = await modoAbierto(zona, ruta, 'escucha');
     await enEstado(n.p, 'escuchando');
     ok(await abierta(n.p, 15) && await n.p.evaluate(() => window.__apivoz.estado()) === 'escuchando', 'se cerró escuchando');
     await silencia(n.p);
-    ok(await abierta(n.p, 5), 'se cerró antes de tiempo'); ok(!await abierta(n.p, 10), 'no se cierra tras silenciar');
+    ok(await abierta(n.p, 5), 'se cerró antes de tiempo'); ok(await cierra(n.p, 10), 'no se cierra tras silenciar');
   });
   prueba('D Silenciar el micrófono en reposo vuelve a contar desde el toque ' + ruta, async () => {
     const n = await modoAbierto(zona, ruta, '');
     await callada(n.p);
     await n.p.evaluate(() => window.__apivoz.preguntar('qué hace api')); await callada(n.p);
     ok(await abierta(n.p, 45), 'se cerró antes'); await silencia(n.p);
-    ok(await abierta(n.p, 45), 'el toque no reinició'); ok(!await abierta(n.p, 20), 'no se cierra');
+    ok(await abierta(n.p, 45), 'el toque no reinició'); ok(await cierra(n.p, 20), 'no se cierra');
   });
   /* Con la cuenta de 12 s ya corriendo, se toca a Api y la respuesta tarda: pensando no se cierra. El límite de la IA (8 s) se alarga
      solo aquí; si no, a los 8 s ya contesta con las respuestas preparadas. */
@@ -545,11 +551,11 @@ for (const [zona, ruta] of [['Europe/Madrid', '/'], ['America/Bogota', '/colombi
   prueba('D en WebKit (perfil iPhone) la respuesta se cierra a los 60 s sin actividad, no antes ' + ruta, async () => {
     const { n, motor } = await iphone();
     try {
-      ok(await abierta(n.p, 45), 'se cerró antes de tiempo'); ok(!await abierta(n.p, 20), 'sigue abierta a los 65 s');
+      ok(await abierta(n.p, 45), 'se cerró antes de tiempo'); ok(await cierra(n.p, 20), 'sigue abierta a los 65 s');
       await (await robot(n.p)).click({ force: true }); await n.p.waitForTimeout(3000);
       /* La cuenta empieza al terminar de hablar */
       await enEstatus(n.p, 'Tócame');
-      ok(await abierta(n.p, 5), 'el saludo se cerró antes'); ok(!await abierta(n.p, 10), 'el saludo no se cierra a los 12 s');
+      ok(await abierta(n.p, 5), 'el saludo se cerró antes'); ok(await cierra(n.p, 10), 'el saludo no se cierra a los 12 s');
     } finally { await motor.close(); }
   });
   prueba('D tocar o escribir reinicia la cuenta y con texto a medias no se cierra ' + ruta, async () => {
@@ -563,7 +569,7 @@ for (const [zona, ruta] of [['Europe/Madrid', '/'], ['America/Bogota', '/colombi
       await n.p.locator('#api-modo input').fill('y cuánto');
       ok(await abierta(n.p, 70), 'se cerró mientras escribía'); ok(await abierta(n.p, 70), 'se cerró con texto a medias');
       await n.p.locator('#api-modo input').fill('');
-      ok(!await abierta(n.p, 65), 'con la caja vacía no se cierra');
+      ok(await cierra(n.p, 65), 'con la caja vacía no se cierra');
     } finally { await motor.close(); }
   });
   prueba('D con solo espacios en la caja se cierra; con texto no ' + ruta, async () => {
@@ -572,9 +578,115 @@ for (const [zona, ruta] of [['Europe/Madrid', '/'], ['America/Bogota', '/colombi
     await n.p.locator('#api-modo input').fill('y cuánto');
     ok(await abierta(n.p, 70), 'se cerró con texto a medias');
     await n.p.locator('#api-modo input').fill('   ');
-    ok(!await abierta(n.p, 65), 'con solo espacios no se cierra');
+    ok(await cierra(n.p, 65), 'con solo espacios no se cierra');
   });
 }
+
+/* ---------- F: fallos del 26/12 ---------- */
+const SECTORES = ['autoescuelas', 'bicicletas-y-patinetes', 'centros-de-estetica', 'clinicas-veterinarias', 'clinicas', 'gimnasios-y-entrenadores', 'inmobiliarias', 'restaurantes-y-pizzerias', 'salud-con-cita', 'talleres-mecanicos'].map(x => `asistente-ia-para-${x}.html`);
+const PROHIBIDO_CO = /€|\bITV\b|\bpisos?\b|vosotr|vuestr|(?:áis|éis)(?![a-záéíóúñ])|RGPD|autoescuela|Unión Europea/i;
+/* Todo lo que lee un visitante: texto (también el plegado), título de pestaña, descripciones, alt y aria-label. El robot se prueba aparte */
+const leido = p => p.evaluate(() => {
+  const c = document.body.cloneNode(true); c.querySelectorAll('script,style,#api-modo,#api-voz-btn,.api-pais').forEach(x => x.remove());
+  return [document.title, c.textContent, ...[...document.querySelectorAll('meta[content],[alt],[aria-label],[title]')]
+    .filter(e => !e.closest('#api-modo,#api-voz-btn,.api-pais')).flatMap(e => ['content', 'alt', 'aria-label', 'title'].map(a => e.getAttribute(a) || ''))].join('\n');
+});
+const enlaces = p => p.evaluate(() => [...document.querySelectorAll('a[href]')].filter(a => !a.closest('#api-modo,.api-pais')).map(a => a.getAttribute('href')).join('\n'));
+const malo = (t, re) => { const m = t.match(re); return m && t.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, ' '); };
+
+prueba('F colombia.html sin el aviso de precios en euros', async () => {
+  ok(!/muestran precios en euros/.test(lee('colombia.html')), 'sigue el aviso');
+});
+for (const ancho of [390, 1440]) {
+  prueba('F sectores: Colombia sin palabras de España y España como el fichero, por clic ' + ancho, async () => {
+    const n = await abre({ zona: 'Europe/Madrid', ancho }), sin = await abre({ zona: 'Europe/Madrid', ancho }), mal = [];
+    await sin.c.route('**/pais.js', r => r.abort());
+    const menu = async p => { const t = p.locator('header .nav-toggle'); if (!await p.locator('.api-pais').isVisible() && await t.count()) await t.click(); };
+    for (const f of SECTORES) {
+      await sin.va('/' + f); await n.va('/' + f);
+      await menu(n.p); await elige(n.p, 'ES'); const es = await leido(n.p), hrefs = await enlaces(n.p);
+      if (es !== await leido(sin.p)) mal.push(f + ': España cambia respecto al fichero');
+      await menu(n.p); await elige(n.p, 'CO'); const co = await leido(n.p);
+      const r = malo(co, PROHIBIDO_CO); if (r) mal.push(f + ' (CO): ' + r);
+      if (await enlaces(n.p) !== hrefs) mal.push(f + ': cambian los enlaces');
+      await menu(n.p); await elige(n.p, 'ES'); if (await leido(n.p) !== es) mal.push(f + ': no vuelve a España');
+    }
+    ok(!mal.length, mal.join('\n')); await n.c.close(); await sin.c.close();
+  });
+}
+prueba('F sectores: desde Bogotá en sesión limpia salen las palabras de Colombia y desde Madrid las de España', async () => {
+  const co = await abre({ zona: 'America/Bogota' }), es = await abre(), mal = [];
+  for (const [s, deCO, deES] of [['autoescuelas', /escuelas? de conducción/, /autoescuela/], ['talleres-mecanicos', /revisión técnico-mecánica/, /\bITV\b/], ['inmobiliarias', /apartamento/, /\bpiso\b/],
+    ['restaurantes-y-pizzerias', /¿tienen mesas/, /¿tenéis mesas/], ['clinicas', /consultar con su delegado/, /consultar con vuestro delegado/], ['salud-con-cita', /Ley 1581 de 2012/, /RGPD/]]) {
+    const f = `/asistente-ia-para-${s}.html`; await co.va(f); await es.va(f);
+    const a = await leido(co.p), b = await leido(es.p);
+    if (!deCO.test(a)) mal.push(s + ': falta en Colombia ' + deCO);
+    if (!deES.test(b) || deCO.test(b)) mal.push(s + ': España no está como estaba ' + deES);
+  }
+  await co.va('/asistente-ia-para-autoescuelas.html');
+  ok(/^(?!.*[Aa]utoescuela).*[Ee]scuelas? de conducción/.test(await co.p.title()), 'título: ' + await co.p.title());
+  ok(!mal.length, mal.join('\n'));
+});
+prueba('F con Colombia ninguna página deja leer «autoescuela»', async () => {
+  const n = await abre({ zona: 'America/Bogota' }), mal = [];
+  for (const f of paginas) { await n.va('/' + f); const r = malo(await leido(n.p), /autoescuela(?!s?\.html|[-\w])/i); if (r && !/https?:|\//.test(r)) mal.push(f + ': ' + r); }
+  ok(!mal.length, mal.join('\n'));
+});
+prueba('F la página legal europea conserva «RGPD» en Colombia', async () => {
+  const n = await abre({ zona: 'America/Bogota' }); await n.va('/rgpd-asistentes-ia.html');
+  ok(/RGPD/.test(await leido(n.p)), 'se ha cambiado el RGPD fuera de los sectores');
+});
+for (const ancho of [390, 1440]) {
+  prueba('F sectores: botón de llamada sin tapar ni desbordar ' + ancho, async () => {
+    const mal = [];
+    for (const zona of ['America/Bogota', 'Europe/Madrid']) {
+      const n = await abre({ zona, ancho });
+      for (const f of SECTORES) {
+        await n.va('/' + f);
+        const b = n.p.locator('a.btn.secondary[href="tel:+34685758321"]');
+        if (await b.count() !== 1) { mal.push(f + ': botones de llamada ' + await b.count()); continue; }
+        const r = await b.evaluate(a => {
+          a.scrollIntoView({ block: 'center', behavior: 'instant' });
+          const q = a.getBoundingClientRect(), otros = [...a.parentNode.querySelectorAll('a.btn')].filter(x => x !== a).map(x => x.getBoundingClientRect());
+          const encima = document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2);
+          return { dentro: q.left >= 0 && q.right <= innerWidth && q.height >= 44, libre: a.contains(encima),
+            pisa: otros.some(o => o.left < q.right && o.right > q.left && o.top < q.bottom && o.bottom > q.top),
+            desborda: document.documentElement.scrollWidth > innerWidth, texto: a.textContent };
+        });
+        if (!r.dentro || !r.libre || r.pisa || r.desborda || r.texto !== 'Llama a Api: +34 685 75 83 21') mal.push(f + ' ' + zona + ': ' + JSON.stringify(r));
+        if (/autoescuelas|talleres/.test(f) && zona === 'America/Bogota') { await b.evaluate(a => a.scrollIntoView({ block: 'center', behavior: 'instant' })); await n.p.waitForTimeout(400); await foto(n.p, f.slice(18, -5) + '-CO-' + ancho); }
+      }
+      await n.c.close();
+    }
+    ok(!mal.length, mal.join('\n'));
+  });
+}
+prueba('F privacidad: Ley 1581 y SIC sin quitar la AEPD, con enlaces correctos', async () => {
+  for (const zona of ['America/Bogota', 'Europe/Madrid']) {
+    const n = await abre({ zona }); await n.va('/privacidad.html');
+    const t = await n.p.evaluate(() => document.body.textContent);
+    for (const x of [/Ley 1581 de 2012/, /Decreto 1074 de 2015/, /Superintendencia de Industria y Comercio/, /Agencia Española de Protección de Datos|AEPD/]) ok(x.test(t), zona + ': falta ' + x);
+    ok(await n.p.locator('a[href="https://www.sic.gov.co"]').isVisible(), 'falta el enlace a la SIC');
+    ok(await n.p.locator('a[href="mailto:info@apibusiness.app"]').count() > 0, 'falta el correo'); await n.c.close();
+  }
+});
+prueba('F Pyme: 5 usuarios con acceso a la app en las tres páginas', async () => {
+  for (const f of ['index.html', 'colombia.html', 'como-funciona-api.html']) ok(lee(f).includes('10 a 15 personas; incluye 5 usuarios con acceso a la app.'), 'falta en ' + f);
+});
+const publicos = () => fs.readdirSync(RAIZ).filter(f => /\.(html|svg)$|^llms.*\.txt$/.test(f));
+prueba('F Google Calendar: una sola versión, en preparación', async () => {
+  const viejo = /recordatorios y Google Calendar|(conectarse con( tu)?|coordinarse con|citas con|agenda con|conexión se hace con) Google Calendar(?! está en preparación)|Calendar, correo y Telegram|Google Calendar, si se acuerda/i, mal = [];
+  for (const f of publicos()) { const r = malo(lee(f).replace(/¿Se puede conectar Api con Google Calendar\?/g, ''), viejo); if (r) mal.push(f + ': ' + r); }
+  for (const f of ['index.html', 'colombia.html', 'cuanto-cuesta-chatbot-whatsapp-pyme.html', 'como-funciona-api.html', 'preguntas-frecuentes.html', 'llms.txt', 'llms-full.txt'])
+    if (!/Google Calendar[^.]{0,20}en preparación/.test(lee(f))) mal.push(f + ': no dice «en preparación»');
+  ok(!mal.length, mal.join('\n'));
+});
+prueba('F campañas: Empresa y Pyme sí, Autónomo/Independiente no', async () => {
+  ok(lee('preguntas-frecuentes.html').split('Las campañas entran en los packs Empresa y Pyme; no en Autónomo.').length === 3, 'preguntas frecuentes (texto y schema)');
+  ok(lee('mas-funciones-de-api.html').includes('Incluidas en Empresa y Pyme; no en Autónomo.'), 'más funciones');
+  const n = await abre({ zona: 'America/Bogota' }); await n.va('/preguntas-frecuentes.html');
+  ok((await leido(n.p)).includes('no en Independiente.'), 'en Colombia no dice Independiente');
+});
 
 (async () => {
   let elige_;
