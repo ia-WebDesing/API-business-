@@ -299,6 +299,7 @@
     '#api-modo::after,.apimo-lluvia,.apimo-pie,#api-modo .apimo-bar button+button{display:none!important}',
     /* La respuesta escrita va entre el aviso y los botones; si es larga, se desliza dentro */
     '#api-modo .apimo-sub{order:1;width:min(300px,calc(100vw - 20px));max-width:none;max-height:34vh;max-height:max(96px,min(34dvh,calc(100dvh - 480px)));margin:0 0 0 calc(8px - var(--apimo-izq,0px));text-align:left;font-size:.95rem;background:rgba(5,10,16,.95);color:#f8f8f6;flex:none}',
+    '@media(min-width:701px){#api-modo .apimo-sub.apimo-saludo{width:min(480px,calc(100vw - 20px))}}', /* el saludo, en 2 líneas como máximo */
     '.apimo-centro{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:8px;padding:0;max-width:none;width:max-content;max-width:calc(100vw - 14px)}',
     '.apimo-escena{order:0;height:155px;width:124px;min-height:0;aspect-ratio:auto;flex:none}',
     '@media(min-width:900px){.apimo-escena{height:190px;width:152px}}',
@@ -621,10 +622,11 @@
   /* corte: segundo del mp3 local donde se para (solo el saludo al abrir). */
   function hablar(texto, id, token, listo, trozos, corte) {
     var mi = ++llamada, ya = false; rutaVoz = '';
+    if (sinAudio) { sinAudio = false; pintaSub(); }
     function arranca() { if (mi !== llamada) return; if (!ya) { ya = true; setEstado('hablando'); } if (listo) { var l = listo; listo = null; l(); } }
     function termina() {
       if (mi !== llamada) return;
-      if (!ya) { rutaVoz = 'texto'; if (abierto && ultimoTexto && !verTexto) { verTexto = true; bTexto.setAttribute('aria-pressed', 'true'); bTexto.textContent = 'Ocultar texto'; pintaSub(); } }
+      if (!ya) { rutaVoz = 'texto'; if (abierto) { sinAudio = true; pintaSub(); } }
       if (listo) { var l = listo; listo = null; l(); }
       analyser = null; ampBuf = null; finVozT = Date.now();
       setEstado('reposo'); siguienteTurno(!ya);
@@ -722,7 +724,7 @@
   function pasoTrozos(trozos, mi, arranca, termina) {
     var prox = null;
     function pide(i) { return i < trozos.length ? pedirVoz(trozos[i].token, trozos[i].texto).catch(function () { return null; }) : null; }
-    function falta(i) { if (mi !== llamada) return; pasoNavegador(trozos.slice(i).map(function (x) { return x.texto; }).join(' '), mi, arranca, termina).catch(termina); }
+    function falta(i) { if (mi !== llamada) return; sinAudio = true; pintaSub(); pasoNavegador(trozos.slice(i).map(function (x) { return x.texto; }).join(' '), mi, arranca, termina).catch(termina); }
     function suena(i, datos) {
       function sigue() {
         if (mi !== llamada) return;
@@ -789,9 +791,18 @@
   }
 
   /* ---------- Respuesta en pantalla: sin chat; solo botones de acción y, a petición, subtítulos ---------- */
-  var asked = {}, lastId = null, ultimoTexto = '', verTexto = true, botonesAct = [];
+  /* Lo que dice Api, por escrito. En móvil (mismo corte de 700 px que la burbuja) no se escribe; en ordenador, solo el saludo.
+     ¿Escribir también las respuestas en ordenador? Basta con poner esto en true. Se ve siempre si el audio falla, si se preguntó escribiendo o con «Ver texto». */
+  var ORDENADOR_ESCRIBE_RESPUESTAS = false;
+  var mqMovil = window.matchMedia ? matchMedia('(max-width: 700px)') : null;
+  var asked = {}, lastId = null, ultimoTexto = '', verTexto = false, sinAudio = false, escrito = false, botonesAct = [];
   var RE_HREF = /^(https:\/\/www\.apibusiness\.app\/[A-Za-z0-9\-_\/.#?=]*|https:\/\/wa\.me\/34685758321(\?text=[A-Za-z0-9%+]*)?|\/[A-Za-z0-9\-_\/.#?=]*)$/;
-  function pintaSub() { sub.textContent = ultimoTexto; sub.hidden = !(verTexto && ultimoTexto); }
+  function pintaSub() {
+    var deSerie = !(mqMovil && mqMovil.matches) && (ORDENADOR_ESCRIBE_RESPUESTAS || ultimoTexto === BY.hola.t);
+    sub.classList.toggle('apimo-saludo', ultimoTexto === BY.hola.t);
+    sub.textContent = ultimoTexto; sub.hidden = !(ultimoTexto && (verTexto || sinAudio || escrito || deSerie));
+  }
+  if (mqMovil && mqMovil.addEventListener) mqMovil.addEventListener('change', pintaSub);
   /* links: ids de L ('demo', 'wa'…) o {etiqueta, href} del Worker. Máximo 2 botones grandes, la demo primero. */
   function botones(links) {
     acc.textContent = ''; botonesAct = [];
@@ -852,8 +863,9 @@
     hist.push({ rol: 'api', texto: String(j.texto).slice(0, 600) }); if (hist.length > 12) hist = hist.slice(-12);
     var g = POSITIVO.test(norm(q || '')) ? 'celebra' : (GESTOS.indexOf(j.gesto) >= 0 ? j.gesto : 'explica'); gesto(g); if (g === 'senala-demo') pulsarDemo();
   }
-  function ask(q, hintId) {
+  function ask(q, hintId, porEscrito) {
     q = (q || '').trim(); if (!q) return;
+    escrito = !!porEscrito;
     desbloquear(); parar(true); var mi = ++pet; if (abIA) { try { abIA.abort(); } catch (e) {} abIA = null; }
     acc.textContent = ''; botonesAct = []; vacios = 0;
     if (IA_ACTIVA && !iaMuerta) {
@@ -998,8 +1010,8 @@
     antesFoco = document.activeElement; layer.hidden = false; btn.setAttribute('aria-expanded', 'true'); btn.hidden = true;
     escena.insertBefore(robotEl, toca);
     cargar3d(); actualizaPausa(); recogido = false; layer.classList.remove('apimo-mini'); scroll0 = window.pageYOffset;
-    esc.hidden = !!SR; acc.textContent = ''; botonesAct = []; verTexto = true; bTexto.setAttribute('aria-pressed', 'true'); bTexto.textContent = 'Ocultar texto';
-    ultimoTexto = BY.hola.t; pintaSub();
+    esc.hidden = !!SR; acc.textContent = ''; botonesAct = [];
+    sinAudio = false; escrito = false; ultimoTexto = BY.hola.t; pintaSub();
     setEstado('reposo'); estatus('Api se presenta…');
     if (!SR) estatus('Escríbeme tu pregunta');
     gesto('saludo'); r3('saluda');
@@ -1055,7 +1067,7 @@
     else { pausarEscucha('Micrófono en pausa. Toca a Api para hablar'); if (estado === 'escuchando') setEstado('reposo'); estatus('Micrófono en pausa. Toca a Api para hablar'); }
   });
   bTexto.addEventListener('click', function () { verTexto = !verTexto; bTexto.setAttribute('aria-pressed', verTexto ? 'true' : 'false'); bTexto.textContent = verTexto ? 'Ocultar texto' : 'Ver texto'; pintaSub(); });
-  esc.addEventListener('submit', function (e) { e.preventDefault(); var v = inp.value; inp.value = ''; if (v.trim()) ask(v); });
+  esc.addEventListener('submit', function (e) { e.preventDefault(); var v = inp.value; inp.value = ''; if (v.trim()) ask(v, null, true); });
   acc.addEventListener('click', function (e) {
     var a = e.target && e.target.closest && e.target.closest('a'); if (!a) return;
     var h = a.getAttribute('href') || '';

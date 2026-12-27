@@ -1,4 +1,4 @@
-/* Pruebas de navegador de la voz de Api: trozos, cortes, memoria de audio, Colombia y saludo. Sin red real: la web sale de la carpeta y el Worker se simula.
+/* Pruebas de navegador de la voz de Api: trozos, cortes, memoria de audio, Colombia, saludo y texto escrito. Sin red real: la web sale de la carpeta y el Worker se simula.
    Uso: PLAYWRIGHT=<carpeta de node_modules/playwright> node scripts/prueba-voz.js [filtro] [carpeta-de-la-web] */
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -26,10 +26,12 @@ const T = ['Api atiende tu WhatsApp.', 'Da citas y responde preguntas.', 'Puedes
 const conTrozos = n => ({ texto: T.slice(0, n).join(' '), enlaces: [], gesto: 'explica', vozToken: 'todo', vozTrozos: T.slice(0, n).map((texto, i) => ({ texto, token: 't' + (i + 1) })) });
 const antiguo = { texto: T.join(' '), enlaces: [], gesto: 'explica', vozToken: 'todo' };
 
+/* En móvil el robot se aparta mientras tapa contenido: se le toca por código */
+const abrir = p => p.evaluate(() => document.getElementById('api-voz-btn').click());
 let navegador;
-async function abre({ ruta = '/', zona = 'Europe/Madrid', respuesta = conTrozos(2), falla = [], tarda = 100 } = {}) {
-  const c = await navegador.newContext({ viewport: { width: 1280, height: 900 }, timezoneId: zona });
-  const voz = [], preguntas = [], w = { respuesta };
+async function abre({ ruta = '/', zona = 'Europe/Madrid', respuesta = conTrozos(2), falla = [], tarda = 100, ancho = 1280, mudo = false } = {}) {
+  const c = await navegador.newContext({ viewport: { width: ancho, height: 900 }, timezoneId: zona });
+  const voz = [], preguntas = [], w = { respuesta, mudo };
   await c.addInitScript(() => {
     window.APIVOZ_CFG = { sin3d: true };
     const reg = window.__reg = [], ids = new Map(); const t0 = performance.now();
@@ -48,7 +50,7 @@ async function abre({ ruta = '/', zona = 'Europe/Madrid', respuesta = conTrozos(
     };
     window.SpeechRecognition = window.webkitSpeechRecognition = function () { this.start = () => anota('micro', {}); this.stop = this.abort = () => {}; };
     window.SpeechSynthesisUtterance = function (t) { this.text = t; };
-    Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { getVoices: () => [], cancel: () => {}, speak: u => { anota('navegador', { texto: u.text }); setTimeout(() => u.onstart && u.onstart(), 10); setTimeout(() => u.onend && u.onend(), 300); } } });
+    Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { getVoices: () => [], cancel: () => {}, speak: u => { if (window.__mudo) { setTimeout(() => u.onerror && u.onerror(), 10); return; } anota('navegador', { texto: u.text }); setTimeout(() => u.onstart && u.onstart(), 10); setTimeout(() => u.onend && u.onend(), 300); } } });
   });
   await c.route('**/*', async r => {
     const u = new URL(r.request().url()), m = r.request().method();
@@ -61,15 +63,17 @@ async function abre({ ruta = '/', zona = 'Europe/Madrid', respuesta = conTrozos(
       return r.fulfill({ status: 200, contentType: 'audio/wav', headers: CORS, body: wav(DUR[b.token]) }).catch(() => {});
     }
     if (u.origin === WEB && !/\.glb$|api3d(-web)?\.js$/.test(u.pathname)) {
+      if (w.mudo && u.pathname.endsWith('.mp3')) return r.fulfill({ status: 404, body: '' });
       const f = enRaiz(RAIZ, u.pathname === '/' ? '/index.html' : u.pathname);
       if (f && fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({ status: 200, contentType: TIPOS[path.extname(f)] || 'application/octet-stream', body: fs.readFileSync(f) });
     }
     return r.fulfill({ status: 404, body: '' });
   });
+  if (mudo) await c.addInitScript(() => { window.__mudo = true; });
   const p = await c.newPage();
   await p.goto(WEB + ruta, { waitUntil: 'domcontentloaded' });
   await p.waitForFunction(() => window.__apivoz);
-  await p.click('#api-voz-btn');
+  await abrir(p);
   const reg = () => p.evaluate(() => window.__reg.slice());
   /* Pregunta cortando el saludo y deja el registro limpio */
   const pregunta = async q => { await p.evaluate(q => { window.__apivoz.setSpeak(true); window.__reg.length = 0; window.__apivoz.preguntar(q); }, q); };
@@ -164,6 +168,89 @@ prueba('saludo al abrir: se para antes de 3 s de fichero, deja el texto entero y
   ok(corte && corte.en >= 2.84 && corte.en < 3.32, 'corte fuera de la pausa del mp3: ' + JSON.stringify(r));
   ok(de(r, 'micro')[0].t - de(r, 'suena')[0].t < 3800, 'tarda en escuchar');
   ok(/Pregúntame lo que quieras/.test(await n.p.evaluate(() => window.__apivoz.texto())), 'texto del saludo');
+  await n.c.close();
+});
+
+/* Texto escrito de lo que dice Api: móvil (hasta 700 px) nada; ordenador, solo el saludo */
+const escrito = n => n.p.evaluate(() => { const s = document.querySelector('.apimo-sub'); return s.getClientRects().length ? s.textContent : ''; });
+const ve = (n, parte, m) => n.p.waitForFunction(parte => { const s = document.querySelector('.apimo-sub'); return s.getClientRects().length > 0 && s.textContent.includes(parte); }, parte, { timeout: 9000 }).catch(async () => { throw new Error(m + ': se ve «' + await escrito(n) + '»'); });
+const PERSONA = 'cómo hablo con una persona';
+const cierra = n => n.p.evaluate(() => document.querySelector('.apimo-cerrar').click());
+for (const [pais, sitio] of [['ES', {}], ['CO', { ruta: '/colombia.html', zona: 'America/Bogota' }]]) for (const ancho of [390, 1440]) {
+  const movil = ancho < 700, donde = pais + ' ' + ancho + ' px';
+  prueba('escrito ' + donde + ': saludo, respuesta local, respuesta de la IA y volver a abrir', async () => {
+    const n = await abre(Object.assign({ ancho }, sitio));
+    await n.hasta('suena');
+    const saludo = await n.p.evaluate(() => window.__apivoz.texto());
+    ok(/Soy Api|soy Api/.test(saludo), 'saludo: ' + saludo);
+    igual(await escrito(n), movil ? '' : saludo, 'saludo al abrir');
+    n.w.respuesta = { fallback: true };
+    await n.pregunta(PERSONA); await n.hasta('suena'); await espera(200);
+    ok((await n.p.evaluate(() => window.__apivoz.texto())) !== saludo, 'no llegó la respuesta local');
+    igual(await escrito(n), '', 'respuesta local');
+    n.w.respuesta = conTrozos(2);
+    await n.pregunta('qué haces'); await n.hasta('acaba', 2);
+    igual(await n.p.evaluate(() => window.__apivoz.texto()), conTrozos(2).texto, 'respuesta de la IA');
+    igual(await escrito(n), '', 'respuesta de la IA');
+    await cierra(n); await abrir(n.p); await espera(300);
+    igual(await escrito(n), movil ? '' : saludo, 'saludo al volver a abrir');
+    await n.c.close();
+  });
+  prueba('escrito ' + donde + ': sin audio desde el principio se ve el texto, y se oculta al recuperarse', async () => {
+    const n = await abre(Object.assign({ ancho, mudo: true, falla: ['todo'], respuesta: antiguo }, sitio));
+    await ve(n, 'Api', 'saludo sin audio');
+    await n.pregunta('qué haces'); await ve(n, antiguo.texto, 'respuesta sin audio');
+    n.w.mudo = false; await n.p.evaluate(() => { window.__mudo = false; });
+    n.w.respuesta = conTrozos(2);
+    await n.pregunta('y ahora'); await n.hasta('acaba', 2);
+    igual(await escrito(n), '', 'con el audio recuperado');
+    await n.c.close();
+  });
+  prueba('escrito ' + donde + ': si el audio falla a mitad de los trozos se ve la respuesta entera', async () => {
+    const n = await abre(Object.assign({ ancho, respuesta: conTrozos(3), falla: ['t2'] }, sitio));
+    await n.pregunta('qué haces'); await n.hasta('suena'); igual(await escrito(n), '', 'mientras suena el primero');
+    await ve(n, conTrozos(3).texto, 'tras fallar el trozo 2');
+    await n.hasta('micro');
+    n.w.respuesta = { texto: 'Otra cosa.', enlaces: [], vozToken: 'todo' };
+    await n.pregunta('y otra cosa'); await n.hasta('acaba');
+    igual(await escrito(n), '', 'en la siguiente respuesta');
+    await n.c.close();
+  });
+  prueba('escrito ' + donde + ': «Ver texto» empieza apagado y encendido se respeta', async () => {
+    const n = await abre(Object.assign({ ancho }, sitio));
+    const boton = () => n.p.evaluate(() => { const b = document.querySelector('.apimo-vt'); return [b.textContent, b.getAttribute('aria-pressed')]; });
+    igual(await boton(), ['Ver texto', 'false'], 'botón de entrada');
+    await n.p.evaluate(() => document.querySelector('.apimo-vt').click());
+    await n.pregunta('qué haces'); await ve(n, conTrozos(2).texto, 'encendido');
+    await cierra(n); await abrir(n.p);
+    await ve(n, 'Api', 'encendido tras volver a abrir');
+    igual(await boton(), ['Ocultar texto', 'true'], 'botón tras volver a abrir');
+    await n.c.close();
+  });
+  prueba('escrito ' + donde + ': a quien escribe se le contesta por escrito', async () => {
+    const n = await abre(Object.assign({ ancho }, sitio));
+    await n.p.evaluate(() => { const f = document.querySelector('.apimo-esc'); f.hidden = false; f.querySelector('input').value = 'qué haces'; f.requestSubmit(); });
+    await ve(n, conTrozos(2).texto, 'pregunta escrita');
+    await n.c.close();
+  });
+}
+for (const [pais, sitio] of [['ES', {}], ['CO', { ruta: '/colombia.html', zona: 'America/Bogota' }]]) prueba('saludo escrito ' + pais + ' 1440 px: semitransparente y en 2 líneas como máximo', async () => {
+  const n = await abre(Object.assign({ ancho: 1440 }, sitio));
+  await n.hasta('suena');
+  const m = await n.p.evaluate(() => {
+    const s = document.querySelector('.apimo-sub'), r = document.createRange(); r.selectNodeContents(s);
+    return { lineas: new Set([...r.getClientRects()].map(x => Math.round(x.top))).size, fondo: getComputedStyle(s).backgroundColor };
+  });
+  ok(m.lineas >= 1 && m.lineas <= 2, 'líneas: ' + m.lineas);
+  const alfa = Number((m.fondo.match(/^rgba\(.*,\s*([\d.]+)\)$/) || [])[1] || 1);
+  ok(alfa < 1, 'fondo opaco: ' + m.fondo);
+  await n.c.close();
+});
+prueba('escrito: al girar el teléfono se aplica el ancho de ese momento', async () => {
+  const n = await abre({ ancho: 390 });
+  await n.hasta('suena'); igual(await escrito(n), '', 'vertical');
+  await n.p.setViewportSize({ width: 844, height: 390 }); await ve(n, 'soy Api', 'apaisado de 844 px');
+  await n.p.setViewportSize({ width: 390, height: 844 }); await espera(200); igual(await escrito(n), '', 'otra vez vertical');
   await n.c.close();
 });
 
