@@ -53,7 +53,7 @@ Con el calendario conectado, autorizado y probado, ayuda a recibir solicitudes d
 
 **¿Cómo funcionan las campañas y los avisos de promociones?**
 
-Con un solo comando puedes contarle a la IA qué promoción o lanzamiento quieres comunicar. Te ayuda a ordenar la idea, preparar el mensaje y enviarlo de una vez a los clientes interesados por los canales configurados. En WhatsApp se requiere el opt-in correspondiente; en correo se respetan las normas aplicables, las preferencias y las bajas. Las comunicaciones se limitan a las personas y los canales definidos con tu empresa.
+Con un solo comando puedes contarle a la IA qué promoción o lanzamiento quieres comunicar. Te ayuda a ordenar la idea, preparar el mensaje y enviarlo de una vez a los clientes interesados por los canales configurados. En WhatsApp se requiere el opt-in correspondiente; en correo se respetan las normas aplicables, las preferencias y las bajas. Las comunicaciones se limitan a las personas y los canales definidos con tu empresa. Las campañas entran en los packs Empresa y Pyme; no en Autónomo.
 
 **¿Puede preparar y enviar presupuestos y responder sobre mis servicios?**
 
@@ -2214,7 +2214,7 @@ Gestiona cambios y cancelaciones para que puedas reorganizar tu agenda con más 
 Cuando se libera una cita, avisa a clientes interesados y te ayuda a aprovechar ese hueco.
 
 ### Campañas y lanzamientos en un solo comando
-Con un solo comando, cuéntale a la IA tu promoción o lanzamiento. Te ayuda a ordenar la idea, preparar el mensaje y comunicarlo de una vez a tus clientes interesados, siguiendo las normas de comunicación de tu empresa.
+Con un solo comando, cuéntale a la IA tu promoción o lanzamiento. Te ayuda a ordenar la idea, preparar el mensaje y comunicarlo de una vez a tus clientes interesados, siguiendo las normas de comunicación de tu empresa. Incluidas en Empresa y Pyme; no en Autónomo.
 
 Agenda y huecos libres
 
