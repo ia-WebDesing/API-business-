@@ -1040,7 +1040,7 @@
   function cuentaCierre() {
     clearTimeout(ocioT); ocioT = 0;
     if (!abierto || estado !== 'reposo') return;
-    ocioT = setTimeout(function () { if (inp.value.trim() || (micro.s && micro.s.estado !== 'cerrando')) cuentaCierre(); else cerrarModo(); }, ultimoTexto === BY.hola.t ? 12000 : 60000);
+    ocioT = setTimeout(function () { if (micro.s && micro.s.estado !== 'cerrando') cuentaCierre(); else cerrarModo(); }, ultimoTexto === BY.hola.t ? 12000 : 60000);
   }
   ['pointerdown', 'keydown', 'input', 'wheel'].forEach(function (ev) { document.addEventListener(ev, function () { if (ocioT) cuentaCierre(); }, { capture: true, passive: true }); });
   function abrirModo() {
