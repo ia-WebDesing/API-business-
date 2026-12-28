@@ -53,8 +53,10 @@
     'Puedes probarlo gratis en la demo de la web, sin compromiso, y ver cómo contesta Api.', [], ['demopasos', 'precio', 'empezar']);
   E('persona', '¿Cómo hablo con una persona?', ['persona', 'humano', 'contratar', 'contacto', 'contactar', 'hablar con', 'comercial', 'escribir por whatsapp', 'hablar por whatsapp', 'quiero empezar', 'quiero contratar', 'quiero hablar'],
     'Para tu caso concreto o para contratar, lo mejor es hablar con una persona del equipo. Escríbenos por WhatsApp.', [], ['contacto', 'empezar', 'precio']);
-  E('priv', '¿Esto es una IA en directo?', ['eres una ia', 'eres un robot', 'eres humano', 'eres una persona', 'con quien hablo', 'esto es una ia', 'en directo', 'privacidad', 'politica de privacidad', 'robot', 'inteligencia artificial'],
-    'Este panel solo da respuestas preparadas, no es una IA conversando contigo en directo. El asistente que atiende a los clientes de un negocio sí es una IA y se presenta como tal. Sobre tus datos, aquí no se envía nada a ningún servidor; consulta la política de privacidad.', ['priv'], ['esia', 'rgpd', 'probar']);
+  E('priv', '¿Eres una IA?', ['eres una ia', 'eres un robot', 'eres humano', 'eres una persona', 'con quien hablo', 'esto es una ia', 'en directo', 'robot', 'inteligencia artificial'],
+    'Sí: soy Api, una inteligencia artificial de APIbusiness, no una persona. Puedo equivocarme. Si prefieres hablar con alguien del equipo, escríbenos por WhatsApp.', ['priv'], ['voz', 'rgpd', 'probar']);
+  E('voz', '¿Qué hacéis con mi voz?', ['mi voz', 'la voz', 'me grabas', 'me escuchas', 'grabais', 'privacidad', 'politica de privacidad'],
+    'El micrófono solo se abre cuando me tocas. Tu voz la pasa a texto el dictado de tu navegador o, en iPhone y iPad, nuestro servidor, que no guarda el audio. Las preguntas las responde una inteligencia artificial externa, que puede conservarlas: no me digas datos personales. Más detalle en privacidad.', ['priv'], ['rgpd', 'probar']);
   E('gastos', '¿Puedo llevar mis gastos e ingresos?', ['calculadora de gastos', 'gastos e ingresos', 'gastos', 'llevar mis cuentas', 'mis cuentas', 'contabilidad', 'ingresos y gastos', 'control de gastos', 'cuentas del negocio'],
     'Sí: la app incluye una calculadora para llevar tus gastos e ingresos de forma independiente y privada, separada de las conversaciones con tus clientes. Así ves de un vistazo cómo va tu negocio. Pruébalo gratis en la demo o escríbenos por WhatsApp.', [], ['app', 'resumenes', 'precio']);
   E('importar', '¿Puedo importar mis clientes?', ['importar clientes', 'importar mis clientes', 'importo mis clientes', 'clientes actuales', 'clientes potenciales', 'potenciales', 'cartera de clientes', 'base de clientes', 'lista de clientes', 'mis contactos', 'subir mis clientes', 'traer mis clientes'],
@@ -661,7 +663,7 @@
     if (token && IA_ACTIVA) pasos.push(function () { return trozos ? pasoTrozos(trozos, mi, arranca, termina) : pasoIA(token, texto, mi, arranca, termina); });
     /* Los mp3 grabados dicen euros y «Independiente»: no valen para una respuesta en pesos o de independientes */
     /* packs, crm, agenda, calendar, peluq y talleres: el mp3 grabado dice el texto anterior. */
-    if (id && !/^(packs|crm|agenda|calendar|peluq|talleres)$/.test(id) && !/\$|pesos|COP|ndependiente/i.test(texto)) pasos.push(function () { return pasoMp3(id, mi, arranca, termina, corte); });
+    if (id && !/^(packs|crm|agenda|priv|voz|calendar|peluq|talleres)$/.test(id) && !/\$|pesos|COP|ndependiente/i.test(texto)) pasos.push(function () { return pasoMp3(id, mi, arranca, termina, corte); });
     pasos.push(function () { return pasoNavegador(texto, mi, arranca, termina); });
     intenta(pasos, 0);
   }
@@ -888,6 +890,9 @@
   /* Esperas de cada pregunta (definidas en scripts/probar_robot.py): la respuesta, hasta IA_TIMEOUT; la voz, hasta TOPE_TOTAL desde la pregunta.
      Van una detrás de otra, nunca a la vez, y en cuanto suena la voz no queda ningún reloj. */
   var reloj = 0;
+  /* Quién soy y qué pasa con la voz se contestan siempre con el texto fijo de arriba: no se dejan a la IA en directo. */
+  var RE_IA = /\b(eres|es usted|hablo con)( (un|una))?( )?(ia|inteligencia artificial|robot|bot|persona|humano|maquina)\b|\bpersona o (una )?(ia|maquina|robot)\b|\bcon quien hablo\b|\bque ia\b/;
+  var RE_VOZ = /\b(mi voz|me grabas|me grabais|estas grabando|estais grabando|grabas lo que|grabais lo que|guardas (el |mi )?audio|guardais (el |mi )?audio|con lo que (te )?digo|privacidad)\b/;
   function decir(texto, id, token, mi) {
     var sono = false;
     hablar(texto, id, token, function () { sono = true; clearTimeout(reloj); });
@@ -907,7 +912,9 @@
     sinResp = q;
     if (abIA) { try { abIA.abort(); } catch (e) {} abIA = null; }
     verTexto = false; pintaSub(); acc.textContent = ''; botonesAct = []; vacios = 0; ultima = [q, hintId]; bReintentar.hidden = true; preguntaT = Date.now();
-    if (IA_ACTIVA && !iaMuerta) {
+    var nq = norm(q), fija = RE_VOZ.test(nq) ? 'voz' : RE_IA.test(nq) ? 'priv' : '';
+    if (fija) hintId = fija;
+    if (IA_ACTIVA && !iaMuerta && !fija) {
       setEstado('pensando');
       preguntarIA(q, mi).then(function (j) {
         if (mi !== pet || !abierto) return;
