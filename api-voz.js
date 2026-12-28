@@ -437,11 +437,11 @@
   }
   /* Lo que Api no puede tapar: todo lo que se pulsa o se rellena, el título y el aviso del teléfono de la portada. Solo lo que está en pantalla */
   function obstaculos() {
-    var todos = document.querySelectorAll('a[href],button,input,select,textarea,summary,label,[role="button"],h1,.hero-phone'), r = [];
+    var todos = document.querySelectorAll('a[href],button,input,select,textarea,summary,label,[role="button"],h1,.hero-phone,.hero-gancho'), r = [];
     for (var i = 0; i < todos.length; i++) {
       var x = todos[i], c = x.getBoundingClientRect();
       if (!(c.width && c.height && c.bottom > 0 && c.top < innerHeight) || x.closest('#api-voz-btn,#api-modo') || !seVe(x)) continue;
-      if (!x.matches('h1,.hero-phone')) { r.push(c); continue; }
+      if (!x.matches('h1,.hero-phone,.hero-gancho')) { r.push(c); continue; }
       /* de un texto cuentan sus líneas, no el hueco vacío de su caja */
       var linea = document.createRange(); linea.selectNodeContents(x);
       [].forEach.call(linea.getClientRects(), function (l) { if (l.width && l.height) r.push({ left: l.left, right: l.right, top: l.top, bottom: l.bottom, texto: true }); });

@@ -72,8 +72,8 @@ PANEL = """() => {
     if (v(x) && !(p.contains(x) && c.left >= r.left - 5 && c.right <= r.right + 5 && c.top >= r.top - 5)) mal.push('suelto: ' + x.className);
   }
   if (p.scrollWidth > p.clientWidth + 1) mal.push('desborda a lo ancho');
-  const lineas = x => { if (x.tagName !== 'H1') return [x]; const g = document.createRange(); g.selectNodeContents(x); return [...g.getClientRects()].map(c => ({ getBoundingClientRect: () => c })); };
-  for (const x of document.querySelectorAll('h1,.hero a[href],.whatsapp-float')) if (v(x) && lineas(x).some(pisa)) mal.push('tapa: ' + (x.className || x.tagName));
+  const lineas = x => { if (!x.matches('h1,.hero-gancho')) return [x]; const g = document.createRange(); g.selectNodeContents(x); return [...g.getClientRects()].map(c => ({ getBoundingClientRect: () => c })); };
+  for (const x of document.querySelectorAll('h1,.hero-gancho,.hero a[href],.whatsapp-float')) if (v(x) && lineas(x).some(pisa)) mal.push('tapa: ' + (x.className || x.tagName));
   if ([...document.querySelectorAll('.rv:not(.rv-logo),.whatsapp-float-mascot')].some(v)) mal.push('otro robot a la vista');
   return mal; }"""
 
@@ -91,11 +91,11 @@ SOLAPE = """parado => {
   for (const [n, s] of [['saludo', '.apimo-bur.on'], ['panel', '#api-modo .apimo-panel']]) { const e = document.querySelector(s), c = e && ve(e) && e.getBoundingClientRect(); if (c && c.width) zonas.push([n, c.left, c.top, c.right, c.bottom]); }
   for (const z of zonas) if (z[1] < -1 || z[2] < -1 || z[3] > innerWidth + 1 || z[4] > innerHeight + 1) mal.add(z[0] + ' fuera de la pantalla');
   const cajas = [];
-  for (const x of document.querySelectorAll('a[href],button,input,select,textarea,summary,[role="button"],h1,.hero-phone')) {
+  for (const x of document.querySelectorAll('a[href],button,input,select,textarea,summary,[role="button"],h1,.hero-phone,.hero-gancho')) {
     if (x.closest('#api-voz-btn,#api-modo') || !ve(x)) continue;
-    let lineas = x.getClientRects(); if (x.matches('h1,.hero-phone')) { const g = document.createRange(); g.selectNodeContents(x); lineas = g.getClientRects(); }
-    if (x.getBoundingClientRect().width) cajas.push(...(x.matches('h1,.hero-phone') ? lineas : [x.getBoundingClientRect()]));
-    for (const c of lineas) for (const z of zonas) if (c.width && c.height && c.left < z[3] - .5 && c.right > z[1] + .5 && c.top < z[4] - .5 && c.bottom > z[2] + .5) mal.add(z[0] + (x.matches('h1,.hero-phone') ? ' pisa texto ' : ' pisa ') + (x.textContent.trim() || x.getAttribute('aria-label') || x.className).slice(0, 30));
+    let lineas = x.getClientRects(); if (x.matches('h1,.hero-phone,.hero-gancho')) { const g = document.createRange(); g.selectNodeContents(x); lineas = g.getClientRects(); }
+    if (x.getBoundingClientRect().width) cajas.push(...(x.matches('h1,.hero-phone,.hero-gancho') ? lineas : [x.getBoundingClientRect()]));
+    for (const c of lineas) for (const z of zonas) if (c.width && c.height && c.left < z[3] - .5 && c.right > z[1] + .5 && c.top < z[4] - .5 && c.bottom > z[2] + .5) mal.add(z[0] + (x.matches('h1,.hero-phone,.hero-gancho') ? ' pisa texto ' : ' pisa ') + (x.textContent.trim() || x.getAttribute('aria-label') || x.className).slice(0, 30));
   }
   /* un boton pisado al entrar es siempre un fallo; al bajar, o si es solo texto, se perdona cuando de verdad no hay ninguna altura libre en toda la pantalla */
   if (mal.size && (parado || [...mal].every(m => m.includes(' pisa texto ')))) {
