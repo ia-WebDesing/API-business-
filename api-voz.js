@@ -226,7 +226,7 @@
   var css = [
     '#api-voz-btn,#api-modo{--apimo-acc:var(--verde,#39ff14);--apimo-acc2:var(--verde-claro,#c9f7a0);--apimo-fg:#f8f8f6;--apimo-muted:#b9c3cf;--apimo-line:rgba(57,255,20,.45);font-family:inherit}',
     /* Lanzador: Api con presencia, abajo a la izquierda */
-    '#api-voz-btn{position:fixed;left:0;bottom:calc(70px + var(--sube,0px));z-index:41;display:block;width:124px;height:155px;padding:0;margin:0;border:0;border-radius:22px;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
+    '#api-voz-btn{position:fixed;left:0;bottom:calc(70px + var(--sube,0px));z-index:41;display:block;width:96px;height:120px;padding:0;margin:0;border:0;border-radius:22px;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}',
     '@media(min-width:900px){#api-voz-btn{width:152px;height:190px}}',
     '#api-voz-btn:focus-visible,#api-modo :focus-visible{outline:2px solid var(--apimo-acc2);outline-offset:3px}',
     '.apimo-r{position:relative;display:block;width:100%;height:100%;pointer-events:none}',
@@ -1090,7 +1090,7 @@
        queden a la altura de la base del botón de WhatsApp y el cuerpo guarde el mismo margen lateral que él. */
     var w = document.querySelector('.whatsapp-float'); var r = w && w.getBoundingClientRect();
     var grande = window.innerWidth >= 900; if (!r || !r.height) { if (grande) { [btn, layer].forEach(function (x) { x.style.bottom = x.style.left = ''; }); acomoda(); return; } r = { bottom: 0, right: window.innerWidth }; } /* páginas interiores: sin botón de WhatsApp */
-    var ancho = grande ? 152 : 124, alto = grande ? 190 : 155;
+    var ancho = grande ? 152 : 96, alto = grande ? 190 : 120;
     var b = Math.round(window.innerHeight - r.bottom - alto * 0.112) + 'px', cuerpo = Math.max(8, window.innerWidth - r.right), l = Math.round(cuerpo - ancho * 0.2175) + 'px'; /* l puede ser negativo: fuera solo queda el margen transparente; el cuerpo se ve a 8 px o más del borde */
     if (!grande) b = Math.round(6 - alto * 0.112) + 'px'; /* en móvil y tableta, al pie: no pisa los botones de la portada */
     b = 'calc(' + b + ' + var(--sube,0px))'; btn.style.bottom = b; layer.style.bottom = b; btn.style.left = l; layer.style.left = l; acomoda();
@@ -1112,7 +1112,7 @@
       var coste = 0, d = sube - s;
       quietos.forEach(function (o) { zonas.forEach(function (z) {
         var x = Math.min(o.right, z.right) - Math.max(o.left, z.left), y = Math.min(o.bottom, z.bottom + d + 2) - Math.max(o.top, z.top + d - 2);
-        if (x > 0 && y > 0) coste += x * y / ((o.right - o.left) * (o.bottom - o.top)) * (o.texto ? 0.001 : 1);
+        if (x > 0 && y > 0) coste += x * y / ((o.right - o.left) * (o.bottom - o.top)) * (o.texto && window.innerWidth >= 900 ? 0.001 : 1);
       }); });
       if (coste < menos) { menos = coste; nuevo = s; }
     }
