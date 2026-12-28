@@ -161,13 +161,14 @@ prueba('Colombia: una respuesta en euros no se ve, no suena y no viaja en el his
   await n.c.close();
 });
 
-prueba('saludo al abrir: se para antes de 3 s de fichero, deja el texto entero y después escucha', async () => {
+/* Kamilo, 28/12: la presentación es alegre, explica cómo usar a Api y suena entera */
+prueba('saludo al abrir: suena la presentación entera, sin corte, con su texto', async () => {
   const n = await abre();
-  await n.hasta('micro');
-  const r = await n.reg(), corte = de(r, 'pausa').find(x => x.en > 1);
-  ok(corte && corte.en >= 2.84 && corte.en < 3.32, 'corte fuera de la pausa del mp3: ' + JSON.stringify(r));
-  ok(de(r, 'micro')[0].t - de(r, 'suena')[0].t < 3800, 'tarda en escuchar');
-  ok(/Pregúntame lo que quieras/.test(await n.p.evaluate(() => window.__apivoz.texto())), 'texto del saludo');
+  await n.hasta('suena'); await espera(4000);
+  const r = await n.reg();
+  igual(de(r, 'pausa').filter(x => x.en > 1).length, 0, 'cortes');
+  ok(de(r, 'suena')[0].dur > 8, 'duración: ' + de(r, 'suena')[0].dur);
+  ok(/háblame y pregúntame/.test(await n.p.evaluate(() => window.__apivoz.texto())), 'texto del saludo');
   await n.c.close();
 });
 
@@ -227,21 +228,21 @@ for (const [pais, sitio] of [['ES', {}], ['CO', { ruta: '/colombia.html', zona: 
     igual(await boton(), ['Ocultar texto', 'true'], 'botón tras volver a abrir');
     await n.c.close();
   });
-  prueba('escrito ' + donde + ': a quien escribe se le contesta por escrito', async () => {
+  /* A Api solo se le habla: para escribir están la demo y WhatsApp */
+  prueba('escrito ' + donde + ': no hay ningún campo para escribirle', async () => {
     const n = await abre(Object.assign({ ancho }, sitio));
-    await n.p.evaluate(() => { const f = document.querySelector('.apimo-esc'); f.hidden = false; f.querySelector('input').value = 'qué haces'; f.requestSubmit(); });
-    await ve(n, conTrozos(2).texto, 'pregunta escrita');
+    igual(await n.p.evaluate(() => document.querySelectorAll('#api-modo input, #api-modo textarea, #api-modo form, #api-modo [contenteditable]').length), 0, 'campos');
     await n.c.close();
   });
 }
-for (const [pais, sitio] of [['ES', {}], ['CO', { ruta: '/colombia.html', zona: 'America/Bogota' }]]) prueba('saludo escrito ' + pais + ' 1440 px: semitransparente y en 2 líneas como máximo', async () => {
+for (const [pais, sitio] of [['ES', {}], ['CO', { ruta: '/colombia.html', zona: 'America/Bogota' }]]) prueba('saludo escrito ' + pais + ' 1440 px: semitransparente y en 5 líneas como máximo', async () => {
   const n = await abre(Object.assign({ ancho: 1440 }, sitio));
   await n.hasta('suena');
   const m = await n.p.evaluate(() => {
     const s = document.querySelector('.apimo-sub'), r = document.createRange(); r.selectNodeContents(s);
     return { lineas: new Set([...r.getClientRects()].map(x => Math.round(x.top))).size, fondo: getComputedStyle(s).backgroundColor };
   });
-  ok(m.lineas >= 1 && m.lineas <= 2, 'líneas: ' + m.lineas);
+  ok(m.lineas >= 1 && m.lineas <= 5, 'líneas: ' + m.lineas);
   const alfa = Number((m.fondo.match(/^rgba\(.*,\s*([\d.]+)\)$/) || [])[1] || 1);
   ok(alfa < 1, 'fondo opaco: ' + m.fondo);
   await n.c.close();
@@ -249,7 +250,7 @@ for (const [pais, sitio] of [['ES', {}], ['CO', { ruta: '/colombia.html', zona: 
 prueba('escrito: al girar el teléfono se aplica el ancho de ese momento', async () => {
   const n = await abre({ ancho: 390 });
   await n.hasta('suena'); igual(await escrito(n), '', 'vertical');
-  await n.p.setViewportSize({ width: 844, height: 390 }); await ve(n, 'soy Api', 'apaisado de 844 px');
+  await n.p.setViewportSize({ width: 844, height: 390 }); await ve(n, 'Soy Api', 'apaisado de 844 px');
   await n.p.setViewportSize({ width: 390, height: 844 }); await espera(200); igual(await escrito(n), '', 'otra vez vertical');
   await n.c.close();
 });

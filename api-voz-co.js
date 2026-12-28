@@ -292,6 +292,7 @@
     '@media(prefers-reduced-motion:no-preference){.apimo-bur.on{animation:apimoHolo 3.2s ease-in-out infinite}@keyframes apimoHolo{0%,100%{opacity:1}48%{opacity:.86}52%{opacity:.97}}}',
     /* Móvil: saludo corto en dos líneas como máximo, a la derecha del robot sin tapar el botón de WhatsApp */
     '.apimo-bur-c{display:none}',
+    '@media(min-width:900px){.apimo-bur:not(.lado){max-width:188px;padding:9px 10px}}',
     '@media(max-width:700px){.apimo-bur-l{display:none}.apimo-bur-c{display:inline}.apimo-bur{left:calc(100% + 4px);bottom:14px;max-width:min(210px,calc(100vw - 100px));padding:8px 10px}.apimo-bur::after{left:-7px;top:50%;width:7px;height:12px;margin-top:-6px;background:rgba(57,255,20,.6);clip-path:polygon(100% 0,100% 100%,0 50%)}}',
     /* Api contesta en el sitio: sin ventana, sin fondo, la página sigue visible y usable */
     '#api-modo{inset:auto;left:0;bottom:calc(70px + var(--sube,0px));width:124px;display:block;background:none;overflow:visible;z-index:41}',
@@ -816,12 +817,12 @@
      ¿Escribir también las respuestas en ordenador? Basta con poner esto en true. Se ve siempre si el audio falla, si se preguntó escribiendo o con «Ver texto». */
   var ORDENADOR_ESCRIBE_RESPUESTAS = false;
   var mqMovil = window.matchMedia ? matchMedia('(max-width: 700px)') : null;
-  var asked = {}, lastId = null, ultimoTexto = '', verTexto = false, sinAudio = false, escrito = false, botonesAct = [];
+  var asked = {}, lastId = null, ultimoTexto = '', verTexto = false, aviso = false, sinAudio = false, escrito = false, botonesAct = [];
   var RE_HREF = /^(https:\/\/www\.apibusiness\.app\/[A-Za-z0-9\-_\/.#?=]*|https:\/\/wa\.me\/34685758321(\?text=[A-Za-z0-9%+]*)?|\/[A-Za-z0-9\-_\/.#?=]*)$/;
   function pintaSub() {
     var deSerie = !(mqMovil && mqMovil.matches) && (ORDENADOR_ESCRIBE_RESPUESTAS || ultimoTexto === BY.hola.t);
     sub.classList.toggle('apimo-saludo', ultimoTexto === BY.hola.t);
-    sub.textContent = ultimoTexto; sub.hidden = !(ultimoTexto && (verTexto || sinAudio || escrito || deSerie));
+    sub.textContent = ultimoTexto; sub.hidden = !(ultimoTexto && (verTexto || aviso || sinAudio || escrito || deSerie));
   }
   if (mqMovil && mqMovil.addEventListener) mqMovil.addEventListener('change', pintaSub);
   /* links: ids de L ('demo', 'wa'…) o {etiqueta, href} del Worker. Máximo 2 botones grandes, la demo primero. */
@@ -886,23 +887,23 @@
   }
   var ultima = null;
   /* La respuesta ya está escrita y la voz no llega: se deja el texto a la vista, sin aviso ni voz tardía */
-  function sinVozATiempo() { if (recogido) desplegar(); parar(true); setEstado('reposo'); finVozT = Date.now(); verTexto = true; pintaSub(); estatus('Tócame para preguntar otra cosa'); }
+  function sinVozATiempo() { if (recogido) desplegar(); parar(true); setEstado('reposo'); finVozT = Date.now(); aviso = true; pintaSub(); estatus('Tócame para preguntar otra cosa'); }
   /* Esperas de cada pregunta (definidas en scripts/probar_robot.py): la respuesta, hasta IA_TIMEOUT; la voz, hasta TOPE_TOTAL desde la pregunta.
      Van una detrás de otra, nunca a la vez, y en cuanto suena la voz no queda ningún reloj. */
   var reloj = 0;
   /* Quién soy y qué pasa con la voz se contestan siempre con el texto fijo de arriba: no se dejan a la IA en directo. */
   var RE_IA = /\b(eres|es usted|hablo con)( (un|una))?( )?(ia|inteligencia artificial|robot|bot|persona|humano|maquina)\b|\bpersona o (una )?(ia|maquina|robot)\b|\bcon quien hablo\b|\bque ia\b/;
   var RE_VOZ = /\b(mi voz|me grabas|me grabais|estas grabando|estais grabando|grabas lo que|grabais lo que|guardas (el |mi )?audio|guardais (el |mi )?audio|con lo que (te )?digo|privacidad)\b/;
-  function decir(texto, id, token, mi) {
+  function decir(texto, id, token, mi, trozos) {
     var sono = false;
-    hablar(texto, id, token, function () { sono = true; clearTimeout(reloj); });
+    hablar(texto, id, token, function () { sono = true; clearTimeout(reloj); }, trozos);
     if (sono) return;
     var voz = llamada; /* el reloj nace sabiendo a qué voz vigila: si se corta o se cambia, no hace nada */
     clearTimeout(reloj); reloj = setTimeout(function () { if (mi === pet && voz === llamada && abierto) sinVozATiempo(); }, Math.max(0, TOPE_TOTAL - (Date.now() - preguntaT)));
   }
   function avisoTarde() {
     setEstado('reposo'); if (recogido) desplegar();
-    verTexto = true; ultimoTexto = 'Estoy tardando más de lo normal. Pulsa «Reintentar» o tócame y pregúntame otra vez.'; pintaSub(); botones([]); bReintentar.hidden = false;
+    aviso = true; ultimoTexto = 'Estoy tardando más de lo normal. Pulsa «Reintentar» o tócame y pregúntame otra vez.'; pintaSub(); botones([]); bReintentar.hidden = false;
   }
   function ask(q, hintId) {
     q = (q || '').trim(); if (!q) return;
@@ -911,17 +912,17 @@
     if (sinResp && sinResp !== q) anota(sinResp, 'No llegué a responder a esa pregunta.');
     sinResp = q;
     if (abIA) { try { abIA.abort(); } catch (e) {} abIA = null; }
-    verTexto = false; pintaSub(); acc.textContent = ''; botonesAct = []; vacios = 0; ultima = [q, hintId]; bReintentar.hidden = true; preguntaT = Date.now();
-    var nq = norm(q), fija = RE_VOZ.test(nq) ? 'voz' : RE_IA.test(nq) ? 'priv' : '';
+    aviso = false; pintaSub(); acc.textContent = ''; botonesAct = []; vacios = 0; ultima = [q, hintId]; bReintentar.hidden = true; preguntaT = Date.now();
+    var nq = norm(q), fija = RE_VOZ.test(nq) ? 'voz' : RE_IA.test(nq) && !/\b(como|donde|cuando) hablo\b/.test(nq) ? 'priv' : '';
     if (fija) hintId = fija;
     if (IA_ACTIVA && !iaMuerta && !fija) {
       setEstado('pensando');
       preguntarIA(q, mi).then(function (j) {
         if (mi !== pet || !abierto) return;
-        if (!j) { respuestaLocal(q, hintId, mi); return; }
+        if (!j || (paisActual() === 'CO' && RE_EUROS.test(j.texto))) { respuestaLocal(q, hintId, mi); return; }
         if (j.tarde) { avisoTarde(); return; }
         sinResp = ''; hist.push({ rol: 'usuario', texto: q.slice(0, 400) }); respuestaIA(j, q);
-        if (speakOn && j.vozToken) { estatus('Preparando la voz…'); decir(j.texto, null, j.vozToken, mi); }
+        if (speakOn && j.vozToken) { estatus('Preparando la voz…'); decir(j.texto, null, j.vozToken, mi, trozosDe(j)); }
         else decir(j.texto, null, null, mi);
       });
       return;
@@ -1056,7 +1057,7 @@
     antesFoco = document.activeElement; layer.hidden = false; btn.setAttribute('aria-expanded', 'true'); btn.hidden = true;
     escena.insertBefore(robotEl, toca);
     cargar3d(); actualizaPausa(); recogido = false; layer.classList.remove('apimo-mini'); clearTimeout(ocioT); scroll0 = window.pageYOffset;
-    document.documentElement.classList.add('apimo-uso'); acc.textContent = ''; botonesAct = []; verTexto = false; bReintentar.hidden = true; bTexto.setAttribute('aria-pressed', 'false'); bTexto.textContent = 'Ver texto';
+    document.documentElement.classList.add('apimo-uso'); acc.textContent = ''; botonesAct = []; aviso = false; bReintentar.hidden = true;
     ultimoTexto = BY.hola.t; pintaSub();
     setEstado('reposo'); estatus('Api se presenta…');
     gesto('saludo'); r3('saluda');
