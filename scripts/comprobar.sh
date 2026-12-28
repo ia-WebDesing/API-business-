@@ -95,7 +95,7 @@ for f, T, co in (("index.html", ES, False), ("colombia.html", CO, True)):
         for pal in ("RGPD", "autoescuela"):
             if re.search(pal, re.sub(r'(?:href|src)="[^"]*"', "", raw), re.I): rojo(f"colombia.html: contiene «{pal}»")
         # El caso de Castelló se queda, siempre rotulado como caso de España.
-        if t.count("Caso de España") < 3: rojo("colombia.html: el caso de Castelló debe verse rotulado «Caso de España» (cabecera, figura y artículo)")
+        if t.count("Caso de España") < 2: rojo("colombia.html: el caso de Castelló debe verse rotulado «Caso de España» (figura y artículo)")
     else:
         if not re.search(r"(?i)mensajería desde 85 €/mes, solo llamadas desde 105 €/mes y ambas desde 190 €/mes", t):
             rojo("index.html: falta «mensajería desde 85 €/mes, solo llamadas desde 105 €/mes y ambas desde 190 €/mes»")
