@@ -294,7 +294,7 @@
     '@media(prefers-reduced-motion:no-preference){.apimo-bur.on{animation:apimoHolo 3.2s ease-in-out infinite}@keyframes apimoHolo{0%,100%{opacity:1}48%{opacity:.86}52%{opacity:.97}}}',
     /* Móvil: saludo corto en dos líneas como máximo, a la derecha del robot sin tapar el botón de WhatsApp */
     '.apimo-bur-c{display:none}',
-    '@media(max-width:700px){.apimo-bur-l{display:none}.apimo-bur-c{display:inline}.apimo-bur{left:calc(100% + 4px);bottom:14px;max-width:120px;padding:8px 10px}.apimo-bur::after{left:-7px;top:50%;width:7px;height:12px;margin-top:-6px;background:rgba(57,255,20,.6);clip-path:polygon(100% 0,100% 100%,0 50%)}}',
+    '@media(max-width:700px){.apimo-bur-l{display:none}.apimo-bur-c{display:inline}.apimo-bur{left:calc(100% + 4px);bottom:14px;max-width:min(210px,calc(100vw - 100px));padding:8px 10px}.apimo-bur::after{left:-7px;top:50%;width:7px;height:12px;margin-top:-6px;background:rgba(57,255,20,.6);clip-path:polygon(100% 0,100% 100%,0 50%)}}',
     /* Api contesta en el sitio: sin ventana, sin fondo, la página sigue visible y usable */
     '#api-modo{inset:auto;left:0;bottom:calc(70px + var(--sube,0px));width:124px;display:block;background:none;overflow:visible;z-index:41}',
     '@media(min-width:900px){#api-modo{width:152px}}',
