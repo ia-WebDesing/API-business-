@@ -315,7 +315,7 @@
     '.apimo-mas{display:flex;flex-wrap:wrap;gap:6px}.apimo-mas button{flex:1 1 auto;min-height:44px;padding:0 10px;border:1px solid var(--apimo-acc);border-radius:12px;background:#0c1420;color:var(--apimo-acc2);font:inherit;font-weight:800;font-size:.92rem;cursor:pointer}.apimo-mas button[hidden],.apimo-mas:not(:has(button:not([hidden]))){display:none}',
     /* En el móvil, una sola franja baja a todo lo ancho: no tapa los botones de la página ni el de WhatsApp */
     '@media(max-width:899px){#api-voz-btn{pointer-events:none}#api-voz-btn::after,.apimo-toca{content:"";position:absolute;inset:36% 20% 8%;border-radius:14px;pointer-events:auto}.apimo-bur.lado,.apimo-bur.medio,.apimo-bur.bajo{left:calc(100% - 22px);bottom:24px}'
-    + '.apimo-escena{z-index:2;pointer-events:none;transform:scale(.78);transform-origin:40% 89%}.apimo-halo{display:none}'
+    + '.apimo-escena{z-index:2;pointer-events:none;transform:scale(.78);transform-origin:0 89%}.apimo-halo{display:none}'
     + '.apimo-panel{position:fixed;left:8px;right:8px;max-width:560px;bottom:calc(max(6px,env(safe-area-inset-bottom)) + var(--sube,0px));width:auto;flex-flow:row wrap;align-items:center;gap:6px;padding:7px 9px 7px 66px}.apimo-cab{display:contents}.apimo-sub{order:-1;flex:1 0 100%}.apimo-est{flex:1 1 90px}.apimo-bar{order:9}.apimo-acc{flex:1 1 0;min-width:0;width:auto;order:1}.apimo-acc:empty{display:none}.apimo-acc{flex-flow:row nowrap}.apimo-acc a{flex:1 1 0;min-width:0;padding:4px 6px;font-size:.84rem;line-height:1.2}.apimo-mas{order:2;flex-wrap:nowrap}.apimo-panel.avisa .apimo-est{order:-1;flex:1 0 100%}.apimo-panel:not(.avisa):has(.apimo-acc a) .apimo-est{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);flex:none}}',
     '#api-modo.apimo-mini .apimo-panel{display:none}',
     /* Mientras se usa Api no se ve ningún otro robot */
@@ -647,7 +647,7 @@
     function arranca() { if (mi !== llamada) return; if (!ya) { ya = true; setEstado('hablando'); } if (listo) { var l = listo; listo = null; l(); } }
     function termina() {
       if (mi !== llamada) return;
-      if (!ya) { rutaVoz = 'texto'; if (abierto) { sinAudio = true; pintaSub(); } }
+      if (!ya) { rutaVoz = 'texto'; if (abierto) { if (recogido) desplegar(); sinAudio = true; pintaSub(); } }
       if (listo) { var l = listo; listo = null; l(); }
       analyser = null; ampBuf = null; finVozT = Date.now();
       setEstado('reposo'); siguienteTurno(!ya);
@@ -1111,7 +1111,7 @@
       var coste = 0, d = sube - s;
       quietos.forEach(function (o) { zonas.forEach(function (z) {
         var x = Math.min(o.right, z.right) - Math.max(o.left, z.left), y = Math.min(o.bottom, z.bottom + d + 2) - Math.max(o.top, z.top + d - 2);
-        if (x > 0 && y > 0) coste += x * y / ((o.right - o.left) * (o.bottom - o.top)) * (o.texto && window.innerWidth >= 900 ? 0.001 : 1);
+        if (x > 0 && y > 0) coste += x * y / ((o.right - o.left) * (o.bottom - o.top)) * (o.texto ? 0.001 : 1);
       }); });
       if (coste < menos) { menos = coste; nuevo = s; }
     }
