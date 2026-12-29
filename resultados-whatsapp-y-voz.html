@@ -892,5 +892,13 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)clearDrag()
 track.addEventListener('click',event=>{if(suppressClick){event.preventDefault();event.stopPropagation();suppressClick=false}},true);
 root.querySelector('.app-side-prev').addEventListener('click',()=>root.querySelector('.app-prev').click());
 root.querySelector('.app-side-next').addEventListener('click',()=>root.querySelector('.app-next').click());
-})();</script><script type="module" src="/marca/api3d-web.js"></script><script defer src="/api-voz.js"></script></body>
+})();</script><script type="module" src="/marca/api3d-web.js"></script><script defer src="/api-voz.js"></script><style id="cabecera">@media(min-width:761px){
+#site-header .nav{display:grid!important;grid-template-columns:1fr auto auto;align-items:center!important;column-gap:14px;row-gap:10px}
+#site-header .brand{grid-column:1;grid-row:1;justify-self:start}
+#site-header .mobile-demo-preview{display:inline-flex!important;grid-column:3;grid-row:1}
+#site-header .api-pais{grid-column:2;grid-row:1;margin:0!important}
+#site-header .nav-links{grid-column:1/-1;grid-row:2;width:100%;justify-content:space-between;column-gap:12px;border-top:1px solid rgba(255,255,255,.08);padding-top:10px}
+#site-header .nav-links>a.button{display:none}
+}</style>
+</body>
 </html>

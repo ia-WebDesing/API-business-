@@ -384,13 +384,30 @@ main > section:not(#preguntas) .actions,
 .footer a{margin-bottom:0}
 }
 </style>
+<style id="mobile-menu-grid-style">
+@media (max-width:760px) {
+  #site-header .nav { display:grid !important; grid-template-columns:minmax(0,1fr) 44px; align-items:center !important; column-gap:12px !important; row-gap:12px !important; min-height:0 !important; padding:12px 0 !important; }
+  #site-header .brand { min-width:0; }
+  #site-header .brand-logo { width:min(310px,65vw) !important; max-width:100%; }
+  #site-header .nav-toggle { grid-column:2; grid-row:1; justify-self:end; display:inline-flex; align-items:center; justify-content:center; width:44px; min-width:44px; height:44px; padding:0 5px; border:1px solid rgba(var(--verde-rgb),.55); border-radius:10px; background:#101722; color:var(--verde-claro); font:700 11px/1 Inter,system-ui,sans-serif; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  #site-header .mobile-demo-preview { grid-column:1 / -1; grid-row:2; display:inline-flex; width:100%; min-height:44px; padding:9px 14px; font-size:14px; line-height:1.2; }
+  #site-header .nav-links.menu-grid { grid-column:1 / -1; grid-row:3; width:100%; display:none; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; justify-content:stretch; gap:8px; margin:0; padding:12px 0 2px; border-top:1px solid rgba(var(--verde-rgb),.24); }
+  #site-header .nav-links.menu-grid.is-open { display:grid; }
+  #site-header .nav-links.menu-grid > a:not(.button) { display:flex; align-items:center; justify-content:flex-start; min-width:0; min-height:52px; padding:10px 11px; border:1px solid rgba(var(--verde-rgb),.24); border-radius:10px; background:#101722; color:#e5e9f0; font-size:13px; font-weight:700; line-height:1.25; text-decoration:none; overflow-wrap:anywhere; }
+  #site-header .nav-links.menu-grid > a.button { display:none; }
+  #site-header .nav-toggle:focus-visible, #site-header .nav-links a:focus-visible, #site-header .mobile-demo-preview:focus-visible { outline:2px solid var(--verde-claro); outline-offset:3px; }
+}
+@media (min-width:761px) { #site-header .nav-toggle, #site-header .mobile-demo-preview { display:none !important; } }
+</style>
 </head>
 <body>
 <button aria-controls="site-header" aria-expanded="true" aria-label="Abrir el menú de navegación" class="header-reopen-tab" id="header-reopen-tab" type="button"><span aria-hidden="true">☰</span><span>Menú</span><span aria-hidden="true">⌄</span></button>
 <header class="site-header" id="site-header">
 <div class="wrap nav">
-<a aria-label="APIbusiness, inicio" class="brand" href="/"><span aria-label="Api, asistente de inteligencia artificial de APIbusiness" class="brand-logo brand-vivo" role="img"><span class="rv rv-logo" data-figura="frente" data-pose="derecha"></span><img alt="" class="brand-texto" decoding="async" fetchpriority="high" height="187" src="apibusiness-wordmark.webp" width="899"/></span></a>
-<nav aria-label="Navegación principal" class="nav-links"><a href="/">Inicio</a><a href="/#packs">Planes y packs</a><a class="button" href="/modo-de-prueba.html">Prueba ChatWeb</a><a href="/como-funciona-api.html">Cómo funciona Api</a></nav>
+<a aria-label="APIbusiness, inicio" class="brand" href="/"><span aria-label="Api, asistente de inteligencia artificial de APIbusiness" class="brand-logo brand-vivo" role="img"><span class="rv rv-logo" data-figura="frente" data-pose="derecha"></span><img alt="" class="brand-texto" decoding="async" fetchpriority="high" height="187" src="https://www.apibusiness.app/apibusiness-wordmark.webp" width="899"/></span></a>
+<button aria-controls="primary-nav" aria-expanded="false" aria-label="Abrir menú de navegación" class="nav-toggle" id="nav-toggle" type="button">Menú</button>
+<a aria-label="Prueba tu demo gratis del asistente de IA" class="button mobile-demo-preview" href="https://www.apibusiness.app/modo-de-prueba.html">Prueba tu demo gratis</a>
+<nav aria-label="Navegación principal" class="nav-links menu-grid" id="primary-nav"><a href="/#soluciones">Cómo ayuda Api</a><a href="mas-funciones-de-api.html">Más funciones</a><a href="posicionamiento-y-redes.html">Posicionamiento y redes</a><a href="/como-funciona-api.html">Cómo funciona Api</a><a href="/#sectores">Sectores</a><a href="resultados-whatsapp-y-voz.html">Resultados</a><a href="/#packs">Planes y packs</a><a href="https://www.apibusiness.app/preguntas-frecuentes.html">Preguntas frecuentes</a><a aria-label="Prueba tu demo gratis del asistente de IA" class="button" href="https://www.apibusiness.app/modo-de-prueba.html">Prueba tu demo gratis</a></nav>
 </div>
 </header>
 <main>
@@ -408,5 +425,32 @@ main > section:not(#preguntas) .actions,
 <div class="wrap footer-row"><div class="footer-brand"><img alt="Api, asistente de inteligencia artificial de APIbusiness" decoding="async" height="187" loading="lazy" src="logo-api-pie.webp" width="1024"/><div class="footer-location">APIbusiness es una marca de Blackservice S.A.S., sociedad constituida en 2019 con domicilio en Bogotá (Colombia), y ofrece sus servicios a autónomos y pymes de todo el mundo.</div></div><div class="footer-copy"><strong>APIbusiness · De autónomos a autónomos.</strong>Asistente de IA para WhatsApp, Telegram y correo, organización de citas y preparación y envío de presupuestos para autónomos y pymes.<div class="socials"><a class="social-chip" href="preguntas-frecuentes.html">Preguntas frecuentes</a><a class="social-chip" href="https://wa.me/34685758321?text=INFO">WhatsApp · +34 685 75 83 21</a><a class="social-chip" href="mailto:info@apibusiness.app" title="Escríbenos por correo">info@apibusiness.app</a><a class="social-chip" href="https://www.instagram.com/ia_webdesing?exln=Z3VsYjVma2drYmxr&amp;utm_source=qr" rel="noopener noreferrer" target="_blank">Instagram</a><a class="social-chip" href="https://www.facebook.com/share/19nWuPdr1T/?mibextid=wwXIfr" rel="noopener noreferrer" target="_blank">Facebook</a></div></div></div>
 <p class="footer-legal"><a href="quienes-somos.html">Quiénes somos</a> · <a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a></p></footer>
 <script src="robot.js" defer></script>
-<script type="module" src="/marca/api3d-web.js"></script><script defer src="api-voz.js"></script></body>
+<script type="module" src="/marca/api3d-web.js"></script><script defer src="api-voz.js"></script><script id="mobile-menu-grid-script">
+(() => {
+ const header = document.getElementById('site-header');
+ const button = document.getElementById('nav-toggle');
+ const menu = document.getElementById('primary-nav');
+ if (!header || !button || !menu) return;
+ const setOpen = (open) => {
+  menu.classList.toggle('is-open', open);
+  button.setAttribute('aria-expanded', String(open));
+  button.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+  button.textContent = open ? 'Cerrar' : 'Menú';
+ };
+ button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+ menu.addEventListener('click', (event) => { if (event.target.closest('a')) setOpen(false); });
+ document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') { setOpen(false); button.focus(); }
+ });
+})();
+</script>
+<style id="cabecera">@media(min-width:761px){
+#site-header .nav{display:grid!important;grid-template-columns:1fr auto auto;align-items:center!important;column-gap:14px;row-gap:10px}
+#site-header .brand{grid-column:1;grid-row:1;justify-self:start}
+#site-header .mobile-demo-preview{display:inline-flex!important;grid-column:3;grid-row:1}
+#site-header .api-pais{grid-column:2;grid-row:1;margin:0!important}
+#site-header .nav-links{grid-column:1/-1;grid-row:2;width:100%;justify-content:space-between;column-gap:12px;border-top:1px solid rgba(255,255,255,.08);padding-top:10px}
+#site-header .nav-links>a.button{display:none}
+}</style>
+</body>
 </html>

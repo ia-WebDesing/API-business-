@@ -693,7 +693,7 @@
     var pasos = [];
     if (token && IA_ACTIVA) pasos.push(function () { return trozos ? pasoTrozos(trozos, mi, arranca, termina) : pasoIA(token, texto, mi, arranca, termina); });
     /* packs, crm y agenda: el mp3 grabado dice el texto anterior; hasta regrabarlo suena la voz de IA o la del navegador. */
-    if (id && !/^(packs|crm|agenda|priv|voz|calendar|peluq)$/.test(id)) pasos.push(function () { return pasoMp3(id, mi, arranca, termina, corte); });
+    if (id && !/^(precio|tel|packs|crm|agenda|priv|voz|calendar|peluq)$/.test(id)) pasos.push(function () { return pasoMp3(id, mi, arranca, termina, corte); });
     pasos.push(function () { return pasoNavegador(texto, mi, arranca, termina); });
     intenta(pasos, 0);
   }

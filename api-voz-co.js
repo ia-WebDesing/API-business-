@@ -692,7 +692,7 @@
     if (token && IA_ACTIVA) pasos.push(function () { return trozos ? pasoTrozos(trozos, mi, arranca, termina) : pasoIA(token, texto, mi, arranca, termina); });
     /* Los mp3 grabados dicen euros y «Independiente»: no valen para una respuesta en pesos o de independientes */
     /* packs, crm, agenda, calendar, peluq y talleres: el mp3 grabado dice el texto anterior. */
-    if (id && !/^(packs|crm|agenda|priv|voz|calendar|peluq|talleres)$/.test(id) && !/\$|pesos|COP|ndependiente/i.test(texto)) pasos.push(function () { return pasoMp3(id, mi, arranca, termina, corte); });
+    if (id && !/^(precio|tel|packs|crm|agenda|priv|voz|calendar|peluq|talleres)$/.test(id) && !/\$|pesos|COP|ndependiente/i.test(texto)) pasos.push(function () { return pasoMp3(id, mi, arranca, termina, corte); });
     pasos.push(function () { return pasoNavegador(texto, mi, arranca, termina); });
     intenta(pasos, 0);
   }
