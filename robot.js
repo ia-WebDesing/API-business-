@@ -120,7 +120,9 @@
       es.forEach(function (e) {
         if (e.isIntersecting && !e.target.classList.contains('rv-dentro')) {
           e.target.classList.add('rv-dentro');
-          if (e.target.dataset.frase) setTimeout(function () { e.target._habla(2800); }, 1000);
+          /* un solo saludo al entrar: en la portada lo da Api abajo; el robot del título habla al pasar por encima */
+          var yaSaluda = e.target.classList.contains('hero-title-robot') && document.querySelector('script[src*="api-voz"]');
+          if (e.target.dataset.frase && !yaSaluda) setTimeout(function () { e.target._habla(2800); }, 1000);
         }
       });
     }, { threshold: 0.6 });
