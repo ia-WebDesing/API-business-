@@ -458,7 +458,7 @@
     for (var i = 0; i < SITIOS.length; i++) if (i !== era) { ponSitio(i); if (!tapa(bur)) return true; }
     ponSitio(era); return false;
   }
-  function burbuja(on) { bur.classList.toggle('on', !!on && !abierto && haySitio()); }
+  function burbuja(on) { bur.classList.toggle('on', !!on && !abierto && !btn.classList.contains('apimo-aparte') && haySitio()); }
   /* Saludo inicial: sale al cargar o, si ahí hay un botón, en cuanto queda sitio al bajar. Se aparta de los botones y se va a los 12 s o al abrir a Api */
   var burRaf = 0, burFin = 0;
   function saluda() {
@@ -469,6 +469,32 @@
   }
   function pideSaludo() { if (!burRaf) burRaf = requestAnimationFrame(saluda); }
   setTimeout(function () { saluda(); window.addEventListener('scroll', pideSaludo, { passive: true }); }, 900);
+  /* Portada, primera pantalla: ni el robot ni el globo tapan texto o botones. Si chocarían, esperan a que se baje. */
+  var inicio = document.getElementById('inicio'), pendiente = 0;
+  function pisa(a, b) { return b.width > 2 && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top; }
+  function choca(c) {
+    for (var s = inicio; s && s.getBoundingClientRect().top < c.bottom; s = s.nextElementSibling) {
+      var w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT), g = document.createRange(), n, r, i;
+      while ((n = w.nextNode())) { if (!n.textContent.trim() || n.parentElement.closest('script,style,noscript')) continue; g.selectNodeContents(n); r = g.getClientRects(); for (i = 0; i < r.length; i++) if (pisa(c, r[i])) return true; }
+      r = s.querySelectorAll('a.button,button'); for (i = 0; i < r.length; i++) if (pisa(c, r[i].getBoundingClientRect())) return true;
+    }
+    return false;
+  }
+  function despeja() {
+    pendiente = 0;
+    var arriba = window.scrollY < window.innerHeight * 0.5, r = btn.getBoundingClientRect(), d = r.width * 0.22;
+    var robot = arriba && choca({ left: r.left + d, right: r.right - d, top: r.top, bottom: r.bottom - r.height * 0.11 });
+    btn.classList.toggle('apimo-aparte', robot);
+    if (robot) burbuja(false); else pideSaludo();
+    /* el botón de WhatsApp, igual: se aparta mientras tape texto en la primera pantalla */
+    if (wa0) wa0.classList.toggle('apimo-aparte', arriba && choca(wa0.getBoundingClientRect()));
+  }
+  function pideDespeje() { if (!pendiente) pendiente = window.requestAnimationFrame(despeja); }
+  if (inicio) {
+    ['scroll', 'resize', 'load'].forEach(function (e) { window.addEventListener(e, pideDespeje, { passive: true }); });
+    if (window.ResizeObserver) new ResizeObserver(pideDespeje).observe(inicio);
+    [0, 950, 2500].forEach(function (t) { setTimeout(pideDespeje, t); });
+  }
   /* El 3D se prepara en diferido: si la página ya lo usa (index), tras idle; si no, al acercarse al lanzador */
   var paginaCon3d = !!document.querySelector('script[src*="api3d-web.js"]');
   /* En la portada el 3D (~3 MB) espera al primer gesto del visitante o, si no hace nada, a 5 s de reposo; antes se ve la foto del robot. */

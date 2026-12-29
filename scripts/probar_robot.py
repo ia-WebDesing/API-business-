@@ -132,6 +132,10 @@ def abrir(nav, base, ruta, ancho, micro, antes='', sin_audio=False, alto=0):
         ctx.route('**/voz/*.mp3*', lambda r: r.abort())
     pag = ctx.new_page()
     pag.goto(base + ruta)
+    # en la portada Api espera fuera mientras taparía texto en la primera pantalla: como una persona, se baja para verla
+    pag.wait_for_selector('#api-voz-btn', state='attached')
+    pag.wait_for_timeout(1200)
+    if not pag.is_visible('#api-voz-btn'): pag.evaluate("window.scrollTo({top: innerHeight * 0.9, behavior: 'instant'})")
     pag.wait_for_selector('#api-voz-btn')
     return ctx, pag
 
